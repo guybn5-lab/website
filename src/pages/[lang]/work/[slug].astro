@@ -44,7 +44,7 @@ const episodeSource = (url?: string) =>
 const socialEmbeds = embeds.filter((e) => isSocial(e.url));
 const hasInstagram = socialEmbeds.some((e) => embedKind(e.url).kind === 'instagram');
 // Long lists start collapsed with a "Show all" button.
-const PREVIEW = { episodes: 8 };
+const PREVIEW = { episodes: 6 };
 // Episodes list: skip the one already shown as the main video.
 const episodes = (p.videos ?? []).filter((v) => v.id !== p.video?.id);
 
