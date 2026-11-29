@@ -23,15 +23,11 @@ summary:
   he: הסיפור של שוד האמנות הגדול בתולדות ישראל.
 description:
   en: |-
-    In April 1983, 106 valuable watches vanished from a small, remote museum in Jerusalem. The loot’s value: nearly a quarter of a billion dollars. It was the largest art heist in Israel’s history.
-
-    The crime scene stood out: empty drink cans and leftover sandwiches indicated the burglars had spent hours inside. But despite abundant evidence, the investigation grew increasingly complex and took years to unravel. Who was behind the clock heist?
+    In April 1983, 106 items vanished from what was the third most valuable clock collection in the world—a collection housed, surprisingly, in a small museum in Jerusalem. The stolen lot was worth approximately a quarter of a billion dollars. The heist was headlined as the largest art heist in the country's history, and the investigation began immediately. The crime scene was, to put it mildly, unusual: empty beverage cans and sandwich scraps were left behind, suggesting the perpetrators had spent hours on the premises. Yet the investigation grew increasingly complex, and many years passed before an unexpected breakthrough. 
 
     The show is one of the most popular podcasts ever published in Israel and reached #1 on the Apple Podcasts Top Shows chart.
   he: |-
-    באפריל 1983 נעלמו 106 שעונים יקרי ערך ממוזיאון קטן ומרוחק בירושלים. שווי השלל: כמעט רבע מיליארד דולר. זה היה שוד האמנות הגדול בתולדות ישראל.
-
-    זירת הפשע הייתה יוצאת דופן: פחיות שתייה ריקות ושאריות כריכים העידו שהפורצים בילו שעות בפנים. אבל למרות שפע הראיות, החקירה הלכה והסתבכה ולקח שנים לפענח אותה. מי עמד מאחורי שוד השעונים?
+    באפריל 1983 נעלמו 106 פריטים מאוסף השעונים השלישי בשוויו בעולם, ששכן - באופן מפתיע - במוזיאון קטן בירושלים. שווי השלל שנגנב: כרבע מיליארד דולר. מדובר בשוד האמנות הגדול ביותר שידעה המדינה, והחקירה נפתחה במרץ. זירת הפשע לא היתה שגרתית, בלשון המעטה: בחלל בו שכן האוסף הושארו פחיות משקה ריקות, שאריות סנדוויצ'ים, וניכר שמי שעמד מאחורי הפריצה שהה שם שעות ארוכות. אבל למרות "הזירה המלוכלכת", כפי שמכנים זירות מסוג זה במשטרה, החקירה הולכת ומסתבכת - ויחלפו שנים ארוכות עד שיישפך אור על הפרשה. אז מי עמד מאחורי שוד השעונים?
 
     הסדרה היא אחד הפודקאסטים המצליחים ביותר שיצאו בישראל, והגיעה למקום הראשון בדירוג התוכניות של Apple Podcasts.
 cover: /images/projects/the-clock-heist.webp
