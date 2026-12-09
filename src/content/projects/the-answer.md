@@ -1,20 +1,42 @@
 ---
+title:
+  en: The Answer
+  he: התשובה
 category: journalism
 format: podcast
+featured: false
 order: 9
 award: true
-title: { en: "The Answer", he: "התשובה" }
-client: { en: "Osim Historia network", he: "רשת עושים היסטוריה" }
+client:
+  en: Osim Historia network
+  he: רשת עושים היסטוריה
 summary:
   en: An award-winning podcast in which each episode explores an esoteric, intriguing question we’ve always wondered about.
   he: פודקאסט זוכה פרסים שבו כל פרק חוקר שאלה אזוטרית ומסקרנת שתמיד רצינו לדעת את התשובה עליה.
 cover: /images/projects/the-answer.webp
-credits:
-  - role: { en: Host, he: הגשה }
-    name: { en: Doron Fishler, he: דורון פישלר }
 links:
-  - label: { en: "Spotify", he: "Spotify" }
+  - label:
+      en: Spotify
+      he: Spotify
     url: https://open.spotify.com/show/24ovPN5Loc5HTtIBEqjvP5
-  - label: { en: "Apple Podcasts", he: "Apple Podcasts" }
+  - label:
+      en: Apple Podcasts
+      he: Apple Podcasts
     url: https://podcasts.apple.com/il/podcast/id1441947841
+credits:
+  - role:
+      en: Host
+      he: מגיש
+    name:
+      en: Doron Fishler
+      he: דורון פישלר
+festivals:
+  en:
+    - Top 10 podcasts in Israel – Spotify & Apple Podcasts
+    - 'Geektime: Best Educational Podcast - 2020'
+    - 'Geektime: Best Educational Podcast - 2021'
+  he:
+    - טופ 10 ב-Top Shows Chart – ספוטיפיי ואפל פודקאסטס
+    - 'גיקטיים: פודקאסט ההעשרה של השנה - 2020'
+    - 'גיקטיים: פודקאסט ההעשרה של השנה - 2021'
 ---
