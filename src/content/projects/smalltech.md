@@ -39,4 +39,11 @@ stills:
   - /images/projects/1719998689507.jpg
   - /images/projects/1719998690095.jpg
   - /images/projects/1719998689817.jpg
+credits:
+  - role:
+      en: Hosts
+      he: מגישים
+    name:
+      en: Natalie Refuah, Gilad Shany, Shahar Tzafrir, and May Walter
+      he: נטהלי רפואה, גלעד שני, שחר צפריר, ומאי ולטר
 ---
