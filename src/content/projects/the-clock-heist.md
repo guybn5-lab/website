@@ -52,7 +52,7 @@ credits:
       en: Host
       he: הגשה
     name:
-      en: Shifra Kornfeld
+      en: Shifra Cornfeld
       he: שפרה קורנפלד
   - role:
       en: Sound design
@@ -60,4 +60,9 @@ credits:
     name:
       en: Ben-Or Habari
       he: בן-אור הברי
+festivals:
+  en:
+    - '#1 on Apple Podcasts Top Shows chart in Israel'
+  he:
+    - מקום ראשון בישראל - Apple Podcasts
 ---
