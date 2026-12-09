@@ -9,12 +9,9 @@ order: 2
 award: true
 highlight:
   en: '#1 on Apple Podcasts in Israel.'
-  he: מקום ראשון בדירוג Apple Podcasts בישראל.
+  he: מקום ראשון ב-Apple Podcasts בישראל.
 year: '2023'
 duration: 7 episodes
-client:
-  en: PI Media
-  he: PI Media
 role:
   en: Writer & Executive Producer
   he: כותב ומפיק
@@ -50,7 +47,7 @@ embeds:
 credits:
   - role:
       en: Host
-      he: הגשה
+      he: מגישה
     name:
       en: Shifra Cornfeld
       he: שפרה קורנפלד
@@ -60,6 +57,30 @@ credits:
     name:
       en: Ben-Or Habari
       he: בן-אור הברי
+  - role:
+      en: Mix engineer
+      he: מיקס
+    name:
+      en: Assaf Rapaport
+      he: אסף רפפורט
+  - role:
+      en: Research
+      he: תחקיר
+    name:
+      en: Udi Horowitz & Nino Abdaladze
+      he: אודי הורוביץ ונינו אבדלדזה
+  - role:
+      en: Graphic Designer
+      he: עיצוב גרפי
+    name:
+      en: Avital Rachaev
+      he: אביטל רחאייב
+  - role:
+      en: Social Media Manager
+      he: סושיאל
+    name:
+      en: Yotam Michael Yogev
+      he: יותם מיכאל יוגב
 festivals:
   en:
     - '#1 on Apple Podcasts Top Shows chart in Israel'
