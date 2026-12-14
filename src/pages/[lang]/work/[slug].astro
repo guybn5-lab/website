@@ -5,6 +5,7 @@ import Award from '../../../components/Award.astro';
 import VideoPlayer from '../../../components/VideoPlayer.astro';
 import Embed from '../../../components/Embed.astro';
 import EpisodeCard from '../../../components/EpisodeCard.astro';
+import EpisodePlayer from '../../../components/EpisodePlayer.astro';
 import { embedKind, isSocial } from '../../../lib/embeds';
 import { categoryLabels, formatLabels, href, languages, localHref, t, type Lang } from '../../../i18n/ui';
 import {
@@ -198,18 +199,25 @@ const facts = [
             <h2 class="eyebrow">{t(lang, 'project.episodes')}</h2>
             <span class="eyebrow">{episodeCount}</span>
           </div>
-          <div class="episodes-grid">
-            {audioEpisodes.map((ep, i) => (
-              <div class="item" data-extra={i >= PREVIEW.episodes ? '' : undefined}>
-                <EpisodeCard episode={ep} lang={lang} source={episodeSource(ep.url)} />
-              </div>
-            ))}
-            {episodeEmbeds.map((e, i) => (
-              <div class="item" data-extra={audioEpisodes.length + i >= PREVIEW.episodes ? '' : undefined}>
-                <Embed url={e.url} title={e.title || title} />
-              </div>
-            ))}
-          </div>
+          {audioEpisodes.length > 0 && (
+            <div class="episode-tiles">
+              {audioEpisodes.map((ep, i) => (
+                <div class="item" data-extra={i >= PREVIEW.episodes ? '' : undefined}>
+                  <EpisodeCard episode={ep} lang={lang} source={episodeSource(ep.url)} fallbackImage={cover && !cover.startsWith('http') ? href(cover) : cover || undefined} />
+                </div>
+              ))}
+            </div>
+          )}
+          {episodeEmbeds.length > 0 && (
+            <div class="episodes-grid">
+              {episodeEmbeds.map((e, i) => (
+                <div class="item" data-extra={audioEpisodes.length + i >= PREVIEW.episodes ? '' : undefined}>
+                  <Embed url={e.url} title={e.title || title} />
+                </div>
+              ))}
+            </div>
+          )}
+          {audioEpisodes.some((ep) => ep.audio) && <EpisodePlayer lang={lang} />}
           {episodeCount > PREVIEW.episodes && (
             <button type="button" class="btn show-all" data-show-all>
               {t(lang, 'project.showAll')} ({episodeCount})
@@ -339,6 +347,20 @@ const facts = [
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
     gap: 16px clamp(16px, 2vw, 28px);
     align-items: start;
+  }
+  .episode-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: clamp(28px, 3vw, 40px) clamp(16px, 2vw, 28px);
+    align-items: start;
+  }
+  @media (max-width: 560px) {
+    .episode-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .episode-tiles + .episodes-grid {
+    margin-top: clamp(28px, 3vw, 40px);
   }
   .social-grid {
     display: grid;

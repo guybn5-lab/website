@@ -154,7 +154,7 @@
     },
     "play": {
       "en": "Play",
-      "he": "ניגון"
+      "he": "נגן"
     },
     "noVideo": {
       "en": "Video coming soon",
@@ -183,6 +183,22 @@
     "format": {
       "en": "Format",
       "he": "פורמט"
+    },
+    "nowPlaying": {
+      "en": "Now playing",
+      "he": "מתנגן עכשיו"
+    },
+    "pause": {
+      "en": "Pause",
+      "he": "השהה"
+    },
+    "closePlayer": {
+      "en": "Close player",
+      "he": "סגירת הנגן"
+    },
+    "seek": {
+      "en": "Seek",
+      "he": "דילוג"
     }
   },
   "teaching": {
