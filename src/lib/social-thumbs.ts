@@ -1,0 +1,85 @@
+/**
+ * Cover images for Instagram posts, fetched once at build time.
+ *
+ * Instagram no longer gives covers through its official oEmbed API, so we read the
+ * preview image from the post's public embed page (or its og:image tag). The image is
+ * copied into the site at /social/<code>.jpg because Instagram's image links expire.
+ * Anything that fails returns null and the page falls back to the normal embed.
+ */
+import { embedKind } from './embeds';
+
+const TIMEOUT = 10_000;
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const PREVIEW_UA = 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)';
+
+/** The post's shortcode, e.g. "DZupchGo8Fm", if the link is an Instagram post or reel. */
+export const instagramCode = (url: string) => {
+  const { src, kind } = embedKind(url);
+  return kind === 'instagram' ? src.match(/\/(?:p|reel|tv)\/([\w-]+)/)?.[1] : undefined;
+};
+
+export const isReel = (url: string) => /\/(reel|tv)\//.test(url);
+
+/** Site-relative path of a post's saved cover. */
+export const thumbPath = (code: string) => `/social/${code}.jpg`;
+
+const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&#x2F;/gi, '/').replace(/&quot;/g, '"');
+
+async function get(url: string, ua: string) {
+  const res = await fetch(url, {
+    headers: { 'user-agent': ua, 'accept-language': 'en-GB,en;q=0.9' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(TIMEOUT),
+  });
+  if (!res.ok) throw new Error(`${res.status} for ${url}`);
+  return res;
+}
+
+/** Candidate image URLs for a post, best first. */
+async function findImageUrls(code: string): Promise<string[]> {
+  const found: string[] = [];
+  try {
+    const html = await (await get(`https://www.instagram.com/p/${code}/embed/`, BROWSER_UA)).text();
+    for (const tag of html.match(/<img[^>]+EmbeddedMediaImage[^>]*>/g) ?? []) {
+      const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
+      if (src) found.push(decode(src));
+    }
+  } catch {}
+  if (found.length) return found;
+  try {
+    const html = await (await get(`https://www.instagram.com/p/${code}/`, PREVIEW_UA)).text();
+    const og =
+      html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/)?.[1] ??
+      html.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:image"/)?.[1];
+    if (og) found.push(decode(og));
+  } catch {}
+  return found;
+}
+
+async function download(code: string): Promise<Uint8Array | null> {
+  for (const url of await findImageUrls(code)) {
+    try {
+      const res = await get(url, BROWSER_UA);
+      if (!res.headers.get('content-type')?.startsWith('image/')) continue;
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (bytes.length > 2_000) return bytes;
+    } catch {}
+  }
+  return null;
+}
+
+const cache = new Map<string, Promise<Uint8Array | null>>();
+
+/** The cover image for a post, or null if Instagram wouldn't give us one. */
+export function getThumb(code: string) {
+  let p = cache.get(code);
+  if (!p) {
+    p = download(code).then((bytes) => {
+      console.log(`[social-thumbs] ${code}: ${bytes ? `saved (${Math.round(bytes.length / 1024)} KB)` : 'no image, using embed'}`);
+      return bytes;
+    });
+    cache.set(code, p);
+  }
+  return p;
+}

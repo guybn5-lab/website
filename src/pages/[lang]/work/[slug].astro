@@ -6,6 +6,8 @@ import VideoPlayer from '../../../components/VideoPlayer.astro';
 import Embed from '../../../components/Embed.astro';
 import EpisodeCard from '../../../components/EpisodeCard.astro';
 import EpisodePlayer from '../../../components/EpisodePlayer.astro';
+import SocialTile from '../../../components/SocialTile.astro';
+import { getThumb, instagramCode } from '../../../lib/social-thumbs';
 import { embedKind, isSocial } from '../../../lib/embeds';
 import { categoryLabels, formatLabels, href, languages, localHref, t, type Lang } from '../../../i18n/ui';
 import {
@@ -42,8 +44,18 @@ const audioEpisodes = p.episodes ?? [];
 const episodeCount = audioEpisodes.length + episodeEmbeds.length;
 const episodeSource = (url?: string) =>
   url?.includes('theguardian.com') ? 'The Guardian' : url?.includes('podcasts.apple.com') ? 'Apple Podcasts' : undefined;
-const socialEmbeds = embeds.filter((e) => isSocial(e.url));
-const hasInstagram = socialEmbeds.some((e) => embedKind(e.url).kind === 'instagram');
+// Instagram posts become cover tiles when we could save their cover at build time;
+// anything else (or a failed fetch) keeps the normal embed.
+const socialEmbeds = await Promise.all(
+  embeds
+    .filter((e) => isSocial(e.url))
+    .map(async (e) => {
+      const code = instagramCode(e.url);
+      return { ...e, code, tile: code ? Boolean(await getThumb(code)) : false };
+    }),
+);
+const hasInstagram = socialEmbeds.some((e) => !e.tile && embedKind(e.url).kind === 'instagram');
+const allTiles = socialEmbeds.every((e) => e.tile);
 // Long lists start collapsed with a "Show all" button.
 const PREVIEW = { episodes: 6 };
 // Episodes list: skip the one already shown as the main video.
@@ -242,11 +254,15 @@ const facts = [
             <h2 class="eyebrow">{t(lang, 'project.social')}</h2>
             <span class="eyebrow">{socialEmbeds.length}</span>
           </div>
-          <div class="rail rail--social" data-rail>
+          <div class:list={['rail rail--social', { 'rail--tiles': allTiles }]} data-rail>
             <div class="rail-track" data-rail-track>
               {socialEmbeds.map((e) => (
                 <div class="item">
-                  <Embed url={e.url} title={e.title || title} />
+                  {e.tile && e.code ? (
+                    <SocialTile url={e.url} code={e.code} title={e.title || title} />
+                  ) : (
+                    <Embed url={e.url} title={e.title || title} />
+                  )}
                 </div>
               ))}
             </div>
@@ -439,11 +455,16 @@ const facts = [
   .rail--social .rail-arrow {
     top: 50%;
   }
+  /* All posts are cover tiles: four per view, like the episodes. */
+  .rail--social.rail--tiles {
+    --per: 4;
+  }
   @media (max-width: 900px) {
     .rail--episodes {
       --per: 3;
     }
-    .rail--social {
+    .rail--social,
+    .rail--social.rail--tiles {
       --per: 2;
     }
   }
@@ -454,6 +475,9 @@ const facts = [
     }
     .rail--social {
       --per: 1;
+    }
+    .rail--social.rail--tiles {
+      --per: 2;
     }
     .rail--episodes .rail-track {
       grid-template-rows: repeat(2, auto);
