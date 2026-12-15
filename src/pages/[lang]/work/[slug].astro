@@ -8,6 +8,7 @@ import EpisodeCard from '../../../components/EpisodeCard.astro';
 import EpisodePlayer from '../../../components/EpisodePlayer.astro';
 import SocialTile from '../../../components/SocialTile.astro';
 import { getThumb, instagramCode } from '../../../lib/social-thumbs';
+import { projectVideos } from '../../../lib/youtube';
 import { embedKind, isSocial } from '../../../lib/embeds';
 import { categoryLabels, formatLabels, href, languages, localHref, t, type Lang } from '../../../i18n/ui';
 import {
@@ -59,7 +60,7 @@ const allTiles = socialEmbeds.every((e) => e.tile);
 // Long lists start collapsed with a "Show all" button.
 const PREVIEW = { episodes: 6 };
 // Episodes list: skip the one already shown as the main video.
-const episodes = (p.videos ?? []).filter((v) => v.id !== p.video?.id);
+const episodes = await projectVideos(p);
 
 const facts = [
   { label: t(lang, 'project.client'), value: localize(p.client, lang) },
@@ -189,13 +190,14 @@ const facts = [
           <div class="section-head">
             <h2 class="eyebrow">{t(lang, 'project.videos')}</h2>
           </div>
-          <ul>
+          <div class="rail rail--videos" data-rail>
+          <ul class="rail-track" data-rail-track>
             {episodes.map((v) => (
-              <li class="reveal">
+              <li class="item">
                 <VideoPlayer
                   video={{ provider: v.provider, id: v.id }}
                   cover={v.provider === 'youtube' ? youtubeThumb(v.id) : ''}
-                  title={localize(v.title, lang)}
+                  title={localize(v.title, lang) || title}
                   seed={v.id}
                   lang={lang}
                 />
@@ -206,6 +208,13 @@ const facts = [
               </li>
             ))}
           </ul>
+            <button type="button" class="rail-arrow rail-arrow--prev" data-rail-prev aria-label={t(lang, 'project.prevVideos')} hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+            </button>
+            <button type="button" class="rail-arrow rail-arrow--next" data-rail-next aria-label={t(lang, 'project.nextVideos')} hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
         </section>
       )
     }
@@ -566,9 +575,13 @@ const facts = [
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px);
+  }
+  /* Videos: three per view, arrows centred on the 16:9 thumbnails. */
+  .rail--videos {
+    --per: 3;
+  }
+  .rail--videos .rail-arrow {
+    top: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per) * 9 / 16 / 2);
   }
   .ep-title {
     margin: 12px 0 0;
@@ -643,12 +656,14 @@ const facts = [
       position: static;
       max-width: 520px;
     }
-    .episodes ul {
-      grid-template-columns: 1fr 1fr;
+    .rail--videos {
+      --per: 2;
     }
   }
   @media (max-width: 560px) {
-    .episodes ul,
+    .rail--videos {
+      --per: 1;
+    }
     .stills {
       grid-template-columns: 1fr;
     }

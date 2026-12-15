@@ -215,6 +215,14 @@
     "prevPosts": {
       "en": "Previous posts",
       "he": "הפוסטים הקודמים"
+    },
+    "nextVideos": {
+      "en": "Next videos",
+      "he": "הסרטונים הבאים"
+    },
+    "prevVideos": {
+      "en": "Previous videos",
+      "he": "הסרטונים הקודמים"
     }
   },
   "teaching": {

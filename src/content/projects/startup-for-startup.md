@@ -59,8 +59,25 @@ videos:
     title: ארבעת האתגרים האופרטיביים של סטארטאפ בצמיחה
     duration: '9:45'
   - provider: youtube
-    id: Q7AXhhIu9yA
-    title: גיוס עובדים ראשונים
+    id: DFJDOW99dTQ
+  - provider: youtube
+    id: QqqbrHAFhww
+  - provider: youtube
+    id: MvZ9OIWzYRo
+  - provider: youtube
+    id: qVxoO-5uQ6A
+  - provider: youtube
+    id: 55puin5imOE
+  - provider: youtube
+    id: JNt86OaLDK0
+  - provider: youtube
+    id: v2GxN1G2g0U
+  - provider: youtube
+    id: mWNUNfaq7R8
+  - provider: youtube
+    id: 2RqeyxCjQII
+playlists:
+  - https://www.youtube.com/playlist?list=PL9SJ5RqUm6fpxr2thIhJeK8JuWU4nZs0A
 stills:
   - /images/projects/startup-for-startup-2.webp
   - /images/projects/startup-for-startup-1.webp

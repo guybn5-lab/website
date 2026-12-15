@@ -103,7 +103,7 @@ collections:
         widget: list
         required: false
         field: { label: Link, name: url, widget: string }
-      - label: Extra videos (shown as episodes)
+      - label: Extra videos
         name: videos
         widget: list
         required: false
@@ -111,8 +111,13 @@ collections:
         fields:
           - { label: Provider, name: provider, widget: select, options: [youtube, vimeo] }
           - { label: Video ID, name: id, widget: string }
-          - { label: Title, name: title, widget: string }
-          - { label: Length (e.g. 4:51), name: duration, widget: string, required: false }
+          - { label: Title (optional — filled in from YouTube), name: title, widget: string, required: false }
+          - { label: Length (optional — filled in from YouTube), name: duration, widget: string, required: false }
+      - label: YouTube playlists (paste the playlist link; its videos are added automatically)
+        name: playlists
+        widget: list
+        required: false
+        field: { label: Playlist link, name: url, widget: string }
       - label: Episodes (with their own audio player)
         name: episodes
         widget: list
@@ -295,7 +300,7 @@ collections:
               - { label: "Play button", name: play, widget: object, fields: [*en, *he] }
               - { label: "When there’s no video yet", name: noVideo, widget: object, fields: [*en, *he] }
               - { label: "Award badge", name: award, widget: object, fields: [*en, *he] }
-              - { label: "Episodes heading (videos)", name: videos, widget: object, fields: [*en, *he] }
+              - { label: "Videos heading", name: videos, widget: object, fields: [*en, *he] }
               - { label: "Episodes heading (audio)", name: episodes, widget: object, fields: [*en, *he] }
               - { label: "Social posts heading", name: social, widget: object, fields: [*en, *he] }
               - { label: "“Show all” button", name: showAll, widget: object, fields: [*en, *he] }

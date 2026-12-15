@@ -25,8 +25,10 @@ export interface Project {
   video?: VideoRef;
   /** Spotify show or episode, e.g. { type: show, id: 00XeZtXvboICEFbEOBOgO0 } */
   spotify?: { type: 'show' | 'episode'; id: string };
-  /** Extra videos shown as a list of episodes. */
-  videos?: { provider: 'youtube' | 'vimeo'; id: string; title: Localized | string; duration?: string }[];
+  /** Extra videos shown as a list. Title and length are filled in from YouTube when left out. */
+  videos?: { provider: 'youtube' | 'vimeo'; id: string; title?: Localized | string; duration?: string }[];
+  /** YouTube playlist links (or ids); their videos are added after `videos`. */
+  playlists?: string[];
   /**
    * Extra content embedded on the project page — paste normal share links:
    * episodes (Spotify / Apple Podcasts), Instagram posts & reels, TikToks, YouTube videos…
