@@ -433,8 +433,13 @@ const facts = [
     }
   }
   @media (max-width: 560px) {
+    /* Phones: a 2×2 block per view, so each arrow click shows the next four. */
     .episode-rail {
       --per: 2;
+    }
+    .episode-tiles {
+      grid-template-rows: repeat(2, auto);
+      row-gap: 28px;
     }
     .rail-arrow {
       width: 42px;
@@ -616,9 +621,20 @@ const facts = [
     const go = (dir: 1 | -1) => track.scrollBy({ left: dir * (rtl ? -1 : 1) * step() });
     next.addEventListener('click', () => go(1));
     prev.addEventListener('click', () => go(-1));
+    // Phones show a 2×2 block per view: place tiles so each block reads row by row.
+    const phone = matchMedia('(max-width: 560px)');
+    const layout = () => {
+      [...track.children].forEach((el, i) => {
+        const s = (el as HTMLElement).style;
+        s.gridRow = phone.matches ? String(Math.floor((i % 4) / 2) + 1) : '';
+        s.gridColumn = phone.matches ? String(Math.floor(i / 4) * 2 + (i % 2) + 1) : '';
+      });
+      update();
+    };
+    phone.addEventListener('change', layout);
     track.addEventListener('scroll', update, { passive: true });
     new ResizeObserver(update).observe(track);
-    update();
+    layout();
   });
 
   document.querySelectorAll<HTMLElement>('[data-collapsible]').forEach((section) => {
