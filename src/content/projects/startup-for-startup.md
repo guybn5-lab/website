@@ -44,38 +44,138 @@ embeds:
 videos:
   - provider: youtube
     id: Q7AXhhIu9yA
-    title: 'גיוס העובדים הראשונים: מה למדו אלו שעשו את זה?'
+    title:
+      en: 'Hiring your first employees: what did those who''ve done it learn?'
+      he: 'גיוס העובדים הראשונים: מה למדו אלו שעשו את זה?'
     duration: '4:51'
   - provider: youtube
     id: 56-4c-OME24
-    title: איך יודעים שהגיע הזמן להוסיף שכבה ניהולית?
+    title:
+      en: 'How do you know it''s time to add a management layer?'
+      he: 'איך יודעים שהגיע הזמן להוסיף שכבה ניהולית?'
     duration: '7:38'
   - provider: youtube
     id: vcVTmlLgcp0
-    title: איך להביא אמפתיה לתהליך הפיטורים
+    title:
+      en: 'How to bring empathy into the layoff process'
+      he: 'איך להביא אמפתיה לתהליך הפיטורים'
     duration: '5:12'
   - provider: youtube
     id: XDAfcraQDGo
-    title: ארבעת האתגרים האופרטיביים של סטארטאפ בצמיחה
+    title:
+      en: 'The four operational challenges of a growing startup'
+      he: 'ארבעת האתגרים האופרטיביים של סטארטאפ בצמיחה'
     duration: '9:45'
   - provider: youtube
     id: DFJDOW99dTQ
+    title:
+      en: 'Investing when the market is shaky'
+      he: 'השקעות כשהשוק רועד'
   - provider: youtube
     id: QqqbrHAFhww
+    title:
+      en: 'The investor''s take on valuation'
+      he: 'זווית המשקיע על ולואציה'
   - provider: youtube
     id: MvZ9OIWzYRo
+    title:
+      en: 'How do you raise money between funding rounds?'
+      he: 'איך מגייסים כסף בין סבבי גיוס?'
   - provider: youtube
     id: qVxoO-5uQ6A
+    title:
+      en: 'Investors'' red flags'
+      he: 'תמרורי האזהרה של המשקיעים'
   - provider: youtube
     id: 55puin5imOE
+    title:
+      en: 'What goes into an investment decision'
+      he: 'השיקולים מאחורי ההשקעות'
   - provider: youtube
     id: JNt86OaLDK0
+    title:
+      en: 'Amir Shevat: Minimum LOVABLE Product'
+      he: 'אמיר שבט: Minimum LOVABLE Product'
   - provider: youtube
     id: v2GxN1G2g0U
+    title:
+      en: 'How to enable moving between roles within a company'
+      he: 'איך מאפשרים מעבר בין תפקידים בחברה'
   - provider: youtube
     id: mWNUNfaq7R8
+    title:
+      en: 'How to revamp your CV'
+      he: 'איך לשפץ את קורות החיים שלכם?'
   - provider: youtube
     id: 2RqeyxCjQII
+    title:
+      en: 'How to revamp your LinkedIn profile'
+      he: 'איך לשפץ את פרופיל הלינקדאין שלכם'
+  - provider: youtube
+    id: w5e04Jo9siY
+    title:
+      en: 'One lesson I learned about user interviews'
+      he: 'שיעור אחד שלמדתי על ראיונות משתמשים'
+  - provider: youtube
+    id: 2wc5kkdbw3o
+    title:
+      en: 'One lesson I learned about product validation'
+      he: 'שיעור אחד שלמדתי על ולידציה למוצר'
+  - provider: youtube
+    id: VN_sH90LojY
+    title:
+      en: 'One lesson I learned about ideation'
+      he: 'שיעור אחד שלמדתי על Ideation'
+  - provider: youtube
+    id: ZPcBevJ9pGs
+    title:
+      en: 'One lesson I learned about the dollar falling after a funding round'
+      he: 'שיעור אחד שלמדתי על נפילת הדולר אחרי סבב גיוס'
+  - provider: youtube
+    id: e2MqE3QGSaQ
+    title:
+      en: 'One lesson I learned about employee retention'
+      he: 'שיעור אחד שלמדתי על שימור עובדים'
+  - provider: youtube
+    id: JxEzYuk8tdM
+    title:
+      en: 'One lesson I learned from shutting down a successful startup'
+      he: 'שיעור אחד שלמדתי מלסגור סטארטאפ מצליח'
+  - provider: youtube
+    id: '-lf6nAcrcsg'
+    title:
+      en: 'One lesson I learned about bias in user research'
+      he: 'שיעור אחד שלמדתי על הטיות במחקר משתמשים'
+  - provider: youtube
+    id: 9WNhMqnNFic
+    title:
+      en: 'One lesson I learned about virality'
+      he: 'שיעור אחד שלמדתי על ויראליות'
+  - provider: youtube
+    id: Nf1rzI-mzpI
+    title:
+      en: 'One lesson I learned from building business partnerships with corporate giants'
+      he: 'שיעור אחד שלמדתי מיצירת שותפויות עסקיות עם חברות ענק'
+  - provider: youtube
+    id: V7jL4uKFAts
+    title:
+      en: 'One lesson I learned from advertising on YouTube'
+      he: 'שיעור אחד שלמדתי מפרסום ביוטיוב'
+  - provider: youtube
+    id: reDMGoDrU-A
+    title:
+      en: 'One lesson I learned from customer conversations when defining a first product'
+      he: 'שיעור אחד שלמדתי משיחות עם לקוחות לאפיון מוצר ראשוני'
+  - provider: youtube
+    id: KKbHgDg2AS0
+    title:
+      en: 'One lesson I learned about founding a startup in a booming industry'
+      he: 'שיעור אחד שלמדתי על הקמת סטארטאפ ב-Booming Industry'
+  - provider: youtube
+    id: PCaf6M0Qs6Q
+    title:
+      en: 'One lesson I learned about ABM campaigns'
+      he: 'שיעור אחד שלמדתי על קמפיין ABM'
 playlists:
   - https://www.youtube.com/playlist?list=PL9SJ5RqUm6fpxr2thIhJeK8JuWU4nZs0A
 stills:

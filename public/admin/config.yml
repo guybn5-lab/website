@@ -111,7 +111,7 @@ collections:
         fields:
           - { label: Provider, name: provider, widget: select, options: [youtube, vimeo] }
           - { label: Video ID, name: id, widget: string }
-          - { label: Title (optional — filled in from YouTube), name: title, widget: string, required: false }
+          - { label: Title (optional — the YouTube title is used if left empty), name: title, widget: object, required: false, fields: [*en, *he] }
           - { label: Length (optional — filled in from YouTube), name: duration, widget: string, required: false }
       - label: YouTube playlists (paste the playlist link; its videos are added automatically)
         name: playlists
