@@ -207,6 +207,14 @@
     "prevEpisodes": {
       "en": "Previous episodes",
       "he": "הפרקים הקודמים"
+    },
+    "nextPosts": {
+      "en": "Next posts",
+      "he": "הפוסטים הבאים"
+    },
+    "prevPosts": {
+      "en": "Previous posts",
+      "he": "הפוסטים הקודמים"
     }
   },
   "teaching": {

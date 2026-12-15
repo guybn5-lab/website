@@ -45,7 +45,7 @@ const episodeSource = (url?: string) =>
 const socialEmbeds = embeds.filter((e) => isSocial(e.url));
 const hasInstagram = socialEmbeds.some((e) => embedKind(e.url).kind === 'instagram');
 // Long lists start collapsed with a "Show all" button.
-const PREVIEW = { episodes: 6, social: 6 };
+const PREVIEW = { episodes: 6 };
 // Episodes list: skip the one already shown as the main video.
 const episodes = (p.videos ?? []).filter((v) => v.id !== p.video?.id);
 
@@ -200,8 +200,8 @@ const facts = [
             <span class="eyebrow">{episodeCount}</span>
           </div>
           {audioEpisodes.length > 0 && (
-            <div class="episode-rail" data-rail>
-              <div class="episode-tiles" data-rail-track>
+            <div class="rail rail--episodes" data-rail data-rail-blocks>
+              <div class="rail-track" data-rail-track>
                 {audioEpisodes.map((ep) => (
                   <div class="item">
                     <EpisodeCard episode={ep} lang={lang} source={episodeSource(ep.url)} fallbackImage={cover && !cover.startsWith('http') ? href(cover) : cover || undefined} />
@@ -237,23 +237,26 @@ const facts = [
 
     {
       socialEmbeds.length > 0 && (
-        <section class="more wrap" data-collapsible>
+        <section class="more wrap">
           <div class="section-head">
             <h2 class="eyebrow">{t(lang, 'project.social')}</h2>
             <span class="eyebrow">{socialEmbeds.length}</span>
           </div>
-          <div class="social-grid">
-            {socialEmbeds.map((e, i) => (
-              <div class="item" data-extra={i >= PREVIEW.social ? '' : undefined}>
-                <Embed url={e.url} title={e.title || title} />
-              </div>
-            ))}
-          </div>
-          {socialEmbeds.length > PREVIEW.social && (
-            <button type="button" class="btn show-all" data-show-all>
-              {t(lang, 'project.showAll')} ({socialEmbeds.length})
+          <div class="rail rail--social" data-rail>
+            <div class="rail-track" data-rail-track>
+              {socialEmbeds.map((e) => (
+                <div class="item">
+                  <Embed url={e.url} title={e.title || title} />
+                </div>
+              ))}
+            </div>
+            <button type="button" class="rail-arrow rail-arrow--prev" data-rail-prev aria-label={t(lang, 'project.prevPosts')} hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
             </button>
-          )}
+            <button type="button" class="rail-arrow rail-arrow--next" data-rail-next aria-label={t(lang, 'project.nextPosts')} hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
         </section>
       )
     }
@@ -356,13 +359,13 @@ const facts = [
     gap: 16px clamp(16px, 2vw, 28px);
     align-items: start;
   }
-  .episode-rail {
+  .rail {
     --per: 5;
     --gap: clamp(16px, 2vw, 28px);
     position: relative;
     container-type: inline-size;
   }
-  .episode-tiles {
+  .rail-track {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
@@ -372,11 +375,12 @@ const facts = [
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     scrollbar-width: none;
+    align-items: start;
   }
-  .episode-tiles::-webkit-scrollbar {
+  .rail-track::-webkit-scrollbar {
     display: none;
   }
-  .episode-tiles > .item {
+  .rail-track > .item {
     scroll-snap-align: start;
   }
   .rail-arrow {
@@ -427,17 +431,31 @@ const facts = [
   .rail-arrow--prev {
     inset-inline-start: -26px;
   }
+  /* Social posts are tall: three per view, arrows centred on the row. */
+  .rail--social {
+    --per: 3;
+    --gap: clamp(20px, 2.5vw, 32px);
+  }
+  .rail--social .rail-arrow {
+    top: 50%;
+  }
   @media (max-width: 900px) {
-    .episode-rail {
+    .rail--episodes {
       --per: 3;
+    }
+    .rail--social {
+      --per: 2;
     }
   }
   @media (max-width: 560px) {
     /* Phones: a 2×2 block per view, so each arrow click shows the next four. */
-    .episode-rail {
+    .rail--episodes {
       --per: 2;
     }
-    .episode-tiles {
+    .rail--social {
+      --per: 1;
+    }
+    .rail--episodes .rail-track {
       grid-template-rows: repeat(2, auto);
       row-gap: 28px;
     }
@@ -452,14 +470,8 @@ const facts = [
       inset-inline-start: -8px;
     }
   }
-  .episode-rail + .episodes-grid {
+  .rail + .episodes-grid {
     margin-top: clamp(28px, 3vw, 40px);
-  }
-  .social-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: clamp(20px, 2.5vw, 32px);
-    align-items: start;
   }
   [data-collapsible]:not(.is-open) [data-extra] {
     display: none;
@@ -605,7 +617,7 @@ const facts = [
 </style>
 
 <script>
-  // Episode rail: each arrow click moves one full screen of tiles (five on desktop).
+  // Rails: each arrow click moves one full view (five episodes / three posts on desktop).
   document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
     const track = rail.querySelector<HTMLElement>('[data-rail-track]')!;
     const prev = rail.querySelector<HTMLButtonElement>('[data-rail-prev]')!;
@@ -621,9 +633,11 @@ const facts = [
     const go = (dir: 1 | -1) => track.scrollBy({ left: dir * (rtl ? -1 : 1) * step() });
     next.addEventListener('click', () => go(1));
     prev.addEventListener('click', () => go(-1));
-    // Phones show a 2×2 block per view: place tiles so each block reads row by row.
+    // Episodes on phones show a 2×2 block per view: place tiles so each block reads row by row.
     const phone = matchMedia('(max-width: 560px)');
+    const blocks = rail.hasAttribute('data-rail-blocks');
     const layout = () => {
+      if (!blocks) return update();
       [...track.children].forEach((el, i) => {
         const s = (el as HTMLElement).style;
         s.gridRow = phone.matches ? String(Math.floor((i % 4) / 2) + 1) : '';
