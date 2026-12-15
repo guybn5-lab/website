@@ -200,27 +200,35 @@ const facts = [
             <span class="eyebrow">{episodeCount}</span>
           </div>
           {audioEpisodes.length > 0 && (
-            <div class="episode-tiles">
-              {audioEpisodes.map((ep, i) => (
-                <div class="item" data-extra={i >= PREVIEW.episodes ? '' : undefined}>
-                  <EpisodeCard episode={ep} lang={lang} source={episodeSource(ep.url)} fallbackImage={cover && !cover.startsWith('http') ? href(cover) : cover || undefined} />
-                </div>
-              ))}
+            <div class="episode-rail" data-rail>
+              <div class="episode-tiles" data-rail-track>
+                {audioEpisodes.map((ep) => (
+                  <div class="item">
+                    <EpisodeCard episode={ep} lang={lang} source={episodeSource(ep.url)} fallbackImage={cover && !cover.startsWith('http') ? href(cover) : cover || undefined} />
+                  </div>
+                ))}
+              </div>
+              <button type="button" class="rail-arrow rail-arrow--prev" data-rail-prev aria-label={t(lang, 'project.prevEpisodes')} hidden>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+              </button>
+              <button type="button" class="rail-arrow rail-arrow--next" data-rail-next aria-label={t(lang, 'project.nextEpisodes')} hidden>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+              </button>
             </div>
           )}
           {episodeEmbeds.length > 0 && (
             <div class="episodes-grid">
               {episodeEmbeds.map((e, i) => (
-                <div class="item" data-extra={audioEpisodes.length + i >= PREVIEW.episodes ? '' : undefined}>
+                <div class="item" data-extra={i >= PREVIEW.episodes ? '' : undefined}>
                   <Embed url={e.url} title={e.title || title} />
                 </div>
               ))}
             </div>
           )}
           {audioEpisodes.some((ep) => ep.audio) && <EpisodePlayer lang={lang} />}
-          {episodeCount > PREVIEW.episodes && (
+          {episodeEmbeds.length > PREVIEW.episodes && (
             <button type="button" class="btn show-all" data-show-all>
-              {t(lang, 'project.showAll')} ({episodeCount})
+              {t(lang, 'project.showAll')} ({episodeEmbeds.length})
             </button>
           )}
         </section>
@@ -348,18 +356,98 @@ const facts = [
     gap: 16px clamp(16px, 2vw, 28px);
     align-items: start;
   }
+  .episode-rail {
+    --per: 5;
+    --gap: clamp(16px, 2vw, 28px);
+    position: relative;
+    container-type: inline-size;
+  }
   .episode-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    gap: clamp(28px, 3vw, 40px) clamp(16px, 2vw, 28px);
-    align-items: start;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
   }
-  @media (max-width: 560px) {
-    .episode-tiles {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  .episode-tiles::-webkit-scrollbar {
+    display: none;
+  }
+  .episode-tiles > .item {
+    scroll-snap-align: start;
+  }
+  .rail-arrow {
+    position: absolute;
+    /* centred on the square artwork */
+    top: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per) / 2);
+    translate: 0 -50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .rail-arrow[hidden] {
+    display: none;
+  }
+  .rail-arrow:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .rail-arrow:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .rail-arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+  :global([dir='rtl']) .rail-arrow svg {
+    transform: scaleX(-1);
+  }
+  .rail-arrow--next {
+    inset-inline-end: -26px;
+  }
+  .rail-arrow--prev {
+    inset-inline-start: -26px;
+  }
+  @media (max-width: 900px) {
+    .episode-rail {
+      --per: 3;
     }
   }
-  .episode-tiles + .episodes-grid {
+  @media (max-width: 560px) {
+    .episode-rail {
+      --per: 2;
+    }
+    .rail-arrow {
+      width: 42px;
+      height: 42px;
+    }
+    .rail-arrow--next {
+      inset-inline-end: -8px;
+    }
+    .rail-arrow--prev {
+      inset-inline-start: -8px;
+    }
+  }
+  .episode-rail + .episodes-grid {
     margin-top: clamp(28px, 3vw, 40px);
   }
   .social-grid {
@@ -512,6 +600,27 @@ const facts = [
 </style>
 
 <script>
+  // Episode rail: each arrow click moves one full screen of tiles (five on desktop).
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
+    const track = rail.querySelector<HTMLElement>('[data-rail-track]')!;
+    const prev = rail.querySelector<HTMLButtonElement>('[data-rail-prev]')!;
+    const next = rail.querySelector<HTMLButtonElement>('[data-rail-next]')!;
+    const rtl = getComputedStyle(track).direction === 'rtl';
+    const update = () => {
+      const pos = Math.abs(track.scrollLeft);
+      const max = track.scrollWidth - track.clientWidth;
+      prev.hidden = pos <= 2;
+      next.hidden = pos >= max - 2;
+    };
+    const step = () => track.clientWidth + parseFloat(getComputedStyle(track).columnGap || '0');
+    const go = (dir: 1 | -1) => track.scrollBy({ left: dir * (rtl ? -1 : 1) * step() });
+    next.addEventListener('click', () => go(1));
+    prev.addEventListener('click', () => go(-1));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+
   document.querySelectorAll<HTMLElement>('[data-collapsible]').forEach((section) => {
     section.querySelector('[data-show-all]')?.addEventListener('click', (e) => {
       section.classList.add('is-open');

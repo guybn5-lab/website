@@ -199,6 +199,14 @@
     "seek": {
       "en": "Seek",
       "he": "דילוג"
+    },
+    "nextEpisodes": {
+      "en": "Next episodes",
+      "he": "הפרקים הבאים"
+    },
+    "prevEpisodes": {
+      "en": "Previous episodes",
+      "he": "הפרקים הקודמים"
     }
   },
   "teaching": {
