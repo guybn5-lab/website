@@ -151,7 +151,13 @@ const facts = [
                     <ul class="credits">
                       {p.credits.map((c) => (
                         <li>
-                          <span class="muted">{localize(c.role, lang)}</span> {localize(c.name, lang)}
+                          <span class="muted">{localize(c.role, lang)}</span>{' '}
+                          {/* Several people ("A & B") may wrap between names, never inside one. */}
+                          {localize(c.name, lang)
+                            .split(/(?<=\s&)\s+|(?<=,)\s+/)
+                            .map((part) => (
+                              <span class="name">{part}</span>
+                            ))}
                         </li>
                       ))}
                     </ul>
@@ -535,6 +541,15 @@ const facts = [
     padding: 0;
     display: grid;
     gap: 4px;
+  }
+  /* Break between the role and the name, never inside either. */
+  .credits li {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.3em;
+  }
+  .credits span {
+    white-space: nowrap;
   }
   .festivals {
     margin-top: 40px;
