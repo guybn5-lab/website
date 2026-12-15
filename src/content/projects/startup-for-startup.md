@@ -30,9 +30,6 @@ description:
 
     בנוסף הושק גם הפודקאסט הבינלאומי הראשון של monday.com, שבו יזמים ומנהלים חולקים סיפורים, תובנות וניסיון.
 cover: /images/projects/startup-for-startup.webp
-video:
-  provider: youtube
-  id: Q7AXhhIu9yA
 links:
   - label:
       en: Startup for Startup Global — Spotify
@@ -61,6 +58,9 @@ videos:
     id: XDAfcraQDGo
     title: ארבעת האתגרים האופרטיביים של סטארטאפ בצמיחה
     duration: '9:45'
+  - provider: youtube
+    id: Q7AXhhIu9yA
+    title: גיוס עובדים ראשונים
 stills:
   - /images/projects/startup-for-startup-2.webp
   - /images/projects/startup-for-startup-1.webp
