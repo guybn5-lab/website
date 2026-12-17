@@ -100,7 +100,6 @@ const reelSrc = embedUrl(site.showreel.full);
     <ol>
       {
         categories.map((c, i) => {
-          const n = byCategory(c).length;
           return (
             <li class="reveal">
               <a href={localHref(lang, `/${c}/`)}>
@@ -108,7 +107,6 @@ const reelSrc = embedUrl(site.showreel.full);
                 <span class="name">{categoryLabels[c][lang]}</span>
                 <span class="desc">{categoryIntros[c][lang]}</span>
                 <span class="count">
-                  {n > 0 ? n : ''}
                   <span class="arrow" aria-hidden="true">
                     →
                   </span>
