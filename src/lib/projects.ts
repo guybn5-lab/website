@@ -96,7 +96,7 @@ export function localDuration(value: string | undefined, lang: Lang) {
     .replace(/(\d+)\s*episodes?\b/gi, '$1 פרקים')
     .replace(/(\d+)\s*seasons?\b/gi, (_, n) => (n === '1' ? 'עונה אחת' : `${n} עונות`))
     .replace(/(\d+)\s*(?:minutes?|mins?)\b/gi, '$1 דק׳')
-    .replace(/(\d+)\s*(?:hours?|hrs?|h)\b/gi, (_, n) => (n === '1' ? 'שעה' : `${n} שע׳`));
+    .replace(/(\d+)\s*(?:hours?|hrs?|h)\b/gi, (_, n) => (n === '1' ? 'שעה' : `${n} שעות`));
 }
 
 export const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
