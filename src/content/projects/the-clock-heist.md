@@ -11,7 +11,7 @@ highlight:
   en: '#1 on Apple Podcasts in Israel.'
   he: מקום ראשון ב-Apple Podcasts בישראל.
 year: '2023'
-duration: 7 episodes
+duration: 5 episodes
 role:
   en: Writer & Executive Producer
   he: כותב ומפיק
