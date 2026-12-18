@@ -1,7 +1,7 @@
 /**
  * Cover images for Instagram posts and TikTok videos, fetched once at build time.
  *
- * TikTok gives a cover through its public oEmbed API.
+ * TikTok covers come from the video's public page.
  * Instagram no longer gives covers through its official oEmbed API, so we read the
  * preview image from the post's public embed page (or its og:image tag). The image is
  * copied into the site at /social/<code>.jpg because Instagram's image links expire.
@@ -78,16 +78,27 @@ async function findImageUrls(code: string): Promise<string[]> {
   return found;
 }
 
-/** TikTok's cover for a video, from its oEmbed. */
+/**
+ * TikTok's cover for a video. Its oEmbed no longer includes one, so read the video's public
+ * page: its data has the portrait cover ("cover", "originCover"); og:image is a wide share card,
+ * used only as a last resort.
+ */
 async function findTiktokImageUrls(id: string): Promise<string[]> {
+  const page = tiktokLinks.get(id) ?? `https://www.tiktok.com/@_/video/${id}`;
+  const found: string[] = [];
   try {
-    const page = tiktokLinks.get(id) ?? `https://www.tiktok.com/@_/video/${id}`;
-    const res = await get(`https://www.tiktok.com/oembed?url=${encodeURIComponent(page)}`, BROWSER_UA);
-    const data = (await res.json()) as { thumbnail_url?: string };
-    return data.thumbnail_url ? [data.thumbnail_url] : [];
-  } catch {
-    return [];
-  }
+    const html = await (await get(page, BROWSER_UA)).text();
+    for (const field of ['cover', 'originCover', 'dynamicCover']) {
+      const raw = html.match(new RegExp(`"${field}":"(https:[^"]+)"`))?.[1];
+      if (raw) found.push(JSON.parse(`"${raw}"`));
+    }
+  } catch {}
+  try {
+    const html = await (await get(page, PREVIEW_UA)).text();
+    const og = html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/)?.[1];
+    if (og) found.push(decode(og));
+  } catch {}
+  return [...new Set(found)];
 }
 
 /** TikTok covers are often WebP or HEIC; save every cover as a JPEG so the .jpg name is true. */
