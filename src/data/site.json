@@ -45,36 +45,80 @@
       "url": "https://www.facebook.com/guy.binnoun"
     }
   ],
-  "clients": {
-    "en": [
-      "The Guardian",
-      "ynet",
-      "PI Media",
-      "monday.com",
-      "monday.com Foundation",
-      "Wix",
-      "Check Point",
-      "Shufersal",
-      "Yad Vashem",
-      "Hillel",
-      "Under the Radar",
-      "Radical"
-    ],
-    "he": [
-      "הגרדיאן",
-      "ynet",
-      "עושים היסטוריה",
-      "monday.com",
-      "קרן monday.com",
-      "וויקס",
-      "צ׳ק פוינט",
-      "שופרסל",
-      "יד ושם",
-      "עמותת הלל",
-      "מתחת לרדאר",
-      "רדיקל"
-    ]
-  },
+  "clients": [
+    {
+      "name": {
+        "en": "The Guardian",
+        "he": "הגרדיאן"
+      }
+    },
+    {
+      "name": {
+        "en": "ynet",
+        "he": "ynet"
+      }
+    },
+    {
+      "name": {
+        "en": "PI Media",
+        "he": "עושים היסטוריה"
+      }
+    },
+    {
+      "name": {
+        "en": "monday.com",
+        "he": "monday.com"
+      }
+    },
+    {
+      "name": {
+        "en": "monday.com Foundation",
+        "he": "קרן monday.com"
+      }
+    },
+    {
+      "name": {
+        "en": "Wix",
+        "he": "וויקס"
+      }
+    },
+    {
+      "name": {
+        "en": "Check Point",
+        "he": "צ׳ק פוינט"
+      }
+    },
+    {
+      "name": {
+        "en": "Shufersal",
+        "he": "שופרסל"
+      }
+    },
+    {
+      "name": {
+        "en": "Yad Vashem",
+        "he": "יד ושם"
+      }
+    },
+    {
+      "name": {
+        "en": "Hillel",
+        "he": "עמותת הלל"
+      }
+    },
+    {
+      "name": {
+        "en": "Under the Radar",
+        "he": "מתחת לרדאר"
+      }
+    },
+    {
+      "name": {
+        "en": "Radical",
+        "he": "רדיקל"
+      }
+    }
+  ],
   "nameStory": {
     "badge": {
       "en": "Fun Fact",

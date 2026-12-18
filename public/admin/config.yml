@@ -198,7 +198,19 @@ collections:
                 media_folder: /public/images
                 public_folder: /images
               - { label: Full showreel, name: full, widget: object, required: false, fields: [*provider, *videoId] }
-          - { label: Outlets & clients (About page), name: clients, widget: object, fields: [*enList, *heList] }
+          - label: Outlets & clients (moving strip on the About page)
+            name: clients
+            widget: list
+            required: false
+            summary: '{{name.en}}'
+            fields:
+              - { label: Name, name: name, widget: object, fields: [*en, *he] }
+              - label: Logo (SVG, or PNG with a transparent background — optional; without it the name is shown)
+                name: logo
+                widget: image
+                required: false
+                media_folder: /public/images/logos
+                public_folder: /images/logos
           - label: Courses (Knowledge Sharing page, newest first)
             name: courses
             widget: list

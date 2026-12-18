@@ -1,0 +1,118 @@
+---
+/**
+ * Clients as a slowly scrolling strip of logos. Pauses on hover; stands still (and wraps)
+ * for visitors who prefer reduced motion. A client without a logo shows its name.
+ */
+import { href, type Lang } from '../i18n/ui';
+import { localize } from '../lib/projects';
+
+interface Props {
+  clients: { name: { en: string; he: string } | string; logo?: string }[];
+  lang: Lang;
+}
+const { clients, lang } = Astro.props;
+const items = clients.map((c) => ({
+  name: localize(c.name, lang),
+  logo: c.logo ? (c.logo.startsWith('http') ? c.logo : href(c.logo)) : '',
+}));
+// About 3.5 seconds per logo keeps the pace calm whatever the number of clients.
+const duration = `${Math.max(20, items.length * 3.5)}s`;
+---
+
+<div class="strip" dir="ltr" style={`--duration: ${duration}`}>
+  <ul class="track">
+    {
+      [0, 1].map((copy) =>
+        items.map((c) => (
+          <li aria-hidden={copy ? 'true' : undefined} class:list={{ copy: copy === 1 }}>
+            {c.logo ? (
+              <img src={c.logo} alt={copy ? '' : c.name} title={c.name} loading="lazy" decoding="async" />
+            ) : (
+              <span class="name" dir="auto">
+                {c.name}
+              </span>
+            )}
+          </li>
+        )),
+      )
+    }
+  </ul>
+</div>
+
+<style>
+  .strip {
+    /* Its width comes from the page, never from the (very wide) track. */
+    contain: inline-size;
+    max-width: 100%;
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    padding-block: clamp(26px, 3vw, 38px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: scroll var(--duration) linear infinite;
+  }
+  .strip:hover .track {
+    animation-play-state: paused;
+  }
+  @keyframes scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  li {
+    flex: none;
+    display: grid;
+    place-items: center;
+    height: 44px;
+    padding-inline: clamp(24px, 3vw, 40px);
+  }
+  img {
+    display: block;
+    max-height: 40px;
+    max-width: 150px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.6;
+    transition:
+      filter 0.3s,
+      opacity 0.3s;
+  }
+  li:hover img {
+    filter: none;
+    opacity: 1;
+  }
+  .name {
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  li:hover .name {
+    color: var(--fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .track {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+      row-gap: 16px;
+    }
+    .copy {
+      display: none;
+    }
+  }
+</style>

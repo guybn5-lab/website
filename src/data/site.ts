@@ -43,8 +43,8 @@ export interface SiteData {
    * - full: the full reel with sound, opened from the "Watch showreel" button.
    */
   showreel: { loop: string; poster: string; full: VideoRef };
-  /** Outlets and clients — shown on the About page. */
-  clients: { en: string[]; he: string[] };
+  /** Outlets and clients — a moving strip on the About page. A client without a logo shows its name. */
+  clients: { name: Localized; logo?: string }[];
   /** Courses and workshops — listed on the Knowledge Sharing page. Newest first. */
   courses: { years: string; title: Localized; where: Localized }[];
   /** Hidden "why two names?" fun fact — a stamp on the Knowledge Sharing page. Empty story hides the stamp. */
@@ -55,6 +55,13 @@ export interface SiteData {
 const json = data as Partial<SiteData>;
 const empty = { en: '', he: '' };
 const emptyList = { en: [], he: [] };
+
+/** Clients used to be two lists of names ({ en: [...], he: [...] }); accept both shapes. */
+function clientList(c: unknown): SiteData['clients'] {
+  if (Array.isArray(c)) return c.filter((x) => x?.name);
+  const old = (c ?? {}) as { en?: string[]; he?: string[] };
+  return (old.en ?? []).map((en, i) => ({ name: { en, he: old.he?.[i] || en } }));
+}
 
 export const site: SiteData = {
   ...json,
@@ -79,7 +86,7 @@ export const site: SiteData = {
     ...json.showreel,
     full: { provider: '', id: '', ...json.showreel?.full },
   },
-  clients: { ...emptyList, ...json.clients },
+  clients: clientList(json.clients),
   courses: json.courses ?? [],
   nameStory: {
     badge: { ...empty, ...json.nameStory?.badge },
