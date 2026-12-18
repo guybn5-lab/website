@@ -11,10 +11,32 @@ interface Props {
   lang: Lang;
 }
 const { clients, lang } = Astro.props;
-const items = clients.map((c) => ({
-  name: localize(c.name, lang),
-  logo: c.logo ? (c.logo.startsWith('http') ? c.logo : href(c.logo)) : '',
-}));
+/** Width/height of a local logo, read at build time; undefined if it can't be read. */
+async function ratioOf(path: string) {
+  if (!path || path.startsWith('http')) return undefined;
+  try {
+    const sharp = (await import('sharp')).default;
+    const { width, height } = await sharp(`public${path}`).metadata();
+    return width && height ? width / height : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// Give every logo about the same visual weight: wide logos get shorter, square ones taller.
+const AREA = 42 * 120;
+const items = await Promise.all(
+  clients.map(async (c) => {
+    const ratio = c.logo ? await ratioOf(c.logo) : undefined;
+    const h = ratio ? Math.min(58, Math.max(22, Math.sqrt(AREA / ratio))) : 40;
+    const w = ratio ? Math.min(170, h * ratio) : undefined;
+    return {
+      name: localize(c.name, lang),
+      logo: c.logo ? (c.logo.startsWith('http') ? c.logo : href(c.logo)) : '',
+      size: w ? `width:${Math.round(w)}px;height:${Math.round(w / ratio!)}px` : '',
+    };
+  }),
+);
 // About 3.5 seconds per logo keeps the pace calm whatever the number of clients.
 const duration = `${Math.max(20, items.length * 3.5)}s`;
 ---
@@ -26,7 +48,7 @@ const duration = `${Math.max(20, items.length * 3.5)}s`;
         items.map((c) => (
           <li aria-hidden={copy ? 'true' : undefined} class:list={{ copy: copy === 1 }}>
             {c.logo ? (
-              <img src={c.logo} alt={copy ? '' : c.name} title={c.name} loading="lazy" decoding="async" />
+              <img src={c.logo} alt={copy ? '' : c.name} title={c.name} style={c.size} decoding="async" />
             ) : (
               <span class="name" dir="auto">
                 {c.name}
@@ -71,14 +93,16 @@ const duration = `${Math.max(20, items.length * 3.5)}s`;
     flex: none;
     display: grid;
     place-items: center;
-    height: 44px;
+    height: 64px;
     padding-inline: clamp(24px, 3vw, 40px);
   }
   img {
     display: block;
-    max-height: 40px;
-    max-width: 150px;
+    max-height: 58px;
+    max-width: 170px;
     object-fit: contain;
+    /* Any leftover white background disappears into the page. */
+    mix-blend-mode: multiply;
     filter: grayscale(1);
     opacity: 0.6;
     transition:
