@@ -141,6 +141,13 @@
       },
       "logo": "/images/logos/radical.png",
       "project": "radical"
+    },
+    {
+      "name": {
+        "en": "Mifal HaPais (Israel's national lottery) Council for Culture and Arts",
+        "he": "מועצת הפיס לתרבות ואמנות"
+      },
+      "logo": "/images/logos/pasted-image-1797624061174.png"
     }
   ],
   "nameStory": {
