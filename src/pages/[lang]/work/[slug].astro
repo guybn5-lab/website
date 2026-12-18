@@ -19,6 +19,7 @@ import {
   paragraphs,
   projects,
   youtubeThumb,
+  localDuration,
 } from '../../../lib/projects';
 
 export const getStaticPaths = () =>
@@ -67,7 +68,7 @@ const facts = [
   { label: t(lang, 'project.format'), value: p.format ? localize(formatLabels[p.format], lang) : '' },
   { label: t(lang, 'project.role'), value: localize(p.role, lang) },
   { label: t(lang, 'project.year'), value: p.year ? String(p.year) : '' },
-  { label: t(lang, 'project.duration'), value: p.duration ?? '' },
+  { label: t(lang, 'project.duration'), value: localDuration(p.duration, lang) },
 ].filter((f) => f.value);
 ---
 
@@ -203,7 +204,7 @@ const facts = [
                 />
                 <p class="ep-title">
                   {localize(v.title, lang)}
-                  {v.duration && <span class="muted"> · {v.duration}</span>}
+                  {v.duration && <span class="muted"> · {localDuration(v.duration, lang)}</span>}
                 </p>
               </li>
             ))}

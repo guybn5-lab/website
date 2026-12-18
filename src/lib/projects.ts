@@ -84,6 +84,21 @@ export const featured = () => {
 export const localize = (value: Localized | string | undefined, lang: Lang) =>
   value == null ? '' : typeof value === 'string' ? value : value[lang] || value.en || value.he;
 
+/**
+ * A length like "8 episodes", "45 min" or "1 hr", written once in English, in the page's language.
+ * Anything it doesn't recognise is shown as written.
+ */
+export function localDuration(value: string | undefined, lang: Lang) {
+  if (!value) return '';
+  if (lang !== 'he') return value;
+  return value
+    .replace(/\b1\s*episodes?\b/i, 'פרק אחד')
+    .replace(/(\d+)\s*episodes?\b/gi, '$1 פרקים')
+    .replace(/(\d+)\s*seasons?\b/gi, (_, n) => (n === '1' ? 'עונה אחת' : `${n} עונות`))
+    .replace(/(\d+)\s*(?:minutes?|mins?)\b/gi, '$1 דק׳')
+    .replace(/(\d+)\s*(?:hours?|hrs?|h)\b/gi, (_, n) => (n === '1' ? 'שעה' : `${n} שע׳`));
+}
+
 export const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
 export const coverFor = (p: Project) => {

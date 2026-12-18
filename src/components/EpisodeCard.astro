@@ -4,6 +4,7 @@
  * shared <EpisodePlayer>, so the tile itself carries no player.
  */
 import { t, type Lang } from '../i18n/ui';
+import { localDuration } from '../lib/projects';
 
 interface Props {
   episode: {
@@ -26,7 +27,7 @@ const date = e.date
       new Date(e.date),
     )
   : '';
-const duration = e.duration && lang === 'he' ? e.duration.replace('min', 'דק׳') : e.duration;
+const duration = localDuration(e.duration, lang);
 const image = e.image || fallbackImage;
 ---
 
