@@ -4,6 +4,7 @@
 @import '@fontsource/heebo/500.css';
 @import '@fontsource/frank-ruhl-libre/400.css';
 @import '@fontsource/frank-ruhl-libre/500.css';
+@import '@fontsource/suez-one/400.css';
 
 :root {
   --bg: #f5f2ec; /* warm paper */
@@ -30,6 +31,8 @@
 
 :root[lang='he'] {
   --font-body: 'Heebo', 'Inter Variable', system-ui, sans-serif;
+  /* Hebrew headings: Suez One (one weight only — never synthesise bold). */
+  --font-display: 'Suez One', 'Frank Ruhl Libre', Georgia, serif;
 }
 
 *,
@@ -95,6 +98,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  font-synthesis: none;
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -287,4 +291,9 @@ p {
   margin-bottom: clamp(28px, 3.5vw, 48px);
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
+}
+
+/* English text on Hebrew pages (e.g. episode titles) keeps the English heading font. */
+:root[lang='he'] [lang='en'] {
+  --font-display: 'Frank Ruhl Libre', Georgia, serif;
 }
