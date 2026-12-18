@@ -7,7 +7,7 @@ import Embed from '../../../components/Embed.astro';
 import EpisodeCard from '../../../components/EpisodeCard.astro';
 import EpisodePlayer from '../../../components/EpisodePlayer.astro';
 import SocialTile from '../../../components/SocialTile.astro';
-import { getThumb, instagramCode } from '../../../lib/social-thumbs';
+import { getThumb, socialCode } from '../../../lib/social-thumbs';
 import { projectVideos } from '../../../lib/youtube';
 import { embedKind, isSocial } from '../../../lib/embeds';
 import { categoryLabels, formatLabels, href, languages, localHref, t, type Lang } from '../../../i18n/ui';
@@ -46,13 +46,13 @@ const audioEpisodes = p.episodes ?? [];
 const episodeCount = audioEpisodes.length + episodeEmbeds.length;
 const episodeSource = (url?: string) =>
   url?.includes('theguardian.com') ? 'The Guardian' : url?.includes('podcasts.apple.com') ? 'Apple Podcasts' : undefined;
-// Instagram posts become cover tiles when we could save their cover at build time;
+// Instagram posts and TikTok videos become cover tiles when we could save their cover at build time;
 // anything else (or a failed fetch) keeps the normal embed.
 const socialEmbeds = await Promise.all(
   embeds
     .filter((e) => isSocial(e.url))
     .map(async (e) => {
-      const code = instagramCode(e.url);
+      const code = socialCode(e.url);
       return { ...e, code, tile: code ? Boolean(await getThumb(code)) : false };
     }),
 );

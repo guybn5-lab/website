@@ -1,6 +1,7 @@
 /**
- * Cover images for Instagram posts, fetched once at build time.
+ * Cover images for Instagram posts and TikTok videos, fetched once at build time.
  *
+ * TikTok gives a cover through its public oEmbed API.
  * Instagram no longer gives covers through its official oEmbed API, so we read the
  * preview image from the post's public embed page (or its og:image tag). The image is
  * copied into the site at /social/<code>.jpg because Instagram's image links expire.
@@ -19,7 +20,27 @@ export const instagramCode = (url: string) => {
   return kind === 'instagram' ? src.match(/\/(?:p|reel|tv)\/([\w-]+)/)?.[1] : undefined;
 };
 
-export const isReel = (url: string) => /\/(reel|tv)\//.test(url);
+/** TikTok covers are saved under "tt-<video id>". */
+const TIKTOK_PREFIX = 'tt-';
+/** Each TikTok video's original link, by id: TikTok's oEmbed wants the real link. */
+const tiktokLinks = new Map<string, string>();
+
+/** The file name a post's cover is saved under, if it is an Instagram post or a TikTok video. */
+export const socialCode = (url: string) => {
+  const { src, kind } = embedKind(url);
+  if (kind === 'tiktok') {
+    const id = src.match(/(\d+)$/)?.[1];
+    if (!id) return undefined;
+    tiktokLinks.set(id, url.split('?')[0]);
+    return TIKTOK_PREFIX + id;
+  }
+  return instagramCode(url);
+};
+
+export const socialPlatform = (url: string) => (embedKind(url).kind === 'tiktok' ? 'tiktok' : 'instagram');
+
+/** Videos (reels and every TikTok) get a play button on their tile. */
+export const isReel = (url: string) => /\/(reel|tv)\//.test(url) || socialPlatform(url) === 'tiktok';
 
 /** Site-relative path of a post's saved cover. */
 export const thumbPath = (code: string) => `/social/${code}.jpg`;
@@ -57,13 +78,37 @@ async function findImageUrls(code: string): Promise<string[]> {
   return found;
 }
 
+/** TikTok's cover for a video, from its oEmbed. */
+async function findTiktokImageUrls(id: string): Promise<string[]> {
+  try {
+    const page = tiktokLinks.get(id) ?? `https://www.tiktok.com/@_/video/${id}`;
+    const res = await get(`https://www.tiktok.com/oembed?url=${encodeURIComponent(page)}`, BROWSER_UA);
+    const data = (await res.json()) as { thumbnail_url?: string };
+    return data.thumbnail_url ? [data.thumbnail_url] : [];
+  } catch {
+    return [];
+  }
+}
+
+/** TikTok covers are often WebP or HEIC; save every cover as a JPEG so the .jpg name is true. */
+async function toJpeg(bytes: Uint8Array) {
+  try {
+    const sharp = (await import('sharp')).default;
+    return new Uint8Array(await sharp(bytes).rotate().jpeg({ quality: 82 }).toBuffer());
+  } catch {
+    return bytes;
+  }
+}
+
 async function download(code: string): Promise<Uint8Array | null> {
-  for (const url of await findImageUrls(code)) {
+  const tiktok = code.startsWith(TIKTOK_PREFIX);
+  const urls = tiktok ? await findTiktokImageUrls(code.slice(TIKTOK_PREFIX.length)) : await findImageUrls(code);
+  for (const url of urls) {
     try {
       const res = await get(url, BROWSER_UA);
       if (!res.headers.get('content-type')?.startsWith('image/')) continue;
       const bytes = new Uint8Array(await res.arrayBuffer());
-      if (bytes.length > 2_000) return bytes;
+      if (bytes.length > 2_000) return tiktok ? toJpeg(bytes) : bytes;
     } catch {}
   }
   return null;
@@ -71,7 +116,7 @@ async function download(code: string): Promise<Uint8Array | null> {
 
 const cache = new Map<string, Promise<Uint8Array | null>>();
 
-/** The cover image for a post, or null if Instagram wouldn't give us one. */
+/** The cover image for a post, or null if Instagram or TikTok wouldn't give us one. */
 export function getThumb(code: string) {
   let p = cache.get(code);
   if (!p) {
