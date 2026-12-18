@@ -19,17 +19,17 @@ role:
   en: Writer and Host
   he: כותב ומגיש
 summary:
-  en: A personal documentary series following Guy through a first war as an adult — as a reservist.
-  he: סדרה תיעודית אישית שמלווה את גיא במלחמה הראשונה שלו כמבוגר — כמילואימניק.
+  en: A personal documentary series following Guy through his first war as a reservist.
+  he: סדרה תיעודית אישית שמלווה את גיא במלחמה הראשונה שלו כמילואימניק.
 description:
   en: |-
-    A documentary podcast that follows Guy, then a 28-year-old podcast maker, through a first war as an adult and as a reservist.
+    A documentary podcast that follows Guy, then a 28-year-old podcast maker, through his first war as an adult and as a reservist.
 
-    The series explores what war does to people: the loss of innocence, thoughts about leaving the country, the search for hope, the absurd humour of a reserve unit, unity — and its absence — disappointment with the government, and living with fear and trauma.
+    The series explores war’s impact on people: the loss of innocence, the pull to leave home, the search for hope, and the absurd humour of life in a reserve unit. Against a backdrop of growing disillusionment with the government and deepening polarisation in Israeli society, it also follows the struggle to live with fear and trauma in a war that takes away any hope for peace on this piece of land.
   he: |-
-    פודקאסט תיעודי שמלווה את גיא, אז יוצר פודקאסטים בן 28, במלחמה הראשונה שלו כמבוגר וכמילואימניק.
+    פודקאסט תיעודי שמלווה את גיא, אז יוצר פודקאסטים בן 28, במלחמה הראשונה שלו כמילואימניק.
 
-    הסדרה עוסקת במה שמלחמה עושה לאנשים: אובדן התמימות, מחשבות על הגירה, החיפוש אחר תקווה, ההומור המוזר של יחידת מילואים, אחדות — והיעדרה — אכזבה מהממשלה, והחיים עם פחד וטראומה.
+    הסדרה עוסקת במה שמלחמה עושה לאנשים: אובדן התמימות, מחשבות על הגירה, החיפוש אחר תקווה, ההומור המוזר של יחידת מילואים, לצד אכזבה מהממשלה, הקרע החברתי הנוכח ברקע, והחיים במקום בו השלום מעולם לא נראה רחוק יותר.
 cover: /images/projects/my-first-war.webp
 spotify:
   type: episode
