@@ -3,11 +3,11 @@
  * Clients as a slowly scrolling strip of logos. Pauses on hover; stands still (and wraps)
  * for visitors who prefer reduced motion. A client without a logo shows its name.
  */
-import { href, type Lang } from '../i18n/ui';
-import { localize } from '../lib/projects';
+import { href, localHref, type Lang } from '../i18n/ui';
+import { localize, projects } from '../lib/projects';
 
 interface Props {
-  clients: { name: { en: string; he: string } | string; logo?: string }[];
+  clients: { name: { en: string; he: string } | string; logo?: string; project?: string }[];
   lang: Lang;
 }
 const { clients, lang } = Astro.props;
@@ -33,6 +33,8 @@ const items = await Promise.all(
     return {
       name: localize(c.name, lang),
       logo: c.logo ? (c.logo.startsWith('http') ? c.logo : href(c.logo)) : '',
+      // Only link to project pages that exist.
+      link: projects.some((p) => p.slug === c.project) ? localHref(lang, `/work/${c.project}/`) : '',
       size: w ? `width:${Math.round(w)}px;height:${Math.round(w / ratio!)}px` : '',
     };
   }),
@@ -45,17 +47,22 @@ const duration = `${Math.max(20, items.length * 3.5)}s`;
   <ul class="track">
     {
       [0, 1].map((copy) =>
-        items.map((c) => (
-          <li aria-hidden={copy ? 'true' : undefined} class:list={{ copy: copy === 1 }}>
-            {c.logo ? (
-              <img src={c.logo} alt={copy ? '' : c.name} title={c.name} style={c.size} decoding="async" />
-            ) : (
-              <span class="name" dir="auto">
-                {c.name}
-              </span>
-            )}
-          </li>
-        )),
+        items.map((c) => {
+          const Wrap = c.link ? 'a' : 'div';
+          return (
+            <li aria-hidden={copy ? 'true' : undefined} class:list={{ copy: copy === 1 }}>
+              <Wrap class="item" href={c.link || undefined} tabindex={c.link && copy ? -1 : undefined}>
+                {c.logo ? (
+                  <img src={c.logo} alt={copy ? '' : c.name} title={c.name} style={c.size} decoding="async" />
+                ) : (
+                  <span class="name" dir="auto">
+                    {c.name}
+                  </span>
+                )}
+              </Wrap>
+            </li>
+          );
+        }),
       )
     }
   </ul>
@@ -109,7 +116,19 @@ const duration = `${Math.max(20, items.length * 3.5)}s`;
       filter 0.3s,
       opacity 0.3s;
   }
-  li:hover img {
+  .item {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.item:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+  }
+  li:hover img,
+  a.item:focus-visible img {
     filter: none;
     opacity: 1;
   }

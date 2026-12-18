@@ -51,84 +51,96 @@
         "en": "The Guardian",
         "he": "הגרדיאן"
       },
-      "logo": "/images/logos/the-guardian.png"
+      "logo": "/images/logos/the-guardian.png",
+      "project": "today-in-focus"
     },
     {
       "name": {
         "en": "ynet",
         "he": "ynet"
       },
-      "logo": "/images/logos/ynet.png"
+      "logo": "/images/logos/ynet.png",
+      "project": "making-headlines"
     },
     {
       "name": {
         "en": "PI Media",
         "he": "עושים היסטוריה"
       },
-      "logo": "/images/logos/pi-media.png"
+      "logo": "/images/logos/pi-media.png",
+      "project": "the-answer"
     },
     {
       "name": {
         "en": "monday.com",
         "he": "monday.com"
       },
-      "logo": "/images/logos/monday-com.png"
+      "logo": "/images/logos/monday-com.png",
+      "project": "startup-for-startup"
     },
     {
       "name": {
         "en": "monday.com Foundation",
         "he": "קרן monday.com"
       },
-      "logo": "/images/logos/monday-com-foundation.png"
+      "logo": "/images/logos/monday-com-foundation.png",
+      "project": "techschool"
     },
     {
       "name": {
         "en": "Wix",
         "he": "וויקס"
       },
-      "logo": "/images/logos/wix.png"
+      "logo": "/images/logos/wix.png",
+      "project": "wix-engineering"
     },
     {
       "name": {
         "en": "Check Point",
         "he": "צ׳ק פוינט"
       },
-      "logo": "/images/logos/check-point.png"
+      "logo": "/images/logos/check-point.png",
+      "project": "cp-radio"
     },
     {
       "name": {
         "en": "Shufersal",
         "he": "שופרסל"
       },
-      "logo": "/images/logos/shufersal.png"
+      "logo": "/images/logos/shufersal.png",
+      "project": "shufersal"
     },
     {
       "name": {
         "en": "Yad Vashem",
         "he": "יד ושם"
       },
-      "logo": "/images/logos/yad-vashem.png"
+      "logo": "/images/logos/yad-vashem.png",
+      "project": "on-the-holocaust"
     },
     {
       "name": {
         "en": "Hillel",
         "he": "עמותת הלל"
       },
-      "logo": "/images/logos/hillel.png"
+      "logo": "/images/logos/hillel.png",
+      "project": "off-the-derech"
     },
     {
       "name": {
         "en": "Under the Radar",
         "he": "מתחת לרדאר"
       },
-      "logo": "/images/logos/under-the-radar.png"
+      "logo": "/images/logos/under-the-radar.png",
+      "project": "under-the-radar"
     },
     {
       "name": {
         "en": "Radical",
         "he": "רדיקל"
       },
-      "logo": "/images/logos/radical.png"
+      "logo": "/images/logos/radical.png",
+      "project": "radical"
     }
   ],
   "nameStory": {

@@ -44,7 +44,7 @@ export interface SiteData {
    */
   showreel: { loop: string; poster: string; full: VideoRef };
   /** Outlets and clients — a moving strip on the About page. A client without a logo shows its name. */
-  clients: { name: Localized; logo?: string }[];
+  clients: { name: Localized; logo?: string; /** Slug of the project page its logo links to. */ project?: string }[];
   /** Courses and workshops — listed on the Knowledge Sharing page. Newest first. */
   courses: { years: string; title: Localized; where: Localized }[];
   /** Hidden "why two names?" fun fact — a stamp on the Knowledge Sharing page. Empty story hides the stamp. */

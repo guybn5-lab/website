@@ -211,6 +211,14 @@ collections:
                 required: false
                 media_folder: /public/images/logos
                 public_folder: /images/logos
+              - label: Links to (project page opened by clicking the logo — optional)
+                name: project
+                widget: relation
+                collection: projects
+                value_field: '{{slug}}'
+                search_fields: [title.en, title.he]
+                display_fields: [title.en]
+                required: false
           - label: Courses (Knowledge Sharing page, newest first)
             name: courses
             widget: list
