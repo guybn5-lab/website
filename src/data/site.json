@@ -57,67 +57,78 @@
       "name": {
         "en": "ynet",
         "he": "ynet"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797620905629.png"
     },
     {
       "name": {
         "en": "PI Media",
         "he": "עושים היסטוריה"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797620963502.png"
     },
     {
       "name": {
         "en": "monday.com",
         "he": "monday.com"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797620999855.png"
     },
     {
       "name": {
         "en": "monday.com Foundation",
         "he": "קרן monday.com"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621060415.png"
     },
     {
       "name": {
         "en": "Wix",
         "he": "וויקס"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621144178.png"
     },
     {
       "name": {
         "en": "Check Point",
         "he": "צ׳ק פוינט"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621167503.png"
     },
     {
       "name": {
         "en": "Shufersal",
         "he": "שופרסל"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621188137.png"
     },
     {
       "name": {
         "en": "Yad Vashem",
         "he": "יד ושם"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621211108.png"
     },
     {
       "name": {
         "en": "Hillel",
         "he": "עמותת הלל"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621263949.png"
     },
     {
       "name": {
         "en": "Under the Radar",
         "he": "מתחת לרדאר"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621288460.png"
     },
     {
       "name": {
         "en": "Radical",
         "he": "רדיקל"
-      }
+      },
+      "logo": "/images/logos/pasted-image-1797621318538.png"
     }
   ],
   "nameStory": {
