@@ -8,7 +8,6 @@ why:
 steal:
   en: How Jewish it is.
   he: כמה שזה יהודי.
-link: https://books.apple.com/us/book/fierce-attachments/id525171460
 cover: /images/picks/fierce-attachments.jpg
 order: 3
 ---

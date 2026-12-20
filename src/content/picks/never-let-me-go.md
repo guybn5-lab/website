@@ -8,7 +8,6 @@ why:
 steal:
   en: Reveal the big truth sideways, through small everyday details, and let the reader put it together.
   he: לחשוף את האמת הגדולה מהצד, דרך פרטים קטנים ויומיומיים, ולתת לקורא להרכיב אותה לבד.
-link: https://books.apple.com/us/book/never-let-me-go/id419951993
 cover: /images/picks/never-let-me-go.jpg
 order: 1
 ---

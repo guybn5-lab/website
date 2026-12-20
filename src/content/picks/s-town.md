@@ -8,7 +8,6 @@ why:
 steal:
   en: When the story changes under your feet, don't hide it. Take the listener along for the turn.
   he: כשהסיפור משתנה לך מתחת לרגליים, לא להסתיר את זה. לקחת את המאזין איתך לתוך הפנייה.
-link: https://podcasts.apple.com/us/podcast/s-town/id1212558767
 cover: /images/picks/s-town.jpg
 order: 2
 ---
