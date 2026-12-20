@@ -67,12 +67,10 @@ const typeLabel = (type: string) => t(lang, `picks.${type}` as UIKey);
                     <p class="steal">{steal || why}</p>
                     {steal && why && <p class="why">{why}</p>}
                     <div class="back-foot">
-                      {p.link ? (
-                        <a href={p.link} target="_blank" rel="noopener" class="go">
-                          {title} <span class="arrow" aria-hidden="true">↗</span>
+                      {p.link && (
+                        <a href={p.link} target="_blank" rel="noopener" class="go" aria-label={title}>
+                          <span class="arrow" aria-hidden="true">↗</span>
                         </a>
-                      ) : (
-                        <span class="go">{title}</span>
                       )}
                       <button type="button" class="close" aria-label={t(lang, 'nav.close')} data-flip-close>
                         ↺
@@ -294,6 +292,7 @@ const typeLabel = (type: string) => t(lang, `picks.${type}` as UIKey);
   }
   .close {
     flex: none;
+    margin-inline-start: auto;
     width: 32px;
     height: 32px;
     border-radius: 50%;
