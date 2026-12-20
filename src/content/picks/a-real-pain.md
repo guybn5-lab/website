@@ -10,8 +10,8 @@ why:
   en: Two cousins on a heritage tour of Poland. It carries grief without ever getting heavy.
   he: שני בני דודים במסע שורשים בפולין. טיול שורשים שבמרכזו שואה - אבל בלי כבדות שואתית.
 steal:
-  en: Taking a significant personal story, and not being shy about how insignificant it really is in the grand scheme of things.
-  he: לקחת סיפור אישי בעל מטען גדול, ולא להתבייש בכמה שהוא למעשה חסר חשיבות.
+  en: Give a personal story its full weight, while laughing at what a footnote it is to a much bigger one.
+  he: לתת לסיפור אישי את מלוא המשקל, ובו בזמן לצחוק על כמה שהוא הערת שוליים לסיפור גדול בהרבה.
 cover: /images/picks/a-real-pain.jpg
 order: 5
 ---
