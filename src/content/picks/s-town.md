@@ -1,5 +1,7 @@
 ---
 type: podcast
+title:
+  en: S-Town
 creator:
   en: Brian Reed
   he: בריאן ריד

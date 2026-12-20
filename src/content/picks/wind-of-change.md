@@ -1,5 +1,7 @@
 ---
 type: podcast
+title:
+  en: Wind of Change
 creator:
   en: Patrick Radden Keefe
   he: פטריק ראדן קיף

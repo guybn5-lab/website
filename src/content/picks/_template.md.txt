@@ -4,7 +4,7 @@
 type: podcast            # podcast | book | screen (film or series) | other
 title:
   en: Title in English
-  he: השם בעברית       # leave out a language if the work has one title only
+  he: השם בעברית       # optional: leave out to show the English title on Hebrew pages
 creator:
   en: Host, author or director
   he: מגיש/ה, כותב/ת או במאי/ת

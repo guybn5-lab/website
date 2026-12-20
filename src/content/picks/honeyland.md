@@ -1,7 +1,10 @@
 ---
 type: screen
-title: Honeyland
-creator: { en: Tamara Kotevska & Ljubomir Stefanov, he: תמרה קוטבסקה ולובומיר סטפנוב }
+title:
+  en: Honeyland
+creator:
+  en: Tamara Kotevska & Ljubomir Stefanov
+  he: תמרה קוטבסקה ולובומיר סטפנוב
 why:
   en: No narration and no interviews, just years of watching one beekeeper and her world.
   he: בלי קריינות ובלי ראיונות, רק שנים של התבוננות בכוורנית אחת ובעולם שלה.

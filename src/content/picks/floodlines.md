@@ -1,7 +1,10 @@
 ---
 type: podcast
-title: Floodlines
-creator: { en: Vann R. Newkirk II · The Atlantic, he: ואן ר. ניוקירק · The Atlantic }
+title:
+  en: Floodlines
+creator:
+  en: Vann R. Newkirk II · The Atlantic
+  he: ואן ר. ניוקירק · The Atlantic
 why:
   en: Hurricane Katrina retold by the people who lived through it, and the story the media got wrong at the time.
   he: הוריקן קתרינה בעיני האנשים שחוו אותו, והסיפור שהתקשורת פספסה אז.

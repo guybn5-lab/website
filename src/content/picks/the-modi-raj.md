@@ -1,5 +1,7 @@
 ---
 type: podcast
+title:
+  en: The Modi Raj
 creator:
   en: The Economist
   he: האקונומיסט

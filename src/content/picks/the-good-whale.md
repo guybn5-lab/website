@@ -1,7 +1,10 @@
 ---
 type: podcast
-title: The Good Whale
-creator: { en: Serial Productions & The New York Times, he: Serial Productions והניו יורק טיימס }
+title:
+  en: The Good Whale
+creator:
+  en: Serial Productions & The New York Times
+  he: Serial Productions והניו יורק טיימס
 why:
   en: The story of Keiko, the orca from Free Willy, and the people who tried to set him free.
   he: הסיפור של קייקו, הלווייתן הקטלן מ"לשחרר את ווילי", ושל האנשים שניסו לשחרר אותו באמת.

@@ -1,5 +1,7 @@
 ---
 type: screen
+title:
+  en: Survive and Advance
 creator:
   en: Jonathan Hock · ESPN 30 for 30
   he: ג'ונתן הוק · ESPN 30 for 30

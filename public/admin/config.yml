@@ -170,7 +170,7 @@ collections:
           - { label: Book, value: book }
           - { label: Film or series, value: screen }
           - { label: Other, value: other }
-      - { label: Title (fill in one language if the work has a single title), name: title, widget: object, fields: [*en, *he] }
+      - { label: Title, name: title, widget: object, fields: [{ label: English (required), name: en, widget: string }, { label: Hebrew (leave empty to use the English title), name: he, widget: string, required: false }] }
       - { label: Host / author / director, name: creator, required: false, widget: object, fields: [*en, *he] }
       - { label: Why it's worth your time (one or two sentences), name: why, required: false, widget: object, fields: [*enText, *heText] }
       - { label: What I'd steal (the craft trick), name: steal, required: false, widget: object, fields: [*enText, *heText] }
