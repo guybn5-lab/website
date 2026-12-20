@@ -8,5 +8,6 @@ why:
 steal:
   en: Let the ending the audience already knows make every scene before it hit harder.
   he: לתת לסוף שהקהל כבר מכיר להפוך כל סצנה לפניו לחזקה יותר.
+cover: /images/picks/survive-and-advance.jpg
 order: 12
 ---

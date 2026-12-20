@@ -8,5 +8,6 @@ why:
 steal:
   en: When there's no footage, find another form, like animation, to show what memory feels like.
   he: כשאין חומרי ארכיון, למצוא צורה אחרת, כמו אנימציה, כדי להראות איך זיכרון מרגיש.
+cover: /images/picks/waltz-with-bashir.jpg
 order: 11
 ---
