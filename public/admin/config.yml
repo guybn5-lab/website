@@ -379,7 +379,6 @@ collections:
               - { label: "Film & TV filter / tag", name: screen, widget: object, fields: [*en, *he] }
               - { label: "Other filter / tag", name: other, widget: object, fields: [*en, *he] }
               - { label: "“What I'd steal” label", name: steal, widget: object, fields: [*en, *he] }
-              - { label: "Closing line (above the contact button)", name: outro, widget: object, fields: [*enText, *heText] }
               - { label: "Text when the page is empty", name: empty, widget: object, fields: [*en, *he] }
           - label: "About page"
             name: about
