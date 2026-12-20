@@ -13,6 +13,7 @@ There's no Wix, no database and no monthly CMS fee: the site is just files in th
 | `/{lang}/commercial/` | Commercial |
 | `/{lang}/knowledge-sharing/` | Knowledge Sharing: courses, workshops and education programmes |
 | `/{lang}/work/{project}/` | A single project: cover art or video, Spotify player, description, details, episodes, stills and a link to the next project |
+| `/{lang}/worth-stealing/` | Worth Stealing: podcasts, books, films and shows Guy recommends, each with the craft trick worth stealing. The menu link appears once there's at least one item |
 | `/{lang}/about/` | Bio, portrait, outlets and clients |
 
 Every page has a language switch that keeps you on the same page in the other language.
@@ -62,6 +63,10 @@ Everything is optional except `category` and `title`.
 - `stills`: a list of images shown below the text
 
 The projects were copied from the old Wix site. Several are missing years, roles and listening links, which you can add any time.
+
+**Worth Stealing** → one file per recommendation in `src/content/picks/`, or *Worth stealing* in the editor.
+Copy `_template.md.txt` to start. `type` is `podcast`, `book`, `screen` (film or series) or `other`; `why` is one or two sentences, and `steal` is the craft trick worth stealing.
+This page is written in the first person; the About bio stays in the third person.
 
 **Contact form** → messages are delivered by [Web3Forms](https://web3forms.com) (free), so your email address never appears on the site.
 Go to web3forms.com, enter the address that should receive messages, and paste the access key you get by email into *Site settings → Contact* in the editor (or `formAccessKey` in `src/data/site.json`).

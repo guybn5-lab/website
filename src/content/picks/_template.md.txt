@@ -1,0 +1,20 @@
+---
+# Copy this file to a new name such as my-pick.md (the name isn't shown anywhere), then fill it in.
+# Easier: use the editor at /admin/ → "Worth stealing".
+type: podcast            # podcast | book | screen (film or series) | other
+title:
+  en: Title in English
+  he: השם בעברית       # leave out a language if the work has one title only
+creator:
+  en: Host, author or director
+  he: מגיש/ה, כותב/ת או במאי/ת
+why:
+  en: One or two sentences on why it's worth your time.
+  he: משפט או שניים על למה זה שווה את הזמן.
+steal:
+  en: The one craft trick I'd steal from it.
+  he: הטריק המקצועי שהייתי גונב ממנו.
+link: https://…          # where to listen, read or watch
+cover: /images/picks/my-pick.jpg   # optional; square works best
+order: 10                # lower numbers come first
+---

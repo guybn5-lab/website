@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { picks } from '../lib/picks';
 import { categories, categoryLabels, localHref, otherLang, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -15,6 +16,8 @@ const other = otherLang(lang);
 
 const nav = [
   ...categories.map((c) => ({ path: `/${c}/`, label: categoryLabels[c][lang] })),
+  // The "Worth stealing" link appears once there's at least one recommendation.
+  ...(picks.length ? [{ path: '/worth-stealing/', label: t(lang, 'nav.picks') }] : []),
   { path: '/about/', label: t(lang, 'nav.about') },
 ];
 const current = (p: string) => (section ?? path).startsWith(p);

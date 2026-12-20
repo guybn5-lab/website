@@ -93,6 +93,10 @@
     "close": {
       "en": "Close",
       "he": "סגירה"
+    },
+    "picks": {
+      "en": "Worth Stealing",
+      "he": "שווה לגנוב"
     }
   },
   "lang": {
@@ -237,6 +241,48 @@
     "empty": {
       "en": "Workshops in podcast production, audio storytelling and video journalism — for newsrooms, organisations and students. Get in touch to plan one.",
       "he": "סדנאות בהפקת פודקאסטים, סיפור באודיו ועיתונות וידאו — למערכות חדשות, לארגונים ולסטודנטים. צרו קשר כדי לתכנן סדנה."
+    }
+  },
+  "picks": {
+    "title": {
+      "en": "Worth Stealing",
+      "he": "שווה לגנוב"
+    },
+    "intro": {
+      "en": "Podcasts, books, films and shows I keep coming back to, and the one thing I'd steal from each.",
+      "he": "פודקאסטים, ספרים, סרטים וסדרות שאני חוזר אליהם, ומה הייתי גונב מכל אחד מהם."
+    },
+    "all": {
+      "en": "All",
+      "he": "הכל"
+    },
+    "podcast": {
+      "en": "Podcasts",
+      "he": "פודקאסטים"
+    },
+    "book": {
+      "en": "Books",
+      "he": "ספרים"
+    },
+    "screen": {
+      "en": "Film & TV",
+      "he": "סרטים וסדרות"
+    },
+    "other": {
+      "en": "Other",
+      "he": "עוד"
+    },
+    "steal": {
+      "en": "What I'd steal",
+      "he": "מה הייתי גונב"
+    },
+    "outro": {
+      "en": "Found something worth stealing for your own project? Let’s talk.",
+      "he": "מצאתם משהו ששווה לגנוב לפרויקט שלכם? בואו נדבר."
+    },
+    "empty": {
+      "en": "Coming soon.",
+      "he": "בקרוב."
     }
   },
   "about": {

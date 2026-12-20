@@ -1,0 +1,270 @@
+---
+/**
+ * "Worth stealing": podcasts, books, films and shows Guy recommends, each with the craft trick worth stealing.
+ * Written in the first person. Items live in src/content/picks/ (editable at /admin/ → "Worth stealing").
+ */
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import { langPaths, t, type Lang, type UIKey } from '../../i18n/ui';
+import { pickText, pickTypes, picks } from '../../lib/picks';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const usedTypes = pickTypes.filter((type) => picks.some((p) => p.type === type));
+const typeLabel = (type: string) => t(lang, `picks.${type}` as UIKey);
+---
+
+<Base lang={lang} path="/worth-stealing/" title={t(lang, 'picks.title')} description={t(lang, 'picks.intro')}>
+  <header class="page-head wrap">
+    <h1>{t(lang, 'picks.title')}</h1>
+    <p class="intro">{t(lang, 'picks.intro')}</p>
+    {
+      usedTypes.length > 1 && (
+        <div class="filters" role="group" aria-label={t(lang, 'picks.title')}>
+          <button type="button" aria-pressed="true" data-filter="all">
+            {t(lang, 'picks.all')}
+          </button>
+          {usedTypes.map((type) => (
+            <button type="button" aria-pressed="false" data-filter={type}>
+              {typeLabel(type)}
+              <sup>{picks.filter((p) => p.type === type).length}</sup>
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </header>
+
+  <section class="wrap">
+    {
+      picks.length === 0 ? (
+        <p class="empty">{t(lang, 'picks.empty')}</p>
+      ) : (
+        <ol class="picks" data-picks>
+          {picks.map((p, i) => {
+            const title = pickText(p.title, lang);
+            const why = pickText(p.why, lang);
+            const steal = pickText(p.steal, lang);
+            const creator = pickText(p.creator, lang);
+            return (
+              <li class="pick reveal" data-type={p.type}>
+                <Media src={p.cover} alt="" seed={p.slug} ratio="1 / 1" class="pick-cover" label={title} eager={i < 4} />
+                <div class="pick-body">
+                  <p class="sub">
+                    <span>{typeLabel(p.type)}</span>
+                    {creator && <span>{creator}</span>}
+                  </p>
+                  <h2>
+                    {p.link ? (
+                      <a href={p.link} target="_blank" rel="noopener" class="link-underline">
+                        {title}
+                        <span class="arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      title
+                    )}
+                  </h2>
+                  {why && <p class="why">{why}</p>}
+                  {steal && (
+                    <div class="steal">
+                      <p class="eyebrow">{t(lang, 'picks.steal')}</p>
+                      <p>{steal}</p>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )
+    }
+  </section>
+
+  <section class="outro wrap">
+    <p>{t(lang, 'picks.outro')}</p>
+    <a class="btn btn--solid" href="#contact">{t(lang, 'nav.contact')} <span aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></a>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    padding-top: clamp(56px, 9vw, 140px);
+    padding-bottom: clamp(40px, 5vw, 72px);
+  }
+  h1 {
+    font-size: clamp(52px, 10vw, 160px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  :root[lang='he'] h1 {
+    letter-spacing: -0.01em;
+  }
+  .intro {
+    max-width: 52ch;
+    margin-top: clamp(20px, 3vw, 36px);
+    font-size: clamp(18px, 1.5vw, 21px);
+    color: var(--fg-soft);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+  .filters button {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--fg-soft);
+    transition: all 0.2s var(--ease);
+  }
+  .filters sup {
+    font-size: 9px;
+    margin-inline-start: 2px;
+  }
+  .filters button:hover {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+  .filters button[aria-pressed='true'] {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
+  }
+
+  .picks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 5vw, 80px);
+    border-top: 1px solid var(--line);
+  }
+  .pick {
+    display: grid;
+    grid-template-columns: clamp(96px, 11vw, 150px) minmax(0, 1fr);
+    gap: clamp(18px, 2vw, 28px);
+    align-items: start;
+    padding-block: clamp(28px, 3.5vw, 44px);
+    border-bottom: 1px solid var(--line);
+  }
+  .pick[hidden] {
+    display: none;
+  }
+  .pick :global(.pick-cover) {
+    border-radius: 10px;
+  }
+  .pick :global(.pick-cover .ph-label) {
+    font-size: clamp(14px, 1.4vw, 18px);
+    padding: 10%;
+  }
+  .sub {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .sub span:not(:last-child)::after {
+    content: '·';
+    margin-inline: 8px;
+    opacity: 0.7;
+  }
+  h2 {
+    font-size: clamp(24px, 2.2vw, 32px);
+    line-height: 1.15;
+  }
+  h2 a:hover {
+    color: var(--accent);
+  }
+  .arrow {
+    display: inline-block;
+    margin-inline-start: 0.25em;
+    font-size: 0.6em;
+    vertical-align: 0.35em;
+    color: var(--muted);
+  }
+  :global([dir='rtl']) .arrow {
+    transform: scaleX(-1);
+  }
+  .why {
+    margin: 12px 0 0;
+    max-width: 52ch;
+    color: var(--fg-soft);
+    line-height: 1.55;
+  }
+  .steal {
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: var(--bg-raised);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .steal .eyebrow {
+    margin: 0 0 4px;
+    color: var(--accent);
+  }
+  .steal p:last-child {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.4vw, 20px);
+    line-height: 1.4;
+  }
+  .empty {
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.2vw, 30px);
+  }
+
+  .outro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: clamp(64px, 8vw, 120px);
+  }
+  .outro p {
+    margin: 0;
+    max-width: 26ch;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.2vw, 46px);
+    line-height: 1.15;
+  }
+
+  @media (max-width: 900px) {
+    .picks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .pick {
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  // Type filter. The choice is kept in the URL (#book) so it survives Back.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = document.querySelectorAll<HTMLElement>('[data-picks] .pick');
+  const select = (type: string) => {
+    if (!buttons.some((b) => b.dataset.filter === type)) return;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === type)));
+    items.forEach((item) => {
+      item.hidden = type !== 'all' && item.dataset.type !== type;
+      item.classList.add('is-in');
+    });
+  };
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      select(btn.dataset.filter!);
+      history.replaceState(null, '', btn.dataset.filter === 'all' ? location.pathname : `#${btn.dataset.filter}`);
+    }),
+  );
+  select(location.hash.slice(1));
+</script>
