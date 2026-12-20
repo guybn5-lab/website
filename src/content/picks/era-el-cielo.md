@@ -3,8 +3,8 @@ type: book
 title: Era el cielo
 creator: { en: Sergio Bizzio, he: סרחיו ביסיו }
 why:
-  en: A short Argentine novel about a man who sees something terrible happen and doesn't act, and it never lets him off the hook.
-  he: נובלה ארגנטינאית קצרה על אדם שרואה משהו נורא קורה ולא עושה כלום, והיא לא מוותרת לו לרגע.
+  en: An anti-hero you want to hate, and it gets harder with every page.
+  he: אנטי-גיבור שרוצים לשנוא, אבל עם כל עמוד זה נהיה קשה יותר.
 steal:
   en: The opening.
   he: הפתיחה.
