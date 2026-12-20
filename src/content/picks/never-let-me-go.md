@@ -1,13 +1,17 @@
 ---
 type: book
-title: Never Let Me Go
-creator: { en: Kazuo Ishiguro, he: קאזואו אישיגורו }
+title:
+  en: Never Let Me Go
+  he: לעולם אל תיתן לי ללכת
+creator:
+  en: Kazuo Ishiguro
+  he: קאזואו אישיגורו
 why:
-  en: A woman looks back with nostalgia on growing up in a dystopian world.
+  en: A woman looks back nostalgically on her childhood in a dystopian world.
   he: אישה מביטה בנוסטלגיה על ההתבגרות שלה בעולם דיסטופי.
 steal:
-  en: Reveal the big truth sideways, through small everyday details, and let the reader put it together.
-  he: לחשוף את האמת הגדולה מהצד, דרך פרטים קטנים ויומיומיים, ולתת לקורא להרכיב אותה לבד.
+  en: Reveal the big truth almost offhandedly, through small everyday details, and let the reader put it together.
+  he: לחשוף את האמת הגדולה כבדרך אגב, דרך פרטים קטנים ויומיומיים, ולתת לקורא לחבר הכל יחד בסבלנות.
 cover: /images/picks/never-let-me-go.jpg
 order: 1
 ---
