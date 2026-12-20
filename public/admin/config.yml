@@ -175,7 +175,7 @@ collections:
       - { label: Why it's worth your time (one or two sentences), name: why, required: false, widget: object, fields: [*enText, *heText] }
       - { label: What I'd steal (the craft trick), name: steal, required: false, widget: object, fields: [*enText, *heText] }
       - { label: Link (where to listen, read or watch), name: link, widget: string, required: false }
-      - { label: Cover image (square works best), name: cover, widget: image, required: false }
+      - { label: "Cover image (square, at least 800×800 — it is the card itself; without one the title is shown on a tinted card)", name: cover, widget: image, required: false }
       - { label: Order (lower numbers come first), name: order, widget: number, value_type: int, required: false }
 
   - name: settings
