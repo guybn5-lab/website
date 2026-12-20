@@ -8,5 +8,6 @@ why:
 steal:
   en: Don't hide the making of the film. Let the process, and its doubts, become part of the story.
   he: לא להסתיר את עשיית הסרט. לתת לתהליך, ולספקות שבו, להיות חלק מהסיפור.
+cover: /images/picks/you-can-see-everything.jpg
 order: 6
 ---

@@ -8,5 +8,6 @@ why:
 steal:
   en: Taking a significant personal story, and not being shy about how insignificant it really is in the grand scheme of things.
   he: לקחת סיפור אישי משמעותי, ולא להתבייש בכמה שהוא בעצם שולי בתמונה הגדולה.
+cover: /images/picks/a-real-pain.jpg
 order: 5
 ---

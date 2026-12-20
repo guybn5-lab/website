@@ -8,5 +8,6 @@ why:
 steal:
   en: Trust observation. Stay long enough, and the story shows up on its own.
   he: לסמוך על התבוננות. אם נשארים מספיק זמן, הסיפור מגיע לבד.
+cover: /images/picks/honeyland.jpg
 order: 4
 ---
