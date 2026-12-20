@@ -3,8 +3,8 @@ type: book
 title: Never Let Me Go
 creator: { en: Kazuo Ishiguro, he: קאזואו אישיגורו }
 why:
-  en: A calm, ordinary voice tells you something horrifying, and the calm is what makes it hurt.
-  he: קול רגוע ויומיומי מספר משהו מזעזע, ודווקא הרוגע הוא מה שכואב.
+  en: A woman looks back with nostalgia on growing up in a dystopian world.
+  he: אישה מביטה בנוסטלגיה על ההתבגרות שלה בעולם דיסטופי.
 steal:
   en: Reveal the big truth sideways, through small everyday details, and let the reader put it together.
   he: לחשוף את האמת הגדולה מהצד, דרך פרטים קטנים ויומיומיים, ולתת לקורא להרכיב אותה לבד.

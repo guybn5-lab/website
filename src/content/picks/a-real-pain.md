@@ -6,7 +6,7 @@ why:
   en: Two cousins on a heritage tour of Poland. It carries grief without ever getting heavy.
   he: שני בני דודים במסע שורשים בפולין. הוא נושא אבל בלי להיות כבד לרגע.
 steal:
-  en: Put a funny, difficult character next to the heavy subject, and let him say what everyone else avoids.
-  he: לשים דמות מצחיקה וקשה ליד הנושא הכבד, ולתת לה להגיד את מה שכולם מתחמקים ממנו.
+  en: Taking a significant personal story, and not being shy about how insignificant it really is in the grand scheme of things.
+  he: לקחת סיפור אישי משמעותי, ולא להתבייש בכמה שהוא בעצם שולי בתמונה הגדולה.
 order: 5
 ---
