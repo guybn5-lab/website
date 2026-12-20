@@ -1,7 +1,11 @@
 ---
 type: screen
-title: You Can See Everything
-creator: { en: Nathan Fielder & Lance Oppenheim, he: נייתן פילדר ולאנס אופנהיים }
+title:
+  en: You Can See Everything
+  he: לראות את הכל
+creator:
+  en: Nathan Fielder & Lance Oppenheim
+  he: נייתן פילדר ולאנס אופנהיים
 why:
   en: A film people are still arguing about. Is it even a documentary?
   he: סרט שעדיין מתווכחים עליו. האם זה בכלל סרט תיעודי?
