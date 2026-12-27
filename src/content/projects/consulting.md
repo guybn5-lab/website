@@ -51,8 +51,8 @@ faq:
       en: Can you also produce the podcast?
       he: אפשר גם להפיק איתך את הפודקאסט?
     answer:
-      en: Yes. I'm a producer and editor too, so I can advise your team, produce the show, or start with one and move to the other.
-      he: כן. אני גם מפיק ועורך, אז אפשר להתייעץ, להפיק יחד, או להתחיל באחד ולעבור לשני.
+      en: That's an option. I'm a producer and editor too, so once we know what the podcast needs, we can decide whether I produce it or guide your team.
+      he: זו אפשרות. אני גם מפיק ועורך, ואחרי שנבין מה הפודקאסט צריך, נחליט אם נכון שאפיק אותו או שאלווה את הצוות שלכם.
   - question:
       en: Do you work in Hebrew and English?
       he: הייעוץ בעברית או באנגלית?
