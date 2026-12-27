@@ -8,7 +8,11 @@ import { href, languages, type Lang } from '../i18n/ui';
 /** Every version of the name people may search for; the current page's own name is left out. */
 const allNames = [site.name.en, site.name.he, 'Guy Bin Nun', 'Guy Bin-Nun Szafman'];
 
-export function structuredData(lang: Lang, base: URL | undefined) {
+export function structuredData(
+  lang: Lang,
+  base: URL | undefined,
+  service?: { name: string; description: string; url: string },
+) {
   const abs = (path: string) => new URL(href(path), base).href;
   const personId = abs('/#person');
   return {
@@ -33,6 +37,9 @@ export function structuredData(lang: Lang, base: URL | undefined) {
         inLanguage: languages,
         publisher: { '@id': personId },
       },
+      ...(service
+        ? [{ '@type': 'Service', ...service, serviceType: service.name, provider: { '@id': personId } }]
+        : []),
     ],
   };
 }

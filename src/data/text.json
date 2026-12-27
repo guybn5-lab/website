@@ -78,6 +78,10 @@
     }
   },
   "nav": {
+    "consulting": {
+      "en": "Consulting",
+      "he": "ייעוץ"
+    },
     "about": {
       "en": "About",
       "he": "אודות"
@@ -121,6 +125,10 @@
     "reel": {
       "en": "Watch showreel",
       "he": "צפייה בשואוריל"
+    },
+    "consulting": {
+      "en": "Podcast consulting",
+      "he": "ייעוץ פודקאסטים"
     }
   },
   "project": {
@@ -227,6 +235,14 @@
     "seek": {
       "en": "Seek",
       "he": "דילוג"
+    },
+    "consulting": {
+      "en": "Thinking about a podcast of your own? Here’s how I can help.",
+      "he": "חושבים על פודקאסט משלכם? כך אני יכול לעזור."
+    },
+    "faq": {
+      "en": "Common questions",
+      "he": "שאלות נפוצות"
     }
   },
   "teaching": {
@@ -329,6 +345,10 @@
     "subject": {
       "en": "What’s it about?",
       "he": "על מה מדובר?"
+    },
+    "subject_consulting": {
+      "en": "Podcast consulting",
+      "he": "ייעוץ פודקאסטים"
     },
     "subject_podcast": {
       "en": "A podcast",

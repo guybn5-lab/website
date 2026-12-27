@@ -10,6 +10,8 @@ export interface Project {
   slug: string;
   category: Category;
   title: Localized;
+  /** Page title for search engines, when it should say more than the heading. */
+  seoTitle?: Localized;
   /** podcast | podcast-series | daily-podcast | videocast | video | podcast-video | reporting | workshop */
   format?: string;
   year?: number | string;
@@ -22,6 +24,9 @@ export interface Project {
   award?: boolean;
   summary?: Localized;
   description?: Localized;
+  /** Text blocks with their own headings, shown after the description. */
+  sections?: { title: Localized; text: Localized }[];
+  faq?: { question: Localized; answer: Localized }[];
   video?: VideoRef;
   /** Spotify show or episode, e.g. { type: show, id: 00XeZtXvboICEFbEOBOgO0 } */
   spotify?: { type: 'show' | 'episode'; id: string };
@@ -73,6 +78,10 @@ export const projects: Project[] = Object.entries(modules)
     slug: file.split('/').pop()!.replace(/\.md$/, ''),
   }))
   .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || startYear(b) - startYear(a));
+
+/** The consulting page is a project too; the menu, home page and other projects link to it. */
+export const consulting = projects.find((p) => p.slug === 'consulting');
+export const consultingPath = '/work/consulting/';
 
 export const byCategory = (category: Category) => projects.filter((p) => p.category === category);
 

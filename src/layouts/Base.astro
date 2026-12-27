@@ -16,16 +16,18 @@ interface Props {
   /** Header sits over the hero (transparent until scrolled). */
   overlayHeader?: boolean;
   section?: string;
+  /** Marks the page as describing a service (consulting) in the structured data. */
+  service?: { name: string; description: string };
 }
 
-const { lang, path, title, description, image, overlayHeader = false, section } = Astro.props;
+const { lang, path, title, description, image, overlayHeader = false, section, service } = Astro.props;
 const siteName = site.name[lang];
 const pageTitle = title ? `${title} — ${siteName}` : `${siteName} — ${site.tagline[lang]}`;
 const metaDescription = description || site.tagline[lang];
 const canonical = new URL(href(`/${lang}${path}`), Astro.site);
 const ogImage = image ? new URL(image.startsWith('http') ? image : href(image), Astro.site) : undefined;
 // Escaping '<' keeps any text in the data from closing the script tag.
-const jsonLd = JSON.stringify(structuredData(lang, Astro.site)).replace(/</g, '\\u003c');
+const jsonLd = JSON.stringify(structuredData(lang, Astro.site, service && { ...service, url: canonical.href })).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>

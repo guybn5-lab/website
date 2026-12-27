@@ -1,29 +1,75 @@
 ---
 title:
-  en: Consulting
-  he: ייעוץ
+  en: Podcast consulting
+  he: ייעוץ פודקאסטים
+seoTitle:
+  en: Podcast Consultant for Companies, Non-profits & Education
+  he: ייעוץ פודקאסטים לחברות, עמותות ומוסדות חינוך
 category: knowledge-sharing
 featured: false
 order: 32
 award: false
 client:
-  en: Organisations, creators & educators
-  he: ארגונים, יוצרים ואנשי חינוך
+  en: Companies, non-profits, creators & educational institutions
+  he: חברות, עמותות, יוצרים ומוסדות חינוך
 summary:
-  en: Consulting for anyone looking to launch a podcast, improve an existing one, or use podcasts as an educational tool.
-  he: ייעוץ למי שרוצים להקים פודקאסט, לשפר פודקאסט קיים או להשתמש בפודקאסט ככלי חינוכי.
-description:
-  en: |-
-    Built on years of producing documentary series, daily news shows and branded podcasts, the consulting covers the whole process: finding the concept and format, shaping the editorial line, structuring episodes and interviews, and setting up a production workflow the team can sustain.
-
-    It also helps schools, youth movements and education programmes use podcasting as a learning tool: designing a course or workshop in which particiapants research, write and record their own episodes, and training the teachers who lead it. 
-
-    The consulting suits companies and non-profits planning a branded podcast, newsrooms adding audio, creators who want an outside ear on their show, and educators in formal and informal settings.
-  he: |-
-    הייעוץ נשען על שנים של הפקת סדרות תיעודיות, תוכניות חדשות יומיות ופודקאסטים ממותגים, ומלווה את כל התהליך: מציאת הקונספט והפורמט, גיבוש הקו העריכתי, בניית מבנה הפרקים והראיונות, והקמת תהליך הפקה שהצוות יכול להחזיק לאורך זמן.
-
-    הייעוץ מלווה גם בתי ספר, תנועות נוער ותוכניות חינוך שרוצים להשתמש בפודקאסט ככלי למידה: בניית קורס או סדנה שבהם המשתתפים חוקרים, כותבים ומקליטים פרקים משלהם, והכשרת הצוות שמוביל אותם.
-
-    הייעוץ מתאים לחברות ולעמותות שמתכננות פודקאסט ממותג, למערכות חדשות שמוסיפות אודיו, ליוצרים שרוצים אוזן חיצונית לתוכנית שלהם, ולאנשי חינוך במסגרות פורמליות ובלתי פורמליות.
+  en: "Podcast consulting for companies, non-profits, creators and educational institutions: launch a new show, improve an existing one, or use podcasts as a teaching tool."
+  he: "ייעוץ לחברות, עמותות, יוצרים ומוסדות חינוך: להקים פודקאסט, לשפר פודקאסט קיים או להשתמש בפודקאסט ככלי הוראה."
+sections:
+  - title:
+      en: Launching a podcast
+      he: הקמת פודקאסט
+    text:
+      en: For companies, non-profits and newsrooms that want a podcast. Together we'll crack the concept, audience and format, including the structure of the episodes and a production process your team can keep up.
+      he: לחברות, לעמותות ולמערכות חדשות שרוצות פודקאסט. נפצח יחד את הקונספט, הקהל והפורמט, כולל מבנה הפרקים ותהליך הפקה שהצוות יוכל להתמיד בו.
+  - title:
+      en: Improving an existing podcast
+      he: שיפור פודקאסט קיים
+    text:
+      en: "For teams and creators who want an outside ear. We listen to episodes together and work on what needs it: the editorial line, structure, interviews, storytelling or workflow."
+      he: "לצוותים וליוצרים שרוצים אוזן חיצונית. מקשיבים יחד לפרקים ועובדים על מה שצריך: הקו העריכתי, המבנה, הראיונות, הסיפור או תהליך העבודה."
+  - title:
+      en: Using podcasts as a teaching tool
+      he: להשתמש בפודקאסט ככלי הוראה
+    text:
+      en: For schools, youth movements and education programmes. Together we design a course or workshop where participants research, write and record their own episodes, and train the staff who will lead it.
+      he: לבתי ספר, לתנועות נוער ולתוכניות חינוך. בונים יחד קורס או סדנה שבהם המשתתפים חוקרים, כותבים ומקליטים פרקים משלהם, ומכשירים את הצוות שיוביל אותם.
+  - title:
+      en: The experience behind it
+      he: הניסיון שמאחורי הייעוץ
+    text:
+      en: Daily episodes of The Guardian's Today in Focus. monday.com's first international podcast. Setting up and running the Radical studio. Leading the podcast programme at Tech School, the monday.com Foundation's education initiative, and training teachers at Oded High School.
+      he: פרקים יומיים של Today in Focus, הפודקאסט של הגרדיאן. הפודקאסט הבינלאומי הראשון של monday.com. הקמה וניהול של אולפן רדיקל. הובלת תוכנית הפודקאסטים של Tech School, היוזמה החינוכית של קרן monday.com, והשתלמות מורים בתיכון עודד.
+faq:
+  - question:
+      en: Do we need experience or equipment to start?
+      he: צריך ניסיון או ציוד כדי להתחיל?
+    answer:
+      en: No. An idea, or a question you want to answer, is enough.
+      he: לא. רעיון, או שאלה שרוצים לענות עליה, מספיקים.
+  - question:
+      en: Can you also produce the podcast?
+      he: אפשר גם להפיק איתך את הפודקאסט?
+    answer:
+      en: Yes. I'm a producer and editor too, so I can advise your team, produce the show, or start with one and move to the other.
+      he: כן. אני גם מפיק ועורך, אז אפשר להתייעץ, להפיק יחד, או להתחיל באחד ולעבור לשני.
+  - question:
+      en: Do you work in Hebrew and English?
+      he: הייעוץ בעברית או באנגלית?
+    answer:
+      en: Yes, both. We can try French too, but I probably won't understand a thing.
+      he: גם וגם. אפשר גם לנסות בצרפתית, אבל כנראה שלא אבין כלום.
+  - question:
+      en: What does it cost?
+      he: כמה זה עולה?
+    answer:
+      en: The first consulting session is ₪300 + VAT.
+      he: פגישת ייעוץ ראשונה עולה 300 ₪ + מע״מ.
+  - question:
+      en: How do we start?
+      he: איך מתחילים?
+    answer:
+      en: Send me a few lines about who you are and what you have in mind.
+      he: כתבו לי בכמה שורות מי אתם ומה יש לכם בראש.
 cover: /images/projects/consulting.webp
 ---

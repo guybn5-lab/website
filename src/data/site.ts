@@ -14,6 +14,8 @@ export interface SiteData {
   roles: { en: string[]; he: string[] };
   /** One line used in search results and link previews. */
   tagline: Localized;
+  /** Home page description in search results. Falls back to the tagline. */
+  searchDescription: Localized;
   /** Short paragraph shown on the home page. */
   intro: Localized;
   /** Full bio on the About page. Separate paragraphs with a blank line. */
@@ -68,6 +70,7 @@ export const site: SiteData = {
   name: { ...empty, ...json.name },
   roles: { ...emptyList, ...json.roles },
   tagline: { ...empty, ...json.tagline },
+  searchDescription: { ...empty, ...json.searchDescription },
   intro: { ...empty, ...json.intro },
   bio: { ...empty, ...json.bio },
   portrait: json.portrait ?? '',

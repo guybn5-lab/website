@@ -13,6 +13,8 @@ import { embedKind, isSocial } from '../../../lib/embeds';
 import { categoryLabels, formatLabels, href, languages, localHref, t, type Lang } from '../../../i18n/ui';
 import {
   byCategory,
+  consulting,
+  consultingPath,
   coverFor,
   localize,
   mainPlayerUrl,
@@ -32,6 +34,9 @@ const title = localize(p.title, lang);
 const summary = localize(p.summary, lang);
 const highlight = localize(p.highlight, lang);
 const description = paragraphs(localize(p.description, lang));
+const isConsulting = p === consulting;
+// Client and teaching projects end by pointing to the consulting page.
+const linkConsulting = consulting && !isConsulting && p.category !== 'journalism';
 const festivals = p.festivals?.[lang] ?? [];
 const siblings = byCategory(p.category);
 const next = siblings.length > 1 ? siblings[(siblings.indexOf(p) + 1) % siblings.length] : undefined;
@@ -75,8 +80,9 @@ const facts = [
 <Base
   lang={lang}
   path={`/work/${p.slug}/`}
-  section={`/${p.category}/`}
-  title={title}
+  section={isConsulting ? consultingPath : `/${p.category}/`}
+  title={localize(p.seoTitle, lang) || title}
+  service={isConsulting ? { name: title, description: summary } : undefined}
   description={summary || highlight || undefined}
   image={cover || undefined}
 >
@@ -138,6 +144,33 @@ const facts = [
         {description.length > 0 && <div class="text">{description.map((para) => <p>{para}</p>)}</div>}
 
         {
+          p.sections?.map((s) => (
+            <section class="block">
+              <h2>{localize(s.title, lang)}</h2>
+              <div class="text">{paragraphs(localize(s.text, lang)).map((para) => <p>{para}</p>)}</div>
+            </section>
+          ))
+        }
+
+        {
+          p.faq && p.faq.length > 0 && (
+            <section class="block">
+              <h2>{t(lang, 'project.faq')}</h2>
+              <dl class="faq">
+                {p.faq.map((f) => (
+                  <div>
+                    <dt>{localize(f.question, lang)}</dt>
+                    <dd>{localize(f.answer, lang)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        {isConsulting && <a class="btn btn--solid contact-btn" href="#contact">{t(lang, 'nav.contact')}</a>}
+
+        {
           facts.length > 0 && (
             <dl class="facts">
               {facts.map((f) => (
@@ -180,6 +213,14 @@ const facts = [
                 ))}
               </ul>
             </section>
+          )
+        }
+
+        {
+          linkConsulting && (
+            <p class="consulting-link">
+              <a href={localHref(lang, consultingPath)}>{t(lang, 'project.consulting')}</a>
+            </p>
           )
         }
       </div>
@@ -378,6 +419,37 @@ const facts = [
     font-family: var(--font-display);
     font-size: clamp(21px, 1.9vw, 27px);
     line-height: 1.35;
+  }
+  .block {
+    margin-top: clamp(36px, 4vw, 56px);
+  }
+  .block h2 {
+    font-size: clamp(24px, 2.2vw, 32px);
+  }
+  .block .text {
+    margin-top: 12px;
+  }
+  .faq {
+    display: grid;
+    gap: 22px;
+    max-width: 62ch;
+    margin: 18px 0 0;
+  }
+  .faq dt {
+    font-weight: 600;
+  }
+  .faq dd {
+    margin: 4px 0 0;
+  }
+  .contact-btn {
+    margin-top: 36px;
+  }
+  .consulting-link {
+    margin-top: 40px;
+  }
+  .consulting-link a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .player-embed {
     margin-top: 32px;

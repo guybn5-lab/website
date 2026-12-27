@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site';
 import { picks } from '../lib/picks';
+import { consulting, consultingPath } from '../lib/projects';
 import { categories, categoryLabels, localHref, otherLang, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -16,6 +17,7 @@ const other = otherLang(lang);
 
 const nav = [
   ...categories.map((c) => ({ path: `/${c}/`, label: categoryLabels[c][lang] })),
+  ...(consulting ? [{ path: consultingPath, label: t(lang, 'nav.consulting') }] : []),
   // The "Worth stealing" link appears once there's at least one recommendation.
   ...(picks.length ? [{ path: '/worth-stealing/', label: t(lang, 'nav.picks') }] : []),
   { path: '/about/', label: t(lang, 'nav.about') },
@@ -224,7 +226,7 @@ const current = (p: string) => (section ?? path).startsWith(p);
     }
   }
 
-  @media (max-width: 980px) {
+  @media (max-width: 1140px) {
     .nav {
       display: none;
     }
@@ -250,7 +252,7 @@ const current = (p: string) => (section ?? path).startsWith(p);
   btn.addEventListener('click', () => setOpen(menu.hidden));
   menu.querySelectorAll('[data-menu-close]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && !menu.hidden && setOpen(false));
-  matchMedia('(min-width: 981px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  matchMedia('(min-width: 1141px)').addEventListener('change', (e) => e.matches && setOpen(false));
 
   const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 40);
   onScroll();

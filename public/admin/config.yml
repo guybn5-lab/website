@@ -42,6 +42,7 @@ collections:
       - { label: Category, field: category }
     fields:
       - { label: Title, name: title, required: true, widget: object, fields: [&en { label: English, name: en, widget: string, required: false }, &he { label: Hebrew, name: he, widget: string, required: false }] }
+      - { label: "Search title (optional — replaces the title in Google and the browser tab)", name: seoTitle, required: false, widget: object, fields: [*en, *he] }
       - label: Category
         name: category
         widget: select
@@ -75,6 +76,22 @@ collections:
       - { label: Guy's role, name: role, required: false, widget: object, fields: [*en, *he] }
       - { label: Summary (one sentence under the title), name: summary, required: false, widget: object, fields: [&enText { label: English, name: en, widget: text, required: false }, &heText { label: Hebrew, name: he, widget: text, required: false }] }
       - { label: Description (blank line between paragraphs), name: description, required: false, widget: object, fields: [*enText, *heText] }
+      - label: Text sections (each with its own heading, after the description)
+        name: sections
+        widget: list
+        required: false
+        summary: '{{title.en}}'
+        fields:
+          - { label: Heading, name: title, widget: object, fields: [*en, *he] }
+          - { label: Text, name: text, widget: object, fields: [*enText, *heText] }
+      - label: Questions & answers
+        name: faq
+        widget: list
+        required: false
+        summary: '{{question.en}}'
+        fields:
+          - { label: Question, name: question, widget: object, fields: [*en, *he] }
+          - { label: Answer, name: answer, widget: object, fields: [*enText, *heText] }
       - { label: "Cover image (square, 1200×1200)", name: cover, widget: image, required: false }
       - label: Hover preview (3–6 s silent .mp4)
         name: preview
@@ -189,6 +206,7 @@ collections:
           - { label: Name, name: name, widget: object, fields: [*en, *he] }
           - { label: Roles (shown above the name on the home page), name: roles, widget: object, fields: [*enList, *heList] }
           - { label: Tagline (search results and link previews), name: tagline, widget: object, fields: [*en, *he] }
+          - { label: Home page description (search results), name: searchDescription, required: false, widget: object, fields: [*enText, *heText] }
           - { label: Intro (home page), name: intro, widget: object, fields: [*enText, *heText] }
           - { label: Bio (About page — blank line between paragraphs), name: bio, widget: object, fields: [*enText, *heText] }
           - label: Portrait
@@ -317,6 +335,7 @@ collections:
             widget: object
             collapsed: true
             fields:
+              - { label: "Consulting link", name: consulting, widget: object, fields: [*en, *he] }
               - { label: "About link", name: about, widget: object, fields: [*en, *he] }
               - { label: "Worth stealing link", name: picks, widget: object, fields: [*en, *he] }
               - { label: "Contact link / label", name: contact, widget: object, fields: [*en, *he] }
@@ -337,6 +356,7 @@ collections:
               - { label: "“Selected work” heading", name: selected, widget: object, fields: [*en, *he] }
               - { label: "Heading above the three categories", name: practices, widget: object, fields: [*en, *he] }
               - { label: "Showreel button", name: reel, widget: object, fields: [*en, *he] }
+              - { label: "Consulting button", name: consulting, widget: object, fields: [*en, *he] }
           - label: "Project pages"
             name: project
             widget: object
@@ -358,6 +378,8 @@ collections:
               - { label: "Social posts heading", name: social, widget: object, fields: [*en, *he] }
               - { label: "“Show all” button", name: showAll, widget: object, fields: [*en, *he] }
               - { label: "Format", name: format, widget: object, fields: [*en, *he] }
+              - { label: "Link to consulting (commercial & teaching projects)", name: consulting, widget: object, fields: [*en, *he] }
+              - { label: "Questions & answers heading", name: faq, widget: object, fields: [*en, *he] }
           - label: "Knowledge Sharing page"
             name: teaching
             widget: object
@@ -406,6 +428,7 @@ collections:
               - { label: "Name field", name: name, widget: object, fields: [*en, *he] }
               - { label: "Email field", name: email, widget: object, fields: [*en, *he] }
               - { label: "Topic question", name: subject, widget: object, fields: [*en, *he] }
+              - { label: "Topic option: consulting", name: subject_consulting, widget: object, fields: [*en, *he] }
               - { label: "Topic option: podcast", name: subject_podcast, widget: object, fields: [*en, *he] }
               - { label: "Topic option: video", name: subject_video, widget: object, fields: [*en, *he] }
               - { label: "Topic option: workshop", name: subject_teaching, widget: object, fields: [*en, *he] }

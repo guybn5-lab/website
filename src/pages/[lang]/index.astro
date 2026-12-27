@@ -13,7 +13,7 @@ import {
   t,
   type Lang,
 } from '../../i18n/ui';
-import { byCategory, embedUrl, projects } from '../../lib/projects';
+import { byCategory, consulting, consultingPath, embedUrl, projects } from '../../lib/projects';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -24,7 +24,7 @@ const defaultCategory = usedCategories[0];
 const reelSrc = embedUrl(site.showreel.full);
 ---
 
-<Base lang={lang} path="/">
+<Base lang={lang} path="/" description={site.searchDescription[lang] || undefined}>
   <section class="hero wrap">
     <div class="hero-text">
       <p class="eyebrow roles">
@@ -44,7 +44,13 @@ const reelSrc = embedUrl(site.showreel.full);
             </button>
           )
         }
-        <a class="btn" href="#contact">{t(lang, 'nav.contact')}</a>
+        {
+          consulting ? (
+            <a class="btn" href={localHref(lang, consultingPath)}>{t(lang, 'home.consulting')}</a>
+          ) : (
+            <a class="btn" href="#contact">{t(lang, 'nav.contact')}</a>
+          )
+        }
       </div>
     </div>
     <div class="hero-media">
