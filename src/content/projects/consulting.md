@@ -63,8 +63,8 @@ faq:
       en: What does it cost?
       he: כמה זה עולה?
     answer:
-      en: The first consulting session is ₪300 + VAT.
-      he: פגישת ייעוץ ראשונה עולה 300 ₪ + מע״מ.
+      en: It depends on what you need. We start with a free 15-minute introductory call, and then I'll send a quote that fits the scope.
+      he: תלוי במה שצריך. מתחילים בשיחת היכרות של 15 דקות, בלי עלות, ואחריה אשלח הצעת מחיר שמתאימה להיקף העבודה.
   - question:
       en: How do we start?
       he: איך מתחילים?
