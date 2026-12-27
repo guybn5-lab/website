@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { structuredData } from '../lib/structured-data';
 import { dir, href, languages, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -23,6 +24,8 @@ const pageTitle = title ? `${title} — ${siteName}` : `${siteName} — ${site.t
 const metaDescription = description || site.tagline[lang];
 const canonical = new URL(href(`/${lang}${path}`), Astro.site);
 const ogImage = image ? new URL(image.startsWith('http') ? image : href(image), Astro.site) : undefined;
+// Escaping '<' keeps any text in the data from closing the script tag.
+const jsonLd = JSON.stringify(structuredData(lang, Astro.site)).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -49,6 +52,7 @@ const ogImage = image ? new URL(image.startsWith('http') ? image : href(image), 
     <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
   </head>
   <body class:list={{ 'has-overlay-header': overlayHeader }}>
     <a class="skip-link" href="#main">{t(lang, 'a11y.skip')}</a>
