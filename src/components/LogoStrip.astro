@@ -1,7 +1,8 @@
 ---
 /**
  * Clients as a slowly scrolling strip of logos. Pauses on hover; stands still (and wraps)
- * for visitors who prefer reduced motion. A client without a logo shows its name.
+ * for visitors who prefer reduced motion. On Hebrew pages it is mirrored: the logos start at the
+ * right and new ones come in from the left. A client without a logo shows its name.
  */
 import { href, localHref, type Lang } from '../i18n/ui';
 import { localize, projects } from '../lib/projects';
@@ -43,7 +44,11 @@ const items = await Promise.all(
 const duration = `${Math.max(20, items.length * 3.5)}s`;
 ---
 
-<div class="strip" dir="ltr" style={`--duration: ${duration}`}>
+<div
+  class="strip"
+  dir={lang === 'he' ? 'rtl' : 'ltr'}
+  style={`--duration: ${duration}; --shift: ${lang === 'he' ? '50%' : '-50%'}`}
+>
   <ul class="track">
     {
       [0, 1].map((copy) =>
@@ -93,7 +98,7 @@ const duration = `${Math.max(20, items.length * 3.5)}s`;
   }
   @keyframes scroll {
     to {
-      transform: translateX(-50%);
+      transform: translateX(var(--shift));
     }
   }
   li {
