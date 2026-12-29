@@ -10,8 +10,8 @@ why:
   en: An animated documentary about a director trying to recover his own lost memories of the 1982 Lebanon war.
   he: סרט תיעודי מונפש על במאי שמנסה לשחזר את הזיכרונות האבודים שלו ממלחמת לבנון הראשונה.
 steal:
-  en: The way the film blends the personal and the national.
-  he: הדרך שבה הסרט משלב בין האישי ללאומי.
+  en: A deeply personal collage, and a portrait of a country.
+  he: קולאז׳ אישי מאוד, שהוא גם דיוקן של מדינה.
 cover: /images/picks/waltz-with-bashir.jpg
 order: 11
 ---
