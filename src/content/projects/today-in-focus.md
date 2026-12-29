@@ -9,7 +9,7 @@ order: 1
 award: true
 highlight:
   en: The Guardian’s award-winning daily show.
-  he: הפודקאסט היומי זוכה הפרסים של הגרדיאן.
+  he: הפודקאסט היומי זוכה הפרסים של הגארדיאן.
 year: '2026'
 client:
   en: The Guardian
@@ -19,21 +19,21 @@ role:
   he: מפיק ועורך
 summary:
   en: Producing daily episodes and social video for The Guardian’s flagship news podcast.
-  he: הפקת פרקים יומיים וסושיאל עבור פודקאסט הדגל של הגרדיאן.
+  he: הפקת פרקים יומיים וסושיאל עבור פודקאסט הדגל של הגארדיאן.
 description:
   en: |-
     Today in Focus brings you closer to the Guardian’s journalism. The award-winning morning edition, hosted by Helen Pidd, Nosheen Iqbal and Annie Kelly, combines on-the-ground reporting, insightful analysis and personal testimony from the people at the heart of the stories that matter, to give a deeper understanding of the world we live in.
 
     The role includes producing podcast episodes and creating social media reels and posts — from ideation and writing to editing.
   he: |-
-    Today in Focus מקרב את המאזינים לעיתונות של הגרדיאן. מהדורת הבוקר זוכת הפרסים, בהנחיית הלן פיד, נושין איקבל ואנני קלי, משלבת דיווח מהשטח, ניתוח מעמיק ועדויות אישיות של האנשים שנמצאים בלב הסיפורים החשובים — כדי לתת הבנה עמוקה יותר של העולם שבו אנחנו חיים.
+    Today in Focus מקרב את המאזינים לעיתונות של הגארדיאן. מהדורת הבוקר זוכת הפרסים, בהנחיית הלן פיד, נושין איקבל ואנני קלי, משלבת דיווח מהשטח, ניתוח מעמיק ועדויות אישיות של האנשים שנמצאים בלב הסיפורים החשובים — כדי לתת הבנה עמוקה יותר של העולם שבו אנחנו חיים.
 
     התפקיד כולל הפקת פרקים לפודקאסט ויצירת רילס ופוסטים לרשתות החברתיות — מהרעיון והכתיבה ועד העריכה.
 cover: /images/projects/today-in-focus.webp
 links:
   - label:
       en: Listen on The Guardian
-      he: להאזנה באתר הגרדיאן
+      he: להאזנה באתר הגארדיאן
     url: https://www.theguardian.com/news/series/todayinfocus
   - label: { en: "Spotify", he: "Spotify" }
     url: https://open.spotify.com/show/2cSQmzYnf6LyrN0Mi6E64p

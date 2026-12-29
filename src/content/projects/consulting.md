@@ -39,7 +39,7 @@ sections:
       he: הניסיון שמאחורי הייעוץ
     text:
       en: Daily episodes of The Guardian's Today in Focus. monday.com's first international podcast. Setting up and running the Radical studio. Leading the podcast programme at Tech School, the monday.com Foundation's education initiative, and training teachers at Oded High School.
-      he: פרקים יומיים של Today in Focus, הפודקאסט של הגרדיאן. הפודקאסט הבינלאומי הראשון של monday.com. הקמה וניהול של אולפן רדיקל. הובלת תוכנית הפודקאסטים של Tech School, היוזמה החינוכית של קרן monday.com, והשתלמות מורים בתיכון עודד.
+      he: פרקים יומיים של Today in Focus, הפודקאסט של הגארדיאן. הפודקאסט הבינלאומי הראשון של monday.com. הקמה וניהול של אולפן רדיקל. הובלת תוכנית הפודקאסטים של Tech School, היוזמה החינוכית של קרן monday.com, והשתלמות מורים בתיכון עודד.
 faq:
   - question:
       en: Do we need experience or equipment to start?

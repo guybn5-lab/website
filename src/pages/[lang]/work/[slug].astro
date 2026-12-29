@@ -72,7 +72,6 @@ const facts = [
   { label: t(lang, 'project.client'), value: localize(p.client, lang) },
   { label: t(lang, 'project.format'), value: p.format ? localize(formatLabels[p.format], lang) : '' },
   { label: t(lang, 'project.role'), value: localize(p.role, lang) },
-  { label: t(lang, 'project.year'), value: p.year ? String(p.year) : '' },
   { label: t(lang, 'project.duration'), value: localDuration(p.duration, lang) },
 ].filter((f) => f.value);
 ---

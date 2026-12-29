@@ -10,7 +10,7 @@ highlight:              # optional short line, e.g. a chart position
   he: "מקום ראשון ב־Apple Podcasts"
 featured: true          # show on the home page
 order: 10               # lower = earlier
-year: 2025
+year: 2025              # not shown on the site; only breaks ties in the order
 title:
   en: Project title
   he: שם הפרויקט
