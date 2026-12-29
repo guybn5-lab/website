@@ -16,7 +16,7 @@ role:
   he: מפיק ומנהל אולפן
 summary:
   en: A videocast where activists, policitians and public figures talk about the ideas that shape their ideology.
-  he: וידאוקאסט שבו פולטיקיאים, אקטיביסטים, ואישי ציבור מדברים על הרעיונות שמעצבים את האידיאולוגיה שלהם.
+  he: וידאוקאסט בהגשת ד״ר ג׳רמי פוגל בו פוליטיקיאים, אקטיביסטים, ואישי ציבור מדברים על הרעיונות שמעצבים את האידיאולוגיה שלהם.
 description:
   en: |-
     As the Radical Studio launched, so has Radical’s flagship podcast "The Radical", hosted by Philospher Dr. Jeremy Fogel, a philosopher, author, and lecturer. In each episode, a public figure joins for a conversation about the formative ideas underlying their ideology. Guests included Former Prime Minister Ehud Barak, The Democts Party leader Yair Golan, and Knesset Member Naama Lazimi.
