@@ -12,7 +12,7 @@ client:
   he: רשת עושים היסטוריה
 summary:
   en: The most popular narrative tech podcast in Israel, delving into our relationship with technology.
-  he: פודקאסט הטכנולוגיה הפופולרי בישראל, על טכנולוגיה, אנשים, ומה שביניהם.
+  he: פודקאסט הטכנולוגיה של ד״ר יובל דרור, על טכנולוגיה, אנשים, ומה שביניהם.
 cover: /images/projects/making-tech.webp
 links:
   - label:
