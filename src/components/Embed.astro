@@ -13,6 +13,7 @@ interface Props {
 }
 const { url, title = '' } = Astro.props;
 const { src, kind } = embedKind(url);
+const isAppleShow = kind === 'audio-list' && src.includes('embed.podcasts.apple.com');
 ---
 
 {
@@ -30,7 +31,7 @@ const { src, kind } = embedKind(url);
       </blockquote>
     </div>
   ) : (
-    <div class:list={['embed', `embed--${kind}`]}>
+    <div class:list={['embed', `embed--${kind}`, { 'embed--apple-show': isAppleShow }]}>
       <iframe
         src={src}
         title={title || url}
@@ -84,5 +85,16 @@ const { src, kind } = embedKind(url);
   }
   .embed--audio-list iframe {
     height: 450px;
+  }
+  /* On phones Apple shows only a short card (about 215px) instead of the episode list. */
+  .embed--apple-show {
+    container-type: inline-size;
+  }
+  @container (max-width: 480px) {
+    .embed--apple-show iframe {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      min-height: 218px;
+    }
   }
 </style>
