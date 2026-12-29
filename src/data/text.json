@@ -132,10 +132,6 @@
     }
   },
   "project": {
-    "year": {
-      "en": "Year",
-      "he": "שנה"
-    },
     "role": {
       "en": "Role",
       "he": "תפקיד"

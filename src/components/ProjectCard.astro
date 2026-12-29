@@ -17,7 +17,6 @@ const meta = [
   showCategory ? categoryLabels[p.category][lang] : '',
   p.format ? localize(formatLabels[p.format], lang) : '',
   localize(p.client, lang),
-  p.year ? String(p.year) : '',
 ].filter(Boolean);
 ---
 
