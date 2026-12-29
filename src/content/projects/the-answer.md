@@ -12,7 +12,7 @@ client:
   he: רשת עושים היסטוריה
 summary:
   en: An award-winning podcast in which each episode explores an esoteric, intriguing question we’ve always wondered about.
-  he: פודקאסט זוכה פרסים שבו כל פרק חוקר שאלה אזוטרית ומסקרנת שתמיד רצינו לדעת את התשובה עליה.
+  he: הפודקאסט זוכה הפרסים של דורון פישלר, בו כל פרק חוקר שאלה איזוטרית ומסקרנת שתמיד רצינו לדעת את התשובה עליה.
 cover: /images/projects/the-answer.webp
 links:
   - label:
