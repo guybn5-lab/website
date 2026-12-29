@@ -9,8 +9,8 @@ why:
   en: After a terminal cancer diagnosis, Molly leaves her marriage and goes looking for sex. She tells her best friend everything.
   he: אחרי אבחון של סרטן סופני, מולי עוזבת את הנישואים ויוצאת לחפש סקס. את הכול היא מספרת לחברה הכי טובה שלה.
 steal:
-  en: Let a conversation between two best friends carry the whole story.
-  he: לתת לשיחה בין שתי חברות טובות לסחוב את כל הסיפור.
+  en: The chemistry between Molly and Nikki.
+  he: הכימיה בין מולי לניקי.
 cover: /images/picks/dying-for-sex.jpg
 order: 9
 ---
