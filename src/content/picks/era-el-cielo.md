@@ -7,8 +7,8 @@ creator:
   en: Sergio Bizzio
   he: סרחיו ביסיו
 why:
-  en: An anti-hero you want to hate, and it gets harder with every page.
-  he: אנטי-גיבור שרוצים לשנוא, אבל עם כל עמוד זה נהיה קשה יותר.
+  en: An anti-hero you want to hate, and he gets more human with every page.
+  he: אנטי-גיבור שרוצים לשנוא, אבל עם כל עמוד הוא נהיה אנושי יותר.
 steal:
   en: The opening.
   he: הפתיחה.
