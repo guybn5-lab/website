@@ -1620,6 +1620,29 @@ em i,
 .emb.apple {
   height: 175px;
 }
+/* Apple draws a short card, or its episode list if the frame is tall enough. The frame has to match, or a gap is left. */
+.emb.apple-show {
+  container-type: inline-size;
+}
+.emb.apple-show iframe {
+  height: 175px;
+}
+.emb.apple-show.list iframe {
+  height: 450px;
+}
+/* on phones Apple always shows the card, a little taller */
+@container (max-width: 480px) {
+  .emb.apple-show iframe,
+  .emb.apple-show.list iframe {
+    height: auto;
+    aspect-ratio: 16/9;
+    min-height: 218px;
+  }
+}
+/* podcast players have round corners and their own colours */
+.emb:is(.spot, .spotv, .show, .apple, .apple-show) {
+  background: none;
+}
 /* the seek bar: an invisible slider over the ripple, for mouse, touch and keyboard */
 #dock .sk {
   position: relative;

@@ -126,7 +126,8 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
       <section class:list={['bd', { solo: !hasText }]}>
         {hasText && (
           <div>
-            {player && <Embed url={player} title={title} />}
+            {/* The page's own episode tiles make the player's episode list unnecessary. */}
+            {player && <Embed url={player} title={title} compact={episodes.length > 0} />}
             {description.map((text) => (
               <p>{text}</p>
             ))}
