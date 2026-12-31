@@ -27,6 +27,8 @@ export const getStaticPaths = () =>
 const lang = Astro.params.lang as Lang;
 const p = projects.find((x) => x.slug === Astro.params.slug)!;
 const isConsulting = p === consulting;
+/** Two series close with a drawing of their own, on the way to the next project. */
+const drawing = { 'the-clock-heist': 'watch', 'my-first-war': 'copter' }[p.slug];
 
 const title = localize(p.title, lang);
 const summary = localize(p.summary, lang);
@@ -314,11 +316,14 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
         </section>
       )}
 
-      <section class="nx">
-        <a class="nb plugin" href={localHref(lang, `/work/${next.slug}/`)}>
-          <span>{t(lang, 'project.next')}</span>
-          <b>{localize(next.title, lang)}</b>
-        </a>
+      <section class:list={['nx', drawing && 'g nd']}>
+        <div class="t">
+          <a class="nb plugin" href={localHref(lang, `/work/${next.slug}/`)}>
+            <span>{t(lang, 'project.next')}</span>
+            <b>{localize(next.title, lang)}</b>
+          </a>
+        </div>
+        {drawing && <div class="art" data-p={drawing} data-lane />}
       </section>
 
       {episodes.some((e) => e.audio) && <EpisodePlayer lang={lang} slot="after" />}

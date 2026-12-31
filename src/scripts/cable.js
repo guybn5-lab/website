@@ -282,7 +282,7 @@ function Cable(main) {
         const by = end.y + end.h / 2,
           left = !ph && end.x < x.r.x && main.id === 'v-home',
           bx = left ? end.x + end.w + 36 * z : end.x - 36 * z;
-        const lane = /project|about|steal|contact|lost/.test(main.id);
+        const lane = /project|about|steal|contact|lost/.test(main.id) && !('lane' in x.e.dataset);
         if (!ph && main.id === 'v-contact')
           c = [
             E,
@@ -512,6 +512,12 @@ function Cable(main) {
             N,
           ];
         }
+      }
+      /* a project page that closes with a drawing: round the side of the phone and into the button */
+      if (!n && ph && main.id === 'v-project' && 'lane' in x.e.dataset) {
+        const by = end.y + end.h / 2,
+          bx = end.x - 36 * z;
+        c = [E, [L + 44, E[1] + 18], [L - 4, (E[1] + by) / 2 + 6], [L + 26, by + 4], [bx - 14, by], [bx, by]];
       }
       seg.push(slack(c, ph ? 46 : W * 0.12));
     });
