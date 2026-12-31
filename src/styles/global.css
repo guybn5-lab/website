@@ -1633,7 +1633,7 @@ em i,
   border-inline-start-width: 18px;
   border-inline-end-width: 0;
 }
-.so.squares em {
+.so .own em {
   width: 24%;
 }
 .so a:hover em {

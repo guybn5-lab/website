@@ -276,7 +276,7 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
               {posts.map((x) => (
                 <li>
                   <a href={x.url} target="_blank" rel="noopener" aria-label={`${x.title || title}, ${x.platform}`}>
-                    <span class="pic">
+                    <span class:list={['pic', { own: x.own }]}>
                       {x.image && <img src={x.image} alt="" loading="lazy" decoding="async" />}
                       {(!x.image || isReel(x.url)) && (
                         <em>
