@@ -72,7 +72,7 @@ Everything is optional except `category` and `title`.
 - `videos`: a list of extra YouTube/Vimeo videos shown as episodes
 - `cover`: a square image (1200×1200) in `public/images/projects/`. If a YouTube video has no cover, its thumbnail is used automatically.
 - `embeds`: share links shown as players or social tiles. For a Spotify episode with video, add `/video` to the end of the link.
-- `postWords`: words to show on a social tile instead of its picture (`url` as in `embeds`, and `text`). For posts whose picture is cut off or hard to read.
+- `postCovers`: your own square `image`, or `text`, for a social tile (`url` as in `embeds`). For posts whose Instagram picture is cut off or hard to read.
 - `stills`: a list of images shown below the text
 
 The projects were copied from the old Wix site. Several are missing years, roles and listening links, which you can add any time.

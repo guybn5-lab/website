@@ -49,12 +49,14 @@ const posts = await Promise.all(
     .filter((e) => isSocial(e.url))
     .map(async (e) => {
       const code = socialCode(e.url);
+      const own = p.postCovers?.find((c) => c.url === e.url);
       return {
         ...e,
         platform: socialPlatform(e.url) === 'tiktok' ? 'TikTok' : 'Instagram',
-        words: localize(p.postWords?.find((w) => w.url === e.url)?.text, lang),
+        own: !!own,
+        words: own?.image ? '' : localize(own?.text, lang),
         // The post's cover, if we could save it at build time.
-        image: code && (await getThumb(code)) ? href(thumbPath(code)) : '',
+        image: own?.image ? href(own.image) : code && (await getThumb(code)) ? href(thumbPath(code)) : '',
       };
     }),
 );
@@ -268,7 +270,7 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
       {posts.length > 0 && (
         <section class="ex">
           <h2>{t(lang, 'project.social')}</h2>
-          <div class:list={['so', { reels: posts.every((x) => isReel(x.url)), worded: posts.every((x) => x.words) }]}>
+          <div class:list={['so', { reels: posts.every((x) => isReel(x.url)), squares: posts.every((x) => x.own) }]}>
             <ul>
               {posts.map((x) => (
                 <li>

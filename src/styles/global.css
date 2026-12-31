@@ -1640,11 +1640,13 @@ em i,
 .so li:nth-child(even) .words em i {
   border-left-color: var(--line);
 }
-/* a row of words only: three wide squares */
+/* a row of our own covers: three large squares */
+.so.squares {
+  --tall: 1;
+}
 @media (min-width: 1001px) {
-  .so.worded {
+  .so.squares {
     --per: 3;
-    --tall: 1;
   }
 }
 /* big enough to cover the play button that Instagram prints on its pictures */

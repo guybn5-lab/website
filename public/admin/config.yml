@@ -143,14 +143,15 @@ collections:
         widget: list
         required: false
         field: { label: Link, name: url, widget: string }
-      - label: Words instead of a picture (for social posts whose picture looks bad)
-        name: postWords
+      - label: Own covers for social posts (when Instagram's picture looks bad)
+        name: postCovers
         widget: list
         required: false
         summary: '{{url}}'
         fields:
           - { label: Link (the same one as above), name: url, widget: string }
-          - { label: Words, name: text, widget: object, fields: [*en, *he] }
+          - { label: Square picture, name: image, widget: image, required: false }
+          - { label: Words (shown if there is no picture), name: text, widget: object, required: false, fields: [*en, *he] }
       - label: Extra videos
         name: videos
         widget: list

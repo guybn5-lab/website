@@ -44,19 +44,15 @@ embeds:
   - https://www.instagram.com/p/Cv4QQK-M25F/
   - https://www.instagram.com/reel/CuMpP68sceQ/
   - https://www.instagram.com/p/CvpHl7DN7DQ/
-postWords:
+postCovers:
   - url: https://www.instagram.com/p/Cv4QQK-M25F/
-    text:
-      en: The watch Marie Antoinette never got to wear
-      he: השעון שמארי אנטואנט לא הספיקה לענוד
+    image: /images/projects/clock-heist-post-watch.webp
   - url: https://www.instagram.com/reel/CuMpP68sceQ/
     text:
       en: “A criminal of rare daring, vision and imagination”
       he: ״פושע בעל העזה, מעוף ודמיון בלתי רגילים״
   - url: https://www.instagram.com/p/CvpHl7DN7DQ/
-    text:
-      en: “Finished the last episode! Insanely gripping and sad”
-      he: ״סיימתי פרק אחרון! מטורף מרתק ועצוב״
+    image: /images/projects/clock-heist-post-listeners.webp
 credits:
   - role:
       en: Host
