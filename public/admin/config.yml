@@ -370,6 +370,8 @@ collections:
               - { label: "Videos heading", name: videos, widget: object, fields: [*en, *he] }
               - { label: "Episodes heading (audio)", name: episodes, widget: object, fields: [*en, *he] }
               - { label: "Social posts heading", name: social, widget: object, fields: [*en, *he] }
+              - { label: "Social posts: next arrow (screen readers)", name: nextPosts, widget: object, fields: [*en, *he] }
+              - { label: "Social posts: previous arrow (screen readers)", name: prevPosts, widget: object, fields: [*en, *he] }
               - { label: "“Show all” button", name: showAll, widget: object, fields: [*en, *he] }
               - { label: "Format", name: format, widget: object, fields: [*en, *he] }
               - { label: "Link to consulting (commercial & teaching projects)", name: consulting, widget: object, fields: [*en, *he] }

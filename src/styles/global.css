@@ -1269,31 +1269,6 @@ em i,
   font-size: 14px;
   min-width: 84px;
 }
-.so {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  gap: 14px;
-}
-.so a {
-  aspect-ratio: 4/5;
-  background: #dfe6fe;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-}
-.so i {
-  border-width: 13px;
-  border-inline-end: 0;
-  border-inline-start-width: 21px;
-}
-.so a:hover {
-  background: #c9d4fd;
-}
 .sts {
   columns: 2;
   column-gap: 14px;
@@ -1455,13 +1430,6 @@ em i,
   .nb {
     max-width: 78vw;
   }
-  .so {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .so a {
-    font-size: 14px;
-  }
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 14px;
@@ -1584,34 +1552,138 @@ em i,
 .skip:not(:focus) {
   clip-path: inset(50%);
 }
-/* saved covers of Instagram and TikTok posts */
-.so a:has(img) {
+/* Instagram and TikTok posts: a row that moves sideways, four at a time (two on phones) */
+.so {
+  --per: 4;
+  --gap: 22px;
   position: relative;
-  overflow: hidden;
-  justify-content: flex-end;
-  gap: 0;
+  z-index: 2;
+  container-type: inline-size;
+}
+.so ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.so ul::-webkit-scrollbar {
+  display: none;
+}
+.so li {
+  scroll-snap-align: start;
+}
+.so a {
+  display: block;
+  text-decoration: none;
+  font-size: 15px;
+  color: #55607f;
+}
+.so a:focus-visible {
+  outline-offset: -3px;
+}
+.so .pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 4/5;
+  margin-bottom: 8px;
+  background: #dfe6fe;
 }
 .so img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.so img ~ i {
-  position: absolute;
+/* big enough to cover the play button that Instagram prints on its pictures */
+.so em {
   inset: 0;
   margin: auto;
-  border-inline-start-color: #fff;
-  filter: drop-shadow(0 1px 5px rgb(15 27 61/0.6));
+  width: 30%;
+  height: auto;
+  aspect-ratio: 1;
 }
-.so img ~ span {
-  position: relative;
-  align-self: stretch;
+.so em i {
+  border-width: 11px;
+  border-inline-start-width: 0;
+  border-inline-end-width: 18px;
+}
+[dir='ltr'] .so em i {
+  border-inline-start-width: 18px;
+  border-inline-end-width: 0;
+}
+.so a:hover em {
+  background: var(--ink);
+}
+.so > button {
+  position: absolute;
+  top: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per) * 0.625);
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
   background: #fff;
   color: var(--line);
-  padding: 4px 0 0;
-  text-align: center;
+  cursor: pointer;
+}
+.so > button[hidden] {
+  display: none;
+}
+.so > button:hover {
+  background: var(--line);
+  color: #fff;
+}
+.so > button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir='rtl'] .so > button svg {
+  transform: scaleX(-1);
+}
+.so .nxt {
+  inset-inline-end: -26px;
+}
+.so .prv {
+  inset-inline-start: -26px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .so ul {
+    scroll-behavior: smooth;
+  }
+}
+/* on tablets and phones the arrows sit beside the heading, clear of the pictures */
+@media (max-width: 1000px) {
+  .so {
+    --per: 2;
+    --gap: 14px;
+  }
+  .so > button {
+    top: -36px;
+    width: 44px;
+    height: 44px;
+  }
+  .so .nxt {
+    inset-inline-end: 0;
+  }
+  .so .prv {
+    inset-inline-start: auto;
+    inset-inline-end: 54px;
+  }
 }
 /* embedded players from Apple Podcasts and Spotify shows */
 .emb.show {

@@ -219,6 +219,14 @@
     "playError": {
       "en": "This episode couldn’t load. Please try again in a moment.",
       "he": "הפרק לא נטען כרגע. אפשר לנסות שוב בעוד רגע."
+    },
+    "nextPosts": {
+      "en": "Next posts",
+      "he": "הפוסטים הבאים"
+    },
+    "prevPosts": {
+      "en": "Previous posts",
+      "he": "הפוסטים הקודמים"
     }
   },
   "picks": {

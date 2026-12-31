@@ -268,13 +268,29 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
         <section class="ex">
           <h2>{t(lang, 'project.social')}</h2>
           <div class="so">
-            {posts.map((x) => (
-              <a href={x.url} target="_blank" rel="noopener" aria-label={`${x.title || title}, ${x.platform}`}>
-                {x.image && <img src={x.image} alt="" loading="lazy" decoding="async" />}
-                {(!x.image || isReel(x.url)) && <i />}
-                <span>{x.platform}</span>
-              </a>
-            ))}
+            <ul>
+              {posts.map((x) => (
+                <li>
+                  <a href={x.url} target="_blank" rel="noopener" aria-label={`${x.title || title}, ${x.platform}`}>
+                    <span class="pic">
+                      {x.image && <img src={x.image} alt="" loading="lazy" decoding="async" />}
+                      {(!x.image || isReel(x.url)) && (
+                        <em>
+                          <i />
+                        </em>
+                      )}
+                    </span>
+                    {x.platform}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <button type="button" class="prv" aria-label={t(lang, 'project.prevPosts')} hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+            <button type="button" class="nxt" aria-label={t(lang, 'project.nextPosts')} hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+            </button>
           </div>
         </section>
       )}
@@ -314,6 +330,29 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
       button.remove();
     }),
   );
+
+  // The row of social posts: each arrow moves one full view.
+  document.querySelectorAll<HTMLElement>('.so').forEach((rail) => {
+    const track = rail.querySelector('ul')!;
+    const prev = rail.querySelector<HTMLButtonElement>('.prv')!;
+    const next = rail.querySelector<HTMLButtonElement>('.nxt')!;
+    const forward = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+    const update = () => {
+      const at = Math.abs(track.scrollLeft);
+      const focused = document.activeElement;
+      prev.hidden = at <= 2;
+      next.hidden = at >= track.scrollWidth - track.clientWidth - 2;
+      // Don't lose the keyboard's place when the arrow just pressed goes away.
+      if (focused === next && next.hidden) prev.focus();
+      if (focused === prev && prev.hidden) next.focus();
+    };
+    const go = (way: number) =>
+      track.scrollBy({ left: way * forward * (track.clientWidth + parseFloat(getComputedStyle(track).columnGap)) });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  });
 
   // A video's player loads only once it's pressed, in place of its picture.
   document.querySelectorAll<HTMLButtonElement>('.vd').forEach((button) =>

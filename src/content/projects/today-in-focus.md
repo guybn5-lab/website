@@ -49,7 +49,7 @@ embeds:
   - https://www.instagram.com/reel/DaST_FnIu4n/
   - https://www.instagram.com/reel/DZrxKtkI5ky/
   - https://www.instagram.com/reel/DW_0-wROVDh/
-  - https://www.instagram.com/p/DVLwVI4iPyJ/
+  - https://www.instagram.com/reel/DVLwVI4iPyJ/
 episodes:
   - title: 'Grand Theft Auto VI: the cultural event of the decade?'
     date: 2026-11-16
