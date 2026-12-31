@@ -150,8 +150,7 @@ collections:
         summary: '{{url}}'
         fields:
           - { label: Link (the same one as above), name: url, widget: string }
-          - { label: Square picture, name: image, widget: image, required: false }
-          - { label: Words (shown if there is no picture), name: text, widget: object, required: false, fields: [*en, *he] }
+          - { label: Square picture, name: image, widget: image }
       - label: Extra videos
         name: videos
         widget: list

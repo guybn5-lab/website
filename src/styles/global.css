@@ -1607,39 +1607,6 @@ em i,
   height: 100%;
   object-fit: cover;
 }
-/* words in place of a picture */
-.so .words {
-  container-type: inline-size;
-  color: var(--ink);
-}
-.so li:nth-child(even) .words {
-  background: var(--line);
-  color: #fff;
-}
-.so .words b {
-  position: absolute;
-  inset: 9cqi 9cqi auto;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 11cqi;
-  line-height: 1.22;
-  text-wrap: balance;
-}
-[dir='ltr'] .so .words b {
-  font-size: 9.6cqi;
-}
-.so .words em {
-  inset: auto auto 9cqi;
-  inset-inline-start: 9cqi;
-  margin: 0;
-  width: 17cqi;
-}
-.so li:nth-child(even) .words em {
-  background: #fff;
-}
-.so li:nth-child(even) .words em i {
-  border-left-color: var(--line);
-}
 /* a row of our own covers: three large squares */
 .so.squares {
   --tall: 1;
@@ -1665,6 +1632,9 @@ em i,
 [dir='ltr'] .so em i {
   border-inline-start-width: 18px;
   border-inline-end-width: 0;
+}
+.so.squares em {
+  width: 24%;
 }
 .so a:hover em {
   background: var(--ink);

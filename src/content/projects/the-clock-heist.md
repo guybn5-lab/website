@@ -48,9 +48,7 @@ postCovers:
   - url: https://www.instagram.com/p/Cv4QQK-M25F/
     image: /images/projects/clock-heist-post-watch.webp
   - url: https://www.instagram.com/reel/CuMpP68sceQ/
-    text:
-      en: “A criminal of rare daring, vision and imagination”
-      he: ״פושע בעל העזה, מעוף ודמיון בלתי רגילים״
+    image: /images/projects/clock-heist-post-clipping.webp
   - url: https://www.instagram.com/p/CvpHl7DN7DQ/
     image: /images/projects/clock-heist-post-listeners.webp
 credits:

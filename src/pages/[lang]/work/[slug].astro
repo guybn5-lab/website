@@ -54,7 +54,6 @@ const posts = await Promise.all(
         ...e,
         platform: socialPlatform(e.url) === 'tiktok' ? 'TikTok' : 'Instagram',
         own: !!own,
-        words: own?.image ? '' : localize(own?.text, lang),
         // The post's cover, if we could save it at build time.
         image: own?.image ? href(own.image) : code && (await getThumb(code)) ? href(thumbPath(code)) : '',
       };
@@ -274,11 +273,10 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
             <ul>
               {posts.map((x) => (
                 <li>
-                  <a href={x.url} target="_blank" rel="noopener" aria-label={`${x.words || x.title || title}, ${x.platform}`}>
-                    <span class:list={['pic', { words: x.words }]}>
-                      {x.words && <b>{x.words}</b>}
-                      {!x.words && x.image && <img src={x.image} alt="" loading="lazy" decoding="async" />}
-                      {((!x.image && !x.words) || isReel(x.url)) && (
+                  <a href={x.url} target="_blank" rel="noopener" aria-label={`${x.title || title}, ${x.platform}`}>
+                    <span class="pic">
+                      {x.image && <img src={x.image} alt="" loading="lazy" decoding="async" />}
+                      {(!x.image || isReel(x.url)) && (
                         <em>
                           <i />
                         </em>
