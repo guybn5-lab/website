@@ -1556,9 +1556,15 @@ em i,
 .so {
   --per: 4;
   --gap: 22px;
+  /* height of a cover for a width of 1 */
+  --tall: 1.25;
   position: relative;
   z-index: 2;
   container-type: inline-size;
+}
+/* video covers are 9:16: this keeps their headlines and cuts off the small label some have at the very top */
+.so.reels {
+  --tall: 1.44;
 }
 .so ul {
   list-style: none;
@@ -1591,7 +1597,7 @@ em i,
 .so .pic {
   position: relative;
   display: block;
-  aspect-ratio: 4/5;
+  aspect-ratio: 1 / var(--tall);
   margin-bottom: 8px;
   background: #dfe6fe;
 }
@@ -1623,7 +1629,7 @@ em i,
 }
 .so > button {
   position: absolute;
-  top: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per) * 0.625);
+  top: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per) * var(--tall) / 2);
   translate: 0 -50%;
   display: grid;
   place-items: center;

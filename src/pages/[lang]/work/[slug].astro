@@ -267,7 +267,7 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
       {posts.length > 0 && (
         <section class="ex">
           <h2>{t(lang, 'project.social')}</h2>
-          <div class="so">
+          <div class:list={['so', { reels: posts.every((x) => isReel(x.url)) }]}>
             <ul>
               {posts.map((x) => (
                 <li>
