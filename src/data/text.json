@@ -106,21 +106,29 @@
     }
   },
   "home": {
-    "guardian_title": {
-      "en": "Today in Focus",
-      "he": "הגארדיאן"
+    "journalist_title": {
+      "en": "Journalist",
+      "he": "עיתונאי"
     },
-    "guardian_text": {
-      "en": "After completing an MA in Investigative Journalism at City St George’s, University of London, Guy joined the team behind Today in Focus, The Guardian’s daily podcast.",
-      "he": "לאחר שסיים את התואר השני באוניברסיטת City St George’s בלונדון, הצטרף גיא לצוות של Today in Focus, הפודקאסט היומי של הגארדיאן."
+    "journalist_text": {
+      "en": "After completing an MA in Investigative Journalism at City St George’s, University of London, Guy joined the team behind [Today in Focus](/work/today-in-focus/), The Guardian’s daily podcast. Before that came [two documentary series](/#journalism) that topped the Apple Podcasts charts, and [viral video reporting](/work/under-the-radar/) on social media.",
+      "he": "לאחר שסיים תואר שני בעיתונות חוקרת באוניברסיטת City St George’s, הצטרף גיא לצוות של [Today in Focus](/work/today-in-focus/), הפודקאסט היומי של הגארדיאן. לפני כן יצר [שתי סדרות תיעודיות](/#journalism) שהגיעו לראש המצעדים ב־Apple Podcasts ו[סרטוני חדשות ויראליים](/work/under-the-radar/)."
     },
-    "clocks_text": {
-      "en": "In April 1983, 106 pieces vanished from the clock collection of a small museum in Jerusalem. The Clock Heist, the series Guy wrote and produced about the case, reached number one on Apple Podcasts in Israel.",
-      "he": "באפריל 1983 נעלמו 106 פריטים מאוסף שעונים במוזיאון קטן בירושלים. ״שוד השעונים הגדול״, הסדרה שגיא כתב והפיק על הפרשה, הגיעה למקום הראשון ב־Apple Podcasts בישראל."
+    "producer_title": {
+      "en": "Producer",
+      "he": "מפיק"
     },
-    "war_text": {
-      "en": "My First War is a personal documentary series following Guy through his first war as a reservist: the loss of innocence, the search for hope and the strange humour of a reserve unit.",
-      "he": "״המלחמה הראשונה שלי״ היא סדרה תיעודית אישית שמלווה את גיא במלחמה הראשונה שלו כמילואימניק: אובדן התמימות, החיפוש אחר תקווה וההומור המוזר של יחידת מילואים."
+    "producer_text": {
+      "en": "At [monday.com](/work/startup-for-startup/), Guy launched the company’s first international podcast and produced videos for YouTube, Instagram, and TikTok. Before that, he produced podcasts for [Wix](/work/wix-engineering/), [Check Point](/work/cp-radio/), [Shufersal](/work/shufersal/), [Yad Vashem](/work/on-the-holocaust/), and more.",
+      "he": "ב־[monday.com](/work/startup-for-startup/) השיק גיא את הפודקאסט הבינלאומי הראשון של החברה והפיק סרטונים ליוטיוב ולסושיאל. לפני כן, הפיק את הפודקאסטים של [וויקס](/work/wix-engineering/), [צ׳ק פוינט](/work/cp-radio/), [יד ושם](/work/on-the-holocaust/), [שופרסל](/work/shufersal/), ועוד."
+    },
+    "consultant_title": {
+      "en": "Consultant",
+      "he": "יועץ"
+    },
+    "consultant_text": {
+      "en": "Guy [advises](/work/consulting/) anyone starting a podcast, from individuals to corporations, and [trains teachers](/work/oded-teacher-training/) on using podcasts as an educational tool. He also leads the podcast programme at [Tech School](/work/techschool/), where hundreds of students gain valuable experience in researching, recording and editing.",
+      "he": "גיא [מייעץ](/work/consulting/) לכל מי שרוצה להקים פודקאסט, מאנשים פרטיים ועד תאגידים, ו[מכשיר מורים](/work/oded-teacher-training/) להשתמש בפודקאסטים ככלי חינוכי. הוא גם מוביל את תוכנית הפודקאסטים של [Tech School](/work/techschool/), שבה מאות תלמידים צוברים ניסיון משמעותי בתחקיר, בהקלטה ובעריכה."
     },
     "work": {
       "en": "All work",

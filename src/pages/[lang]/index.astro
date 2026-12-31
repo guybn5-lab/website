@@ -5,20 +5,18 @@ import WorkTogether from '../../components/WorkTogether.astro';
 import { site } from '../../data/site';
 import { categories, categoryLabels, href, langPaths, localHref, t, type Lang } from '../../i18n/ui';
 import { byCategory, localize, projects } from '../../lib/projects';
-import { twoLines } from '../../lib/rich';
+import { twoLines, withLinks } from '../../lib/rich';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 
 const usedCategories = categories.filter((c) => byCategory(c).length > 0);
-/** Three works with their own drawing. The headings are the links. */
-const chapter = (slug: string, title?: string) => {
-  const p = projects.find((x) => x.slug === slug);
-  return { title: title || localize(p?.title, lang), link: p && localHref(lang, `/work/${slug}/`) };
-};
-const guardian = chapter('today-in-focus', t(lang, 'home.guardian.title'));
-const clocks = chapter('the-clock-heist');
-const war = chapter('my-first-war');
+/** The three sides of the work. Each heading opens its list of projects further down the page. */
+const chapters = [
+  { key: 'journalist', category: 'journalism', drawing: 'london' },
+  { key: 'producer', category: 'commercial', drawing: 'studio' },
+  { key: 'consultant', category: 'knowledge-sharing', drawing: 'voice' },
+];
 const showStory = site.nameStory.body[lang].trim() !== '';
 ---
 
@@ -31,29 +29,20 @@ const showStory = site.nameStory.body[lang].trim() !== '';
     <div class="art" data-p="mic"></div>
   </section>
 
-  <section class="lon">
-    <div class="t">
-      <h2><a href={guardian.link}>{guardian.title}</a></h2>
-      <p>{t(lang, 'home.guardian.text')}</p>
-    </div>
-    <div class="art" data-p="london"></div>
-  </section>
-
-  <section class="g r">
-    <div class="art" data-p="clock"></div>
-    <div class="t">
-      <h2 class="lng"><a href={clocks.link}>{clocks.title}</a></h2>
-      <p>{t(lang, 'home.clocks.text')}</p>
-    </div>
-  </section>
-
-  <section class="g">
-    <div class="t">
-      <h2 class="lng"><a href={war.link}>{war.title}</a></h2>
-      <p>{t(lang, 'home.war.text')}</p>
-    </div>
-    <div class="art" data-p="heli"></div>
-  </section>
+  {
+    chapters.map(({ key, category, drawing }, i) => (
+      <section class:list={['ch', i === 0 ? 'lon' : 'g', i === 1 && 'r']}>
+        {i === 1 && <div class="art" data-p={drawing} />}
+        <div class="t">
+          <h2>
+            <a href={localHref(lang, `/#${category}`)}>{t(lang, `home.${key}.title`)}</a>
+          </h2>
+          <p set:html={withLinks(t(lang, `home.${key}.text`), lang)} />
+        </div>
+        {i !== 1 && <div class="art" data-p={drawing} />}
+      </section>
+    ))
+  }
 
   <section class="g r">
     <div class="art" id="portrait" data-p="print">
