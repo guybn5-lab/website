@@ -1,0 +1,26 @@
+---
+/** The hidden "why two names?" fun fact: a faded stamp that opens a pop-up. Drawn by src/scripts/names.js. */
+import { site } from '../data/site';
+import { t, type Lang } from '../i18n/ui';
+import { paragraphs } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const story = site.nameStory;
+const label = story.badge[lang] || '?';
+---
+
+<button type="button" class="stamp" id="stamp" hidden aria-haspopup="dialog" aria-label={label} data-label={label}></button>
+<dialog id="names" aria-labelledby="nt">
+  <button type="button" class="nx0" aria-label={t(lang, 'nav.close')}>×</button>
+  <svg viewBox="0 0 560 380" aria-hidden="true"></svg>
+  <p class="ey">{t(lang, 'names.eyebrow')}</p>
+  <h2 id="nt">{story.title[lang]}</h2>
+  {paragraphs(story.body[lang]).map((text) => <p>{text}</p>)}
+</dialog>
+
+<script>
+  import '../scripts/names.js';
+</script>

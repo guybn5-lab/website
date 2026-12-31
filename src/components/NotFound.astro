@@ -1,0 +1,20 @@
+---
+/** The "page not found" page: the cable's rows ripple into the number. */
+import Base from '../layouts/Base.astro';
+import { localHref, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Base lang={lang} path="/" view="lost" title={t(lang, 'notfound.title')} noindex>
+  <section class="lo">
+    <div class="art" data-p="nf" role="img" aria-label="404"></div>
+    <div class="t">
+      <h1>{t(lang, 'notfound.title')}</h1>
+      <a class="btn plugin" href={localHref(lang)}>{t(lang, 'notfound.back')}</a>
+    </div>
+  </section>
+</Base>

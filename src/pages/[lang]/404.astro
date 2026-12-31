@@ -1,0 +1,12 @@
+---
+/**
+ * "Page not found" in the language of the address. The build saves it as /he/404.html and /en/404.html
+ * (see astro.config.mjs), and the host shows the nearest one.
+ */
+import NotFound from '../../components/NotFound.astro';
+import { langPaths, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+---
+
+<NotFound lang={Astro.params.lang as Lang} />

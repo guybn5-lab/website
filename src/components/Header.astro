@@ -2,259 +2,93 @@
 import { site } from '../data/site';
 import { picks } from '../lib/picks';
 import { consulting, consultingPath } from '../lib/projects';
-import { categories, categoryLabels, localHref, otherLang, t, type Lang } from '../i18n/ui';
+import { localHref, otherLang, t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
   path: string;
-  overlay?: boolean;
-  /** Highlights a nav item when the page path alone doesn't (e.g. project pages → '/documentary/'). */
-  section?: string;
 }
-
-const { lang, path, overlay = false, section } = Astro.props;
+const { lang, path } = Astro.props;
 const other = otherLang(lang);
 
 const nav = [
-  ...categories.map((c) => ({ path: `/${c}/`, label: categoryLabels[c][lang] })),
+  { path: '/#work', label: t(lang, 'nav.work') },
   ...(consulting ? [{ path: consultingPath, label: t(lang, 'nav.consulting') }] : []),
   // The "Worth stealing" link appears once there's at least one recommendation.
   ...(picks.length ? [{ path: '/worth-stealing/', label: t(lang, 'nav.picks') }] : []),
   { path: '/about/', label: t(lang, 'nav.about') },
+  { path: '/contact/', label: t(lang, 'nav.contact') },
 ];
-const current = (p: string) => (section ?? path).startsWith(p);
 ---
 
-<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
-  <div class="bar wrap">
-    <a class="brand" href={localHref(lang)}>
-      <span class="rec" aria-hidden="true"></span>
-      {site.name[lang]}
+<header>
+  <a href={localHref(lang)}>{site.name[lang]}</a>
+  <button
+    id="mb"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mn"
+    data-open={t(lang, 'nav.menu')}
+    data-close={t(lang, 'nav.close')}
+  >
+    <span>{t(lang, 'nav.menu')}</span>
+    <svg
+      viewBox="0 0 34 22"
+      width="34"
+      height="22"
+      fill="none"
+      stroke="#1c3fe0"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path class="wv"></path>
+      <path class="xx" d="M9 3 25 19M25 3 9 19"></path>
+    </svg>
+  </button>
+  <nav id="mn">
+    {
+      nav.map((item) => (
+        <a href={localHref(lang, item.path)} aria-current={path === item.path ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+    <a id="lg" href={localHref(other, path)} hreflang={other} lang={other} aria-label={t(lang, 'lang.switchLabel')}>
+      {t(lang, 'lang.switch')}
     </a>
-
-    <nav class="nav" aria-label="Main">
-      <ul>
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                class="link-underline"
-                href={localHref(lang, item.path)}
-                aria-current={current(item.path) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <a class="lang" href={localHref(other, path)} hreflang={other} lang={other} aria-label={t(lang, 'lang.switchLabel')}>
-        {t(lang, 'lang.switch')}
-      </a>
-    </nav>
-
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
-      <span class="menu-label" data-open-label={t(lang, 'nav.menu')} data-close-label={t(lang, 'nav.close')}>
-        {t(lang, 'nav.menu')}
-      </span>
-    </button>
-  </div>
-
-  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
-    <ul class="wrap">
-      {
-        nav.map((item, i) => (
-          <li style={`--i:${i}`}>
-            <a href={localHref(lang, item.path)} aria-current={current(item.path) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-      <li style={`--i:${nav.length}`}>
-        <a href="#contact" data-menu-close>{t(lang, 'nav.contact')}</a>
-      </li>
-      <li style={`--i:${nav.length + 1}`} class="mobile-lang">
-        <a href={localHref(other, path)} hreflang={other} lang={other}>{t(lang, 'lang.switch')}</a>
-      </li>
-    </ul>
-  </div>
+  </nav>
 </header>
 
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    height: var(--header-h);
-    border-bottom: 1px solid var(--line);
-    transition: border-color 0.4s var(--ease);
-  }
-  /* The frosted background lives on a separate layer. If the header itself had
-     backdrop-filter, Safari would trap the fixed mobile menu inside the 72px bar. */
-  .site-header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgb(245 242 236 / 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    transition: background 0.4s var(--ease), opacity 0.4s var(--ease);
-  }
-  .site-header.is-overlay {
-    position: fixed;
-    inset-inline: 0;
-    border-color: transparent;
-  }
-  .site-header.is-overlay::before {
-    opacity: 0;
-  }
-  .site-header.is-overlay.is-scrolled,
-  .site-header.menu-open {
-    border-color: var(--line);
-  }
-  .site-header.is-overlay.is-scrolled::before,
-  .site-header.menu-open::before {
-    opacity: 1;
-    background: rgb(245 242 236 / 0.94);
-  }
-
-  .bar {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
-    font-size: 23px;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .rec {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: blink 2.4s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0.25;
-    }
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(20px, 2.6vw, 40px);
-    font-size: 14px;
-  }
-  .nav ul {
-    display: flex;
-    gap: clamp(20px, 2.6vw, 40px);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .nav a[aria-current='page'] {
-    color: var(--fg);
-  }
-  .nav ul a {
-    color: var(--fg-soft);
-    transition: color 0.2s;
-  }
-  .nav ul a:hover {
-    color: var(--fg);
-  }
-  .lang {
-    padding: 6px 13px;
-    border: 1px solid var(--fg);
-    border-radius: 999px;
-    font-size: 13px;
-    transition: background 0.2s, color 0.2s;
-  }
-  .lang:hover {
-    background: var(--fg);
-    color: var(--bg);
-  }
-
-  .menu-btn {
-    display: none;
-    font-size: 14px;
-    padding: 10px 0;
-  }
-
-  .mobile-menu {
-    position: fixed;
-    inset: var(--header-h) 0 0 0;
-    background: var(--bg);
-    overflow-y: auto;
-  }
-  .mobile-menu ul {
-    list-style: none;
-    margin: 0;
-    padding-block: 32px;
-  }
-  .mobile-menu li {
-    border-bottom: 1px solid var(--line);
-    animation: slide-in 0.5s var(--ease) both;
-    animation-delay: calc(var(--i) * 50ms);
-  }
-  .mobile-menu a {
-    display: block;
-    padding: 18px 0;
-    font-family: var(--font-display);
-    font-size: clamp(30px, 8vw, 44px);
-    line-height: 1.1;
-  }
-  .mobile-menu .mobile-lang a {
-    font-family: var(--font-body);
-    font-size: 16px;
-    color: var(--muted);
-  }
-  @keyframes slide-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-  }
-
-  @media (max-width: 1140px) {
-    .nav {
-      display: none;
-    }
-    .menu-btn {
-      display: block;
-    }
-  }
-</style>
-
 <script>
-  const header = document.querySelector<HTMLElement>('[data-header]')!;
-  const btn = header.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
-  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
-  const label = btn.querySelector<HTMLElement>('.menu-label')!;
+  // The phone menu: a small sound wave opens it, full screen.
+  const root = document.documentElement;
+  const button = document.getElementById('mb') as HTMLButtonElement;
+  const nav = document.getElementById('mn')!;
 
-  const setOpen = (open: boolean) => {
-    btn.setAttribute('aria-expanded', String(open));
-    menu.hidden = !open;
-    header.classList.toggle('menu-open', open);
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    label.textContent = (open ? label.dataset.closeLabel : label.dataset.openLabel) ?? '';
+  let d = 'M1 11';
+  for (let x = 1; x <= 33; x += 0.5) {
+    const s = (x - 17) / 9;
+    d += `L${x} ${(11 + 9 * Math.exp(-s * s) * Math.sin((x - 17) * 1.15)).toFixed(1)}`;
+  }
+  button.querySelector('.wv')!.setAttribute('d', d);
+
+  const set = (open: boolean) => {
+    root.classList.toggle('mo', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.querySelector('span')!.textContent = (open ? button.dataset.close : button.dataset.open)!;
   };
-  btn.addEventListener('click', () => setOpen(menu.hidden));
-  menu.querySelectorAll('[data-menu-close]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && !menu.hidden && setOpen(false));
-  matchMedia('(min-width: 1141px)').addEventListener('change', (e) => e.matches && setOpen(false));
-
-  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 40);
-  onScroll();
-  addEventListener('scroll', onScroll, { passive: true });
+  const isOpen = () => root.classList.contains('mo');
+  button.addEventListener('click', () => set(!isOpen()));
+  nav.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && set(false));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      set(false);
+      button.focus();
+    }
+  });
+  matchMedia('(min-width:761px)').addEventListener('change', () => set(false));
+  // Coming back to a page the browser kept in memory.
+  addEventListener('pageshow', () => set(false));
 </script>

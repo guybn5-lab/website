@@ -34,12 +34,6 @@ sections:
     text:
       en: For schools, youth movements and education programmes. Together we design a course or workshop where participants research, write and record their own episodes, and train the staff who will lead it.
       he: לבתי ספר, לתנועות נוער ולתוכניות חינוך. בונים יחד קורס או סדנה שבהם המשתתפים חוקרים, כותבים ומקליטים פרקים משלהם, ומכשירים את הצוות שיוביל אותם.
-  - title:
-      en: The experience behind it
-      he: הניסיון שמאחורי הייעוץ
-    text:
-      en: Daily episodes of The Guardian's Today in Focus. monday.com's first international podcast. Setting up and running the Radical studio. Leading the podcast programme at Tech School, the monday.com Foundation's education initiative, and training teachers at Oded High School.
-      he: פרקים יומיים של Today in Focus, הפודקאסט של הגארדיאן. הפודקאסט הבינלאומי הראשון של monday.com. הקמה וניהול של אולפן רדיקל. הובלת תוכנית הפודקאסטים של Tech School, היוזמה החינוכית של קרן monday.com, והשתלמות מורים בתיכון עודד.
 faq:
   - question:
       en: Do we need experience or equipment to start?
@@ -65,11 +59,43 @@ faq:
     answer:
       en: It depends on what you need. We start with a free 15-minute introductory call, and then I'll send a quote that fits the scope.
       he: תלוי במה שצריך. מתחילים בשיחת היכרות של 15 דקות, בלי עלות, ואחריה אשלח הצעת מחיר שמתאימה להיקף העבודה.
-  - question:
-      en: How do we start?
-      he: איך מתחילים?
-    answer:
-      en: Send me a few lines about who you are and what you have in mind.
-      he: כתבו לי בכמה שורות מי אתם ומה יש לכם בראש.
+experience:
+  title:
+    en: The experience behind it
+    he: הניסיון שמאחורי הייעוץ
+  items:
+    - project: today-in-focus
+      text:
+        en: Daily episodes of The Guardian’s podcast
+        he: פרקים יומיים בפודקאסט של הגארדיאן
+    - project: startup-for-startup
+      text:
+        en: monday.com’s first international podcast
+        he: הפודקאסט הבינלאומי הראשון של monday.com
+    - project: radical
+      text:
+        en: Setting up and running the studio
+        he: הקמה וניהול של אולפן
+    - project: techschool
+      title:
+        en: Tech School
+        he: Tech School
+      text:
+        en: Leading the podcast programme, monday.com Foundation
+        he: הובלת תוכנית הפודקאסטים, קרן monday.com
+    - project: oded-teacher-training
+      title:
+        en: Oded High School
+        he: תיכון עודד
+      text:
+        en: Teacher training
+        he: השתלמות מורים
+start:
+  title:
+    en: How do we start?
+    he: איך מתחילים?
+  text:
+    en: Send me a few lines about who you are and what you have in mind. We start with a free 15-minute introductory call.
+    he: כתבו לי בכמה שורות מי אתם ומה יש לכם בראש. מתחילים בשיחת היכרות של 15 דקות, בלי עלות.
 cover: /images/projects/consulting.webp
 ---

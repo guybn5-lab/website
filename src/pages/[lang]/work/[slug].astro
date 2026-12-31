@@ -1,13 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Media from '../../../components/Media.astro';
-import Award from '../../../components/Award.astro';
-import VideoPlayer from '../../../components/VideoPlayer.astro';
+import Consulting from '../../../components/Consulting.astro';
 import Embed from '../../../components/Embed.astro';
-import EpisodeCard from '../../../components/EpisodeCard.astro';
 import EpisodePlayer from '../../../components/EpisodePlayer.astro';
-import SocialTile from '../../../components/SocialTile.astro';
-import { getThumb, socialCode } from '../../../lib/social-thumbs';
+import { isReel, getThumb, socialCode, socialPlatform, thumbPath } from '../../../lib/social-thumbs';
 import { projectVideos } from '../../../lib/youtube';
 import { embedKind, isSocial } from '../../../lib/embeds';
 import { categoryLabels, formatLabels, href, languages, localHref, t, type Lang } from '../../../i18n/ui';
@@ -16,12 +12,13 @@ import {
   consulting,
   consultingPath,
   coverFor,
+  embedUrl,
+  localDuration,
   localize,
   mainPlayerUrl,
   paragraphs,
   projects,
   youtubeThumb,
-  localDuration,
 } from '../../../lib/projects';
 
 export const getStaticPaths = () =>
@@ -29,760 +26,316 @@ export const getStaticPaths = () =>
 
 const lang = Astro.params.lang as Lang;
 const p = projects.find((x) => x.slug === Astro.params.slug)!;
+const isConsulting = p === consulting;
 
 const title = localize(p.title, lang);
 const summary = localize(p.summary, lang);
-const highlight = localize(p.highlight, lang);
+// Shown next to "Award-winning", so it reads as a label: no full stop.
+const highlight = localize(p.highlight, lang).replace(/\.$/, '');
 const description = paragraphs(localize(p.description, lang));
-const isConsulting = p === consulting;
-// Client and teaching projects end by pointing to the consulting page.
-const linkConsulting = consulting && !isConsulting && p.category !== 'journalism';
-const festivals = p.festivals?.[lang] ?? [];
-const siblings = byCategory(p.category);
-const next = siblings.length > 1 ? siblings[(siblings.indexOf(p) + 1) % siblings.length] : undefined;
 const cover = coverFor(p);
-const hasVideo = Boolean(p.video?.id);
+const coverSrc = cover && (cover.startsWith('http') ? cover : href(cover));
 const player = mainPlayerUrl(p);
+const siblings = byCategory(p.category).filter((x) => x !== consulting);
+const next = siblings[(siblings.indexOf(p) + 1) % siblings.length];
+
 const embeds = (p.embeds ?? []).map((e) =>
   typeof e === 'string' ? { url: e, title: '' } : { url: e.url, title: localize(e.title, lang) },
 );
-const episodeEmbeds = embeds.filter((e) => !isSocial(e.url));
-const audioEpisodes = p.episodes ?? [];
-const episodeCount = audioEpisodes.length + episodeEmbeds.length;
-const episodeSource = (url?: string) =>
-  url?.includes('theguardian.com') ? 'The Guardian' : url?.includes('podcasts.apple.com') ? 'Apple Podcasts' : undefined;
-// Instagram posts and TikTok videos become cover tiles when we could save their cover at build time;
-// anything else (or a failed fetch) keeps the normal embed.
-const socialEmbeds = await Promise.all(
+const players = embeds.filter((e) => !isSocial(e.url));
+const watchable = players.some((e) => embedKind(e.url).kind.includes('video'));
+const posts = await Promise.all(
   embeds
     .filter((e) => isSocial(e.url))
     .map(async (e) => {
       const code = socialCode(e.url);
-      return { ...e, code, tile: code ? Boolean(await getThumb(code)) : false };
+      return {
+        ...e,
+        platform: socialPlatform(e.url) === 'tiktok' ? 'TikTok' : 'Instagram',
+        // The post's cover, if we could save it at build time.
+        image: code && (await getThumb(code)) ? href(thumbPath(code)) : '',
+      };
     }),
 );
-const hasInstagram = socialEmbeds.some((e) => !e.tile && embedKind(e.url).kind === 'instagram');
-const allTiles = socialEmbeds.every((e) => e.tile);
-// Long lists start collapsed with a "Show all" button.
-const PREVIEW = { episodes: 6 };
-// Episodes list: skip the one already shown as the main video.
-const episodes = await projectVideos(p);
+
+const videos = [
+  ...(p.video?.id ? [{ provider: p.video.provider, id: p.video.id, title: p.title, duration: '' }] : []),
+  ...(await projectVideos(p)),
+].map((v) => ({
+  src: embedUrl({ provider: v.provider, id: v.id }),
+  title: localize(v.title, lang) || title,
+  duration: localDuration(v.duration, lang),
+  image: v.provider === 'youtube' ? youtubeThumb(v.id) : coverSrc,
+}));
+const episodes = (p.episodes ?? []).map((e) => ({
+  ...e,
+  duration: localDuration(e.duration, lang),
+  image: e.image || coverSrc,
+}));
+// Long lists start short, with a "Show all" button.
+const FIRST = { episodes: 6, videos: 4 };
 
 const facts = [
   { label: t(lang, 'project.client'), value: localize(p.client, lang) },
   { label: t(lang, 'project.format'), value: p.format ? localize(formatLabels[p.format], lang) : '' },
   { label: t(lang, 'project.role'), value: localize(p.role, lang) },
   { label: t(lang, 'project.duration'), value: localDuration(p.duration, lang) },
+  ...(p.credits ?? []).map((c) => ({ label: localize(c.role, lang), value: localize(c.name, lang) })),
 ].filter((f) => f.value);
+const awards = p.festivals?.[lang] ?? [];
+const hasText = Boolean(player || description.length || p.sections?.length || p.faq?.length);
 ---
 
-<Base
-  lang={lang}
-  path={`/work/${p.slug}/`}
-  section={isConsulting ? consultingPath : `/${p.category}/`}
-  title={localize(p.seoTitle, lang) || title}
-  service={isConsulting ? { name: title, description: summary } : undefined}
-  description={summary || highlight || undefined}
-  image={cover || undefined}
->
-  <article class:list={['project', { 'has-video': hasVideo }]}>
-    <div class="wrap layout">
-      <aside class="art">
-        {
-          hasVideo ? (
-            <VideoPlayer
-              video={p.video}
-              cover={p.video?.provider === 'youtube' ? youtubeThumb(p.video.id) : cover}
-              title={title}
-              seed={p.slug}
-              lang={lang}
-            />
-          ) : (
-            <Media src={cover} alt={title} seed={p.slug} ratio="1 / 1" eager class="cover" label={title} />
-          )
-        }
-      </aside>
-
-      <div class="content">
-        <header>
-          <a class="back eyebrow link-underline" href={localHref(lang, `/${p.category}/`)}>
+{
+  isConsulting ? (
+    <Consulting lang={lang} project={p} />
+  ) : (
+    <Base
+      lang={lang}
+      path={`/work/${p.slug}/`}
+      view="project"
+      title={localize(p.seoTitle, lang) || title}
+      description={summary || highlight || undefined}
+      image={cover || undefined}
+    >
+      <section class="g">
+        <div class="t">
+          <a class="cat" href={localHref(lang, `/#${p.category}`)}>
             {categoryLabels[p.category][lang]}
           </a>
           <h1>{title}</h1>
-          {
-            (p.award || highlight) && (
-              <p class="badges">
-                {p.award && <Award lang={lang} />}
-                {highlight && <span class="highlight">{highlight}</span>}
-              </p>
-            )
-          }
-          {summary && <p class="summary">{summary}</p>}
-        </header>
-
-        {
-          player && (
-            <div class="player-embed">
-              <Embed url={player} title={title} />
-            </div>
-          )
-        }
-
-        {
-          p.links && p.links.length > 0 && (
-            <div class="links">
+          {summary && <p class="sum">{summary}</p>}
+          {(p.award || highlight) && (
+            <p class="aw">{[p.award && t(lang, 'project.award'), highlight].filter(Boolean).join(' · ')}</p>
+          )}
+          {p.links && p.links.length > 0 && (
+            <div class="ls">
               {p.links.map((l) => (
-                <a class="btn" href={l.url} target="_blank" rel="noopener">
-                  {localize(l.label, lang)} <span aria-hidden="true">↗</span>
+                <a class="lb" href={l.url} target="_blank" rel="noopener">
+                  {localize(l.label, lang)}
                 </a>
               ))}
             </div>
-          )
-        }
+          )}
+        </div>
+        <div class="art" data-p="cover">
+          {coverSrc && <img class="cover" src={coverSrc} alt={title} data-thumb />}
+        </div>
+      </section>
 
-        {description.length > 0 && <div class="text">{description.map((para) => <p>{para}</p>)}</div>}
-
-        {
-          p.sections?.map((s) => (
-            <section class="block">
-              <h2>{localize(s.title, lang)}</h2>
-              <div class="text">{paragraphs(localize(s.text, lang)).map((para) => <p>{para}</p>)}</div>
-            </section>
-          ))
-        }
-
-        {
-          p.faq && p.faq.length > 0 && (
-            <section class="block">
-              <h2>{t(lang, 'project.faq')}</h2>
-              <dl class="faq">
-                {p.faq.map((f) => (
-                  <div>
-                    <dt>{localize(f.question, lang)}</dt>
-                    <dd>{localize(f.answer, lang)}</dd>
-                  </div>
+      <section class:list={['bd', { solo: !hasText }]}>
+        {hasText && (
+          <div>
+            {player && <Embed url={player} title={title} />}
+            {description.map((text) => (
+              <p>{text}</p>
+            ))}
+            {p.sections?.map((s) => (
+              <>
+                <h2>{localize(s.title, lang)}</h2>
+                {paragraphs(localize(s.text, lang)).map((text) => (
+                  <p>{text}</p>
                 ))}
-              </dl>
-            </section>
-          )
-        }
-
-        {isConsulting && <a class="btn btn--solid contact-btn" href="#contact">{t(lang, 'nav.contact')}</a>}
-
-        {
-          facts.length > 0 && (
-            <dl class="facts">
+              </>
+            ))}
+            {p.faq && p.faq.length > 0 && (
+              <>
+                <h2>{t(lang, 'project.faq')}</h2>
+                {p.faq.map((f) => (
+                  <details>
+                    <summary>{localize(f.question, lang)}</summary>
+                    <p>{localize(f.answer, lang)}</p>
+                  </details>
+                ))}
+              </>
+            )}
+          </div>
+        )}
+        {(facts.length > 0 || awards.length > 0) && (
+          <div>
+            <dl>
               {facts.map((f) => (
                 <div>
-                  <dt class="eyebrow">{f.label}</dt>
+                  <dt>{f.label}</dt>
                   <dd>{f.value}</dd>
                 </div>
               ))}
-              {p.credits && p.credits.length > 0 && (
+              {awards.length > 0 && (
                 <div>
-                  <dt class="eyebrow">{t(lang, 'project.credits')}</dt>
+                  <dt>{t(lang, 'project.festivals')}</dt>
                   <dd>
-                    <ul class="credits">
-                      {p.credits.map((c) => (
-                        <li>
-                          <span class="muted">{localize(c.role, lang)}</span>{' '}
-                          {/* Several people ("A & B") may wrap between names, never inside one. */}
-                          {localize(c.name, lang)
-                            .split(/(?<=\s&)\s+|(?<=,)\s+/)
-                            .map((part) => (
-                              <span class="name">{part}</span>
-                            ))}
-                        </li>
-                      ))}
-                    </ul>
+                    {awards.map((a, i) => (
+                      <>
+                        {i > 0 && <br />}
+                        {a}
+                      </>
+                    ))}
                   </dd>
                 </div>
               )}
             </dl>
-          )
-        }
-
-        {
-          festivals.length > 0 && (
-            <section class="festivals">
-              <h2 class="eyebrow">{t(lang, 'project.festivals')}</h2>
-              <ul>
-                {festivals.map((f) => (
-                  <li>{f}</li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-
-        {
-          linkConsulting && (
-            <p class="consulting-link">
-              <a href={localHref(lang, consultingPath)}>{t(lang, 'project.consulting')}</a>
-            </p>
-          )
-        }
-      </div>
-    </div>
-
-    {
-      episodes.length > 0 && (
-        <section class="episodes wrap">
-          <div class="section-head">
-            <h2 class="eyebrow">{t(lang, 'project.videos')}</h2>
           </div>
-          <div class="rail rail--videos" data-rail>
-          <ul class="rail-track" data-rail-track>
-            {episodes.map((v) => (
-              <li class="item">
-                <VideoPlayer
-                  video={{ provider: v.provider, id: v.id }}
-                  cover={v.provider === 'youtube' ? youtubeThumb(v.id) : ''}
-                  title={localize(v.title, lang) || title}
-                  seed={v.id}
-                  lang={lang}
-                />
-                <p class="ep-title">
-                  {localize(v.title, lang)}
-                  {v.duration && <span class="muted"> · {localDuration(v.duration, lang)}</span>}
-                </p>
+        )}
+      </section>
+
+      {players.length > 0 && (
+        <section class="ex">
+          <h2>{t(lang, watchable ? 'project.watch' : 'project.episodes')}</h2>
+          {players.map((e) => (
+            <Embed url={e.url} title={e.title || title} />
+          ))}
+        </section>
+      )}
+
+      {episodes.length > 0 && (
+        <section class="ex">
+          <h2>{t(lang, 'project.episodes')}</h2>
+          <ul class="tiles">
+            {episodes.map((e, i) => (
+              <li hidden={i >= FIRST.episodes}>
+                {e.audio ? (
+                  <button
+                    type="button"
+                    class="ep"
+                    data-audio={e.audio}
+                    data-title={e.title}
+                    aria-label={`${t(lang, 'project.play')}: ${e.title}`}
+                  >
+                    {e.image && <img src={e.image} alt="" loading="lazy" decoding="async" data-thumb />}
+                    <em>
+                      <i />
+                    </em>
+                  </button>
+                ) : (
+                  <a class="ep" href={e.url} target="_blank" rel="noopener" aria-label={e.title}>
+                    {e.image && <img src={e.image} alt="" loading="lazy" decoding="async" data-thumb />}
+                  </a>
+                )}
+                <b dir="ltr" lang="en">
+                  {e.title}
+                </b>
+                {e.duration && <span>{e.duration}</span>}
               </li>
             ))}
           </ul>
-            <button type="button" class="rail-arrow rail-arrow--prev" data-rail-prev aria-label={t(lang, 'project.prevVideos')} hidden>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+          {episodes.length > FIRST.episodes && (
+            <button type="button" class="lb more">
+              {t(lang, 'project.showAll')} ({episodes.length})
             </button>
-            <button type="button" class="rail-arrow rail-arrow--next" data-rail-next aria-label={t(lang, 'project.nextVideos')} hidden>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
-            </button>
-          </div>
-        </section>
-      )
-    }
-
-    {
-      episodeCount > 0 && (
-        <section class="more wrap" data-collapsible>
-          <div class="section-head">
-            <h2 class="eyebrow">{t(lang, 'project.episodes')}</h2>
-            <span class="eyebrow">{episodeCount}</span>
-          </div>
-          {audioEpisodes.length > 0 && (
-            <div class="rail rail--episodes" data-rail data-rail-blocks>
-              <div class="rail-track" data-rail-track>
-                {audioEpisodes.map((ep) => (
-                  <div class="item">
-                    <EpisodeCard episode={ep} lang={lang} source={episodeSource(ep.url)} fallbackImage={cover && !cover.startsWith('http') ? href(cover) : cover || undefined} />
-                  </div>
-                ))}
-              </div>
-              <button type="button" class="rail-arrow rail-arrow--prev" data-rail-prev aria-label={t(lang, 'project.prevEpisodes')} hidden>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-              </button>
-              <button type="button" class="rail-arrow rail-arrow--next" data-rail-next aria-label={t(lang, 'project.nextEpisodes')} hidden>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
-              </button>
-            </div>
           )}
-          {episodeEmbeds.length > 0 && (
-            <div class="episodes-grid">
-              {episodeEmbeds.map((e, i) => (
-                <div class="item" data-extra={i >= PREVIEW.episodes ? '' : undefined}>
-                  <Embed url={e.url} title={e.title || title} />
+        </section>
+      )}
+
+      {videos.length > 0 && (
+        <section class="ex">
+          <h2>{t(lang, 'project.videos')}</h2>
+          <ul class="vids">
+            {videos.map((v, i) => (
+              <li hidden={i >= FIRST.videos}>
+                <div>
+                  <button
+                    type="button"
+                    class="vd"
+                    data-src={v.src}
+                    data-title={v.title}
+                    aria-label={`${t(lang, 'project.play')}: ${v.title}`}
+                  >
+                    {v.image && <img src={v.image} alt="" loading="lazy" decoding="async" data-thumb />}
+                    <em>
+                      <i />
+                    </em>
+                  </button>
                 </div>
-              ))}
-            </div>
-          )}
-          {audioEpisodes.some((ep) => ep.audio) && <EpisodePlayer lang={lang} />}
-          {episodeEmbeds.length > PREVIEW.episodes && (
-            <button type="button" class="btn show-all" data-show-all>
-              {t(lang, 'project.showAll')} ({episodeEmbeds.length})
+                <b dir="auto">{v.title}</b>
+                {v.duration && (
+                  <span>
+                    <bdi>{v.duration}</bdi>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          {videos.length > FIRST.videos && (
+            <button type="button" class="lb more">
+              {t(lang, 'project.showAll')} ({videos.length})
             </button>
           )}
         </section>
-      )
-    }
+      )}
 
-    {
-      socialEmbeds.length > 0 && (
-        <section class="more wrap">
-          <div class="section-head">
-            <h2 class="eyebrow">{t(lang, 'project.social')}</h2>
-            <span class="eyebrow">{socialEmbeds.length}</span>
-          </div>
-          <div class:list={['rail rail--social', { 'rail--tiles': allTiles }]} data-rail>
-            <div class="rail-track" data-rail-track>
-              {socialEmbeds.map((e) => (
-                <div class="item">
-                  {e.tile && e.code ? (
-                    <SocialTile url={e.url} code={e.code} title={e.title || title} />
-                  ) : (
-                    <Embed url={e.url} title={e.title || title} />
-                  )}
-                </div>
-              ))}
-            </div>
-            <button type="button" class="rail-arrow rail-arrow--prev" data-rail-prev aria-label={t(lang, 'project.prevPosts')} hidden>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-            </button>
-            <button type="button" class="rail-arrow rail-arrow--next" data-rail-next aria-label={t(lang, 'project.nextPosts')} hidden>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
-            </button>
+      {posts.length > 0 && (
+        <section class="ex">
+          <h2>{t(lang, 'project.social')}</h2>
+          <div class="so">
+            {posts.map((x) => (
+              <a href={x.url} target="_blank" rel="noopener" aria-label={`${x.title || title}, ${x.platform}`}>
+                {x.image && <img src={x.image} alt="" loading="lazy" decoding="async" />}
+                {(!x.image || isReel(x.url)) && <i />}
+                <span>{x.platform}</span>
+              </a>
+            ))}
           </div>
         </section>
-      )
-    }
+      )}
 
-    {hasInstagram && <script is:inline async src="https://www.instagram.com/embed.js" />}
-
-    {
-      p.stills && p.stills.length > 0 && (
-        <section class="stills wrap">
-          <h2 class="sr-only">{t(lang, 'project.stills')}</h2>
+      {p.stills && p.stills.length > 0 && (
+        <section class="ex sts" aria-label={t(lang, 'project.stills')}>
           {p.stills.map((s, i) => (
-            <figure class="reveal">
-              <img src={s.startsWith('http') ? s : href(s)} alt={`${title} — ${i + 1}`} loading="lazy" />
-            </figure>
+            <img src={s.startsWith('http') ? s : href(s)} alt={`${title}, ${i + 1}`} loading="lazy" decoding="async" />
           ))}
         </section>
-      )
-    }
+      )}
 
-    {
-      next && (
-        <nav class="next wrap" aria-label={t(lang, 'project.next')}>
-          <a href={localHref(lang, `/work/${next.slug}/`)}>
-            <span class="eyebrow">{t(lang, 'project.next')}</span>
-            <span class="next-title">
-              {localize(next.title, lang)} <span class="arrow" aria-hidden="true">→</span>
-            </span>
-          </a>
-        </nav>
-      )
-    }
-  </article>
-</Base>
+      {/* Client and teaching projects end by pointing to the consulting page. */}
+      {consulting && p.category !== 'journalism' && (
+        <section class="cs">
+          <a href={localHref(lang, consultingPath)}>{t(lang, 'project.consulting')}</a>
+        </section>
+      )}
 
-<style>
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 6vw, 96px);
-    padding-top: clamp(40px, 6vw, 96px);
-    align-items: start;
-  }
-  .art {
-    position: sticky;
-    top: calc(var(--header-h) + 32px);
-  }
-  .art :global(.cover) {
-    border-radius: var(--radius);
-  }
-  /* Video projects: player spans the full width above the text */
-  .has-video .layout {
-    grid-template-columns: 1fr;
-  }
-  .has-video .art {
-    position: static;
-  }
-  .has-video .content {
-    max-width: 820px;
-  }
+      <section class="nx">
+        <a class="nb plugin" href={localHref(lang, `/work/${next.slug}/`)}>
+          <span>{t(lang, 'project.next')}</span>
+          <b>{localize(next.title, lang)}</b>
+        </a>
+      </section>
 
-  .back {
-    display: inline-block;
-  }
-  h1 {
-    margin-top: 18px;
-    font-size: clamp(44px, 6.4vw, 104px);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
-  }
-  :root[lang='he'] h1 {
-    letter-spacing: -0.01em;
-  }
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 14px;
-    margin: 22px 0 0;
-  }
-  .highlight {
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .summary {
-    max-width: 44ch;
-    margin-top: 22px;
-    font-family: var(--font-display);
-    font-size: clamp(21px, 1.9vw, 27px);
-    line-height: 1.35;
-  }
-  .block {
-    margin-top: clamp(36px, 4vw, 56px);
-  }
-  .block h2 {
-    font-size: clamp(24px, 2.2vw, 32px);
-  }
-  .block .text {
-    margin-top: 12px;
-  }
-  .faq {
-    display: grid;
-    gap: 22px;
-    max-width: 62ch;
-    margin: 18px 0 0;
-  }
-  .faq dt {
-    font-weight: 600;
-  }
-  .faq dd {
-    margin: 4px 0 0;
-  }
-  .contact-btn {
-    margin-top: 36px;
-  }
-  .consulting-link {
-    margin-top: 40px;
-  }
-  .consulting-link a {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .player-embed {
-    margin-top: 32px;
-  }
-  .more {
-    padding-top: clamp(72px, 9vw, 130px);
-  }
-  .episodes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-    gap: 16px clamp(16px, 2vw, 28px);
-    align-items: start;
-  }
-  .rail {
-    --per: 5;
-    --gap: clamp(16px, 2vw, 28px);
-    position: relative;
-    container-type: inline-size;
-  }
-  .rail-track {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
-    gap: var(--gap);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    align-items: start;
-  }
-  .rail-track::-webkit-scrollbar {
-    display: none;
-  }
-  .rail-track > .item {
-    scroll-snap-align: start;
-  }
-  .rail-arrow {
-    position: absolute;
-    /* centred on the square artwork */
-    top: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per) / 2);
-    translate: 0 -50%;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: var(--bg);
-    color: var(--fg);
-    box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
-    cursor: pointer;
-    transition:
-      background 0.2s,
-      color 0.2s;
-  }
-  .rail-arrow[hidden] {
-    display: none;
-  }
-  .rail-arrow:hover {
-    background: var(--fg);
-    color: var(--bg);
-  }
-  .rail-arrow:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  .rail-arrow svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-  }
-  :global([dir='rtl']) .rail-arrow svg {
-    transform: scaleX(-1);
-  }
-  .rail-arrow--next {
-    inset-inline-end: -26px;
-  }
-  .rail-arrow--prev {
-    inset-inline-start: -26px;
-  }
-  /* Social posts are tall: three per view, arrows centred on the row. */
-  .rail--social {
-    --per: 3;
-    --gap: clamp(20px, 2.5vw, 32px);
-  }
-  .rail--social .rail-arrow {
-    top: 50%;
-  }
-  /* All posts are cover tiles: four per view, like the episodes. */
-  .rail--social.rail--tiles {
-    --per: 4;
-  }
-  @media (max-width: 900px) {
-    .rail--episodes {
-      --per: 3;
-    }
-    .rail--social,
-    .rail--social.rail--tiles {
-      --per: 2;
-    }
-  }
-  @media (max-width: 560px) {
-    /* Phones: a 2×2 block per view, so each arrow click shows the next four. */
-    .rail--episodes {
-      --per: 2;
-    }
-    .rail--social {
-      --per: 1;
-    }
-    .rail--social.rail--tiles {
-      --per: 2;
-    }
-    .rail--episodes .rail-track {
-      grid-template-rows: repeat(2, auto);
-      row-gap: 28px;
-    }
-    .rail-arrow {
-      width: 42px;
-      height: 42px;
-    }
-    .rail-arrow--next {
-      inset-inline-end: -8px;
-    }
-    .rail-arrow--prev {
-      inset-inline-start: -8px;
-    }
-  }
-  .rail + .episodes-grid {
-    margin-top: clamp(28px, 3vw, 40px);
-  }
-  [data-collapsible]:not(.is-open) [data-extra] {
-    display: none;
-  }
-  .show-all {
-    margin-top: 28px;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .text {
-    margin-top: clamp(32px, 4vw, 48px);
-    font-size: clamp(17px, 1.3vw, 19px);
-    line-height: 1.75;
-    max-width: 62ch;
-  }
-  .facts {
-    margin: clamp(32px, 4vw, 48px) 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    border-top: 1px solid var(--line);
-  }
-  .facts > div {
-    padding: 16px 0;
-    padding-inline-end: 16px;
-    border-bottom: 1px solid var(--line);
-  }
-  dd {
-    margin: 6px 0 0;
-  }
-  .credits {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 4px;
-  }
-  /* Break between the role and the name, never inside either. */
-  .credits li {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 0.3em;
-  }
-  .credits span {
-    white-space: nowrap;
-  }
-  .festivals {
-    margin-top: 40px;
-  }
-  .festivals ul {
-    margin: 12px 0 0;
-    padding-inline-start: 1.1em;
-  }
-
-  .episodes {
-    padding-top: clamp(72px, 9vw, 130px);
-  }
-  .episodes ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  /* Videos: three per view, arrows centred on the 16:9 thumbnails. */
-  .rail--videos {
-    --per: 3;
-  }
-  .rail--videos .rail-arrow {
-    top: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per) * 9 / 16 / 2);
-  }
-  .ep-title {
-    margin: 12px 0 0;
-    font-size: 15px;
-    line-height: 1.45;
-  }
-  .episodes :global(.disc) {
-    width: 56px;
-  }
-
-  .stills {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(12px, 1.6vw, 24px);
-    align-items: start;
-    padding-top: clamp(72px, 9vw, 130px);
-  }
-  .stills figure {
-    margin: 0;
-  }
-  .stills figure {
-    display: flex;
-    justify-content: center;
-    background: var(--bg-raised);
-    border-radius: var(--radius);
-  }
-  .stills img {
-    width: auto;
-    max-width: 100%;
-    max-height: 72vh;
-    height: auto;
-    border-radius: var(--radius);
-  }
-
-  .next {
-    margin-top: clamp(80px, 10vw, 150px);
-  }
-  .next a {
-    display: grid;
-    gap: 12px;
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
-  }
-  .next-title {
-    font-family: var(--font-display);
-    font-size: clamp(36px, 6vw, 88px);
-    line-height: 1;
-    transition: color 0.2s;
-  }
-  .next a:hover .next-title {
-    color: var(--accent);
-  }
-  .arrow {
-    display: inline-block;
-    transition: transform 0.4s var(--ease);
-  }
-  :global([dir='rtl']) .arrow {
-    transform: scaleX(-1);
-  }
-  .next a:hover .arrow {
-    transform: translateX(10px);
-  }
-  :global([dir='rtl']) .next a:hover .arrow {
-    transform: scaleX(-1) translateX(10px);
-  }
-
-  @media (max-width: 860px) {
-    .layout {
-      grid-template-columns: 1fr;
-    }
-    .art {
-      position: static;
-      max-width: 520px;
-    }
-    .rail--videos {
-      --per: 2;
-    }
-  }
-  @media (max-width: 560px) {
-    .rail--videos {
-      --per: 1;
-    }
-    .stills {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+      {episodes.some((e) => e.audio) && <EpisodePlayer lang={lang} slot="after" />}
+    </Base>
+  )
+}
 
 <script>
-  // Rails: each arrow click moves one full view (five episodes / three posts on desktop).
-  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
-    const track = rail.querySelector<HTMLElement>('[data-rail-track]')!;
-    const prev = rail.querySelector<HTMLButtonElement>('[data-rail-prev]')!;
-    const next = rail.querySelector<HTMLButtonElement>('[data-rail-next]')!;
-    const rtl = getComputedStyle(track).direction === 'rtl';
-    const update = () => {
-      const pos = Math.abs(track.scrollLeft);
-      const max = track.scrollWidth - track.clientWidth;
-      prev.hidden = pos <= 2;
-      next.hidden = pos >= max - 2;
-    };
-    const step = () => track.clientWidth + parseFloat(getComputedStyle(track).columnGap || '0');
-    const go = (dir: 1 | -1) => track.scrollBy({ left: dir * (rtl ? -1 : 1) * step() });
-    next.addEventListener('click', () => go(1));
-    prev.addEventListener('click', () => go(-1));
-    // Episodes on phones show a 2×2 block per view: place tiles so each block reads row by row.
-    const phone = matchMedia('(max-width: 560px)');
-    const blocks = rail.hasAttribute('data-rail-blocks');
-    const layout = () => {
-      if (!blocks) return update();
-      [...track.children].forEach((el, i) => {
-        const s = (el as HTMLElement).style;
-        s.gridRow = phone.matches ? String(Math.floor((i % 4) / 2) + 1) : '';
-        s.gridColumn = phone.matches ? String(Math.floor(i / 4) * 2 + (i % 2) + 1) : '';
-      });
-      update();
-    };
-    phone.addEventListener('change', layout);
-    track.addEventListener('scroll', update, { passive: true });
-    new ResizeObserver(update).observe(track);
-    layout();
-  });
+  // "Show all" opens the rest of a list.
+  document.querySelectorAll<HTMLButtonElement>('.more').forEach((button) =>
+    button.addEventListener('click', () => {
+      button.previousElementSibling!.querySelectorAll<HTMLElement>('[hidden]').forEach((li) => (li.hidden = false));
+      button.remove();
+    }),
+  );
 
-  document.querySelectorAll<HTMLElement>('[data-collapsible]').forEach((section) => {
-    section.querySelector('[data-show-all]')?.addEventListener('click', (e) => {
-      section.classList.add('is-open');
-      (e.currentTarget as HTMLElement).remove();
-      // Instagram posts that were hidden need to be processed now that they're visible.
-      (window as any).instgrm?.Embeds?.process();
-    });
+  // A video's player loads only once it's pressed, in place of its picture.
+  document.querySelectorAll<HTMLButtonElement>('.vd').forEach((button) =>
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = button.dataset.src!;
+      frame.title = button.dataset.title!;
+      frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      frame.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'emb vid';
+      box.append(frame);
+      button.replaceWith(box);
+      frame.focus();
+    }),
+  );
+
+  // Some YouTube videos have no large picture; use the standard one.
+  document.querySelectorAll<HTMLImageElement>('img[data-thumb]').forEach((img) => {
+    const smaller = () => {
+      if (img.src.includes('maxresdefault')) img.src = img.src.replace('maxresdefault', 'hqdefault');
+    };
+    img.addEventListener('error', smaller);
+    if (img.complete && img.src.includes('maxresdefault') && !img.naturalWidth) smaller();
   });
 </script>

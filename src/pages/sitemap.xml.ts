@@ -3,14 +3,14 @@
  * New projects are picked up automatically. A new standalone page needs adding to `paths`.
  */
 import type { APIRoute } from 'astro';
-import { categories, href, languages } from '../i18n/ui';
+import { href, languages } from '../i18n/ui';
 import { picks } from '../lib/picks';
 import { projects } from '../lib/projects';
 
 const paths = [
   '/',
   '/about/',
-  ...categories.map((c) => `/${c}/`),
+  '/contact/',
   ...(picks.length ? ['/worth-stealing/'] : []),
   ...projects.map((p) => `/work/${p.slug}/`),
 ];

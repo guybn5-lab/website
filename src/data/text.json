@@ -4,30 +4,18 @@
       "label": {
         "en": "Journalism & Documentary",
         "he": "עיתונות ודוקו"
-      },
-      "intro": {
-        "en": "Documentary podcasts, daily news shows, video reports and investigations — from The Guardian and ynet to independent youth media.",
-        "he": "פודקאסטים תיעודיים, תוכניות חדשות יומיות, כתבות וידאו ותחקירים — מהגארדיאן ו־ynet ועד מדיה עצמאית לצעירים."
       }
     },
     "commercial": {
       "label": {
         "en": "Commercial",
         "he": "מסחרי"
-      },
-      "intro": {
-        "en": "Branded podcasts and video for companies and organisations — from monday.com, Wix and Check Point to Shufersal, Yad Vashem and Hillel — made with a journalist’s ear for a good story.",
-        "he": "פודקאסטים ווידאו ממותגים לחברות ולארגונים — מ־monday.com, וויקס וצ׳ק פוינט ועד שופרסל, יד ושם ועמותת הלל — עם אוזן של עיתונאי לסיפור טוב."
       }
     },
     "knowledge_sharing": {
       "label": {
         "en": "Knowledge Sharing",
         "he": "שיתוף ידע"
-      },
-      "intro": {
-        "en": "Sharing the craft of podcast-making — with students across Israel through Tech School, with teachers in professional training courses, and with organisations through consulting.",
-        "he": "שיתוף הידע ביצירת פודקאסטים — עם תלמידים ברחבי הארץ דרך Tech School, עם מורים בהשתלמויות מקצועיות, ועם ארגונים דרך ייעוץ."
       }
     }
   },
@@ -78,6 +66,10 @@
     }
   },
   "nav": {
+    "work": {
+      "en": "Work",
+      "he": "עבודות"
+    },
     "consulting": {
       "en": "Consulting",
       "he": "ייעוץ"
@@ -114,21 +106,29 @@
     }
   },
   "home": {
-    "selected": {
-      "en": "Selected work",
-      "he": "עבודות נבחרות"
+    "guardian_title": {
+      "en": "Today in Focus",
+      "he": "הגארדיאן"
     },
-    "practices": {
-      "en": "Projects",
-      "he": "פרויקטים"
+    "guardian_text": {
+      "en": "After completing an MA in Investigative Journalism at City St George’s, University of London, Guy joined the team behind Today in Focus, The Guardian’s daily podcast.",
+      "he": "לאחר שסיים את התואר השני באוניברסיטת City St George’s בלונדון, הצטרף גיא לצוות של Today in Focus, הפודקאסט היומי של הגארדיאן."
     },
-    "reel": {
-      "en": "Watch showreel",
-      "he": "צפייה בשואוריל"
+    "clocks_text": {
+      "en": "In April 1983, 106 pieces vanished from the clock collection of a small museum in Jerusalem. The Clock Heist, the series Guy wrote and produced about the case, reached number one on Apple Podcasts in Israel.",
+      "he": "באפריל 1983 נעלמו 106 פריטים מאוסף שעונים במוזיאון קטן בירושלים. ״שוד השעונים הגדול״, הסדרה שגיא כתב והפיק על הפרשה, הגיעה למקום הראשון ב־Apple Podcasts בישראל."
     },
-    "consulting": {
-      "en": "Podcast consulting",
-      "he": "ייעוץ"
+    "war_text": {
+      "en": "My First War is a personal documentary series following Guy through his first war as a reservist: the loss of innocence, the search for hope and the strange humour of a reserve unit.",
+      "he": "״המלחמה הראשונה שלי״ היא סדרה תיעודית אישית שמלווה את גיא במלחמה הראשונה שלו כמילואימניק: אובדן התמימות, החיפוש אחר תקווה וההומור המוזר של יחידת מילואים."
+    },
+    "work": {
+      "en": "All work",
+      "he": "כל העבודות"
+    },
+    "all": {
+      "en": "All",
+      "he": "הכל"
     }
   },
   "project": {
@@ -164,10 +164,6 @@
       "en": "Play",
       "he": "נגן"
     },
-    "noVideo": {
-      "en": "Video coming soon",
-      "he": "הווידאו יעלה בקרוב"
-    },
     "award": {
       "en": "Award-winning",
       "he": "זוכה פרסים"
@@ -196,18 +192,6 @@
       "en": "Close player",
       "he": "סגירת הנגן"
     },
-    "nextEpisodes": {
-      "en": "Next episodes",
-      "he": "הפרקים הבאים"
-    },
-    "nextPosts": {
-      "en": "Next posts",
-      "he": "הפוסטים הבאים"
-    },
-    "nextVideos": {
-      "en": "Next videos",
-      "he": "הסרטונים הבאים"
-    },
     "nowPlaying": {
       "en": "Now playing",
       "he": "מתנגן עכשיו"
@@ -215,18 +199,6 @@
     "pause": {
       "en": "Pause",
       "he": "השהה"
-    },
-    "prevEpisodes": {
-      "en": "Previous episodes",
-      "he": "הפרקים הקודמים"
-    },
-    "prevPosts": {
-      "en": "Previous posts",
-      "he": "הפוסטים הקודמים"
-    },
-    "prevVideos": {
-      "en": "Previous videos",
-      "he": "הסרטונים הקודמים"
     },
     "seek": {
       "en": "Seek",
@@ -239,20 +211,14 @@
     "faq": {
       "en": "Common questions",
       "he": "שאלות נפוצות"
-    }
-  },
-  "teaching": {
-    "courses": {
-      "en": "Courses & workshops",
-      "he": "קורסים וסדנאות"
     },
-    "work": {
-      "en": "Programmes & consulting",
-      "he": "תוכניות וייעוץ"
+    "watch": {
+      "en": "Watch",
+      "he": "לצפייה"
     },
-    "empty": {
-      "en": "Workshops in podcast production, audio storytelling and video journalism — for newsrooms, organisations and students. Get in touch to plan one.",
-      "he": "סדנאות בהפקת פודקאסטים, סיפור באודיו ועיתונות וידאו — למערכות חדשות, לארגונים ולסטודנטים. צרו קשר כדי לתכנן סדנה."
+    "playError": {
+      "en": "This episode couldn’t load. Please try again in a moment.",
+      "he": "הפרק לא נטען כרגע. אפשר לנסות שוב בעוד רגע."
     }
   },
   "picks": {
@@ -261,7 +227,7 @@
       "he": "שווה לגנוב"
     },
     "intro": {
-      "en": "Podcasts, books, films and shows I keep coming back to, and the one thing I'd steal from each.",
+      "en": "Podcasts, books, films and shows I keep coming back to, and the one thing I’d steal from each.",
       "he": "פודקאסטים, ספרים, סרטים וסדרות שאני חוזר אליהם, ומה הייתי גונב מכל אחד מהם."
     },
     "all": {
@@ -285,12 +251,24 @@
       "he": "עוד"
     },
     "steal": {
-      "en": "What I'd steal",
+      "en": "What I’d steal",
       "he": "מה הייתי גונב"
     },
     "empty": {
       "en": "Coming soon.",
       "he": "בקרוב."
+    },
+    "podcast_one": {
+      "en": "Podcast",
+      "he": "פודקאסט"
+    },
+    "book_one": {
+      "en": "Book",
+      "he": "ספר"
+    },
+    "screen_one": {
+      "en": "Film",
+      "he": "סרט"
     }
   },
   "about": {
@@ -309,8 +287,16 @@
       "he": "בואו נעבוד יחד"
     },
     "text": {
-      "en": "Have a story, a show or a workshop in mind? Get in touch.",
-      "he": "יש לכם סיפור, תוכנית או סדנה בראש? צרו קשר."
+      "en": "Have a story, a show or a workshop in mind?",
+      "he": "יש לכם סיפור, תוכנית או סדנה בראש?"
+    },
+    "button": {
+      "en": "Get in touch",
+      "he": "צרו קשר"
+    },
+    "intro": {
+      "en": "Have a story, a show or a workshop in mind? Let’s work together.",
+      "he": "יש לכם סיפור, תוכנית או סדנה בראש? בואו נעבוד יחד."
     },
     "email": {
       "en": "Email",
@@ -323,10 +309,6 @@
     "whatsapp": {
       "en": "WhatsApp",
       "he": "וואטסאפ"
-    },
-    "elsewhere": {
-      "en": "Elsewhere",
-      "he": "ברשת"
     }
   },
   "form": {
@@ -342,17 +324,17 @@
       "en": "What’s it about?",
       "he": "על מה מדובר?"
     },
-    "subject_consulting": {
-      "en": "Podcast consulting",
-      "he": "ייעוץ פודקאסטים"
+    "subject_start": {
+      "en": "Starting a podcast",
+      "he": "ייעוץ להקמת פודקאסט"
     },
-    "subject_podcast": {
-      "en": "A podcast",
-      "he": "פודקאסט"
+    "subject_improve": {
+      "en": "Improving an existing podcast",
+      "he": "ייעוץ לפודקאסט קיים"
     },
-    "subject_video": {
-      "en": "Video",
-      "he": "וידאו"
+    "subject_education": {
+      "en": "Podcasting for schools and educators",
+      "he": "פודקאסט בחינוך"
     },
     "subject_teaching": {
       "en": "A workshop or talk",
@@ -381,12 +363,6 @@
     "error": {
       "en": "Something went wrong and the message wasn’t sent. Please try again, or get in touch on LinkedIn.",
       "he": "משהו השתבש וההודעה לא נשלחה. אפשר לנסות שוב, או ליצור קשר בלינקדאין."
-    }
-  },
-  "footer": {
-    "rights": {
-      "en": "All rights reserved.",
-      "he": "כל הזכויות שמורות."
     }
   },
   "names": {

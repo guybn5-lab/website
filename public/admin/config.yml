@@ -66,7 +66,6 @@ collections:
           - { label: Education programme, value: program }
           - { label: Teacher training, value: training }
           - { label: Consulting, value: consulting }
-      - { label: Show on the home page, name: featured, widget: boolean, required: false }
       - { label: Order (lower numbers come first), name: order, widget: number, value_type: int, required: false }
       - { label: Award-winning badge, name: award, widget: boolean, required: false }
       - { label: "Highlight (short line, e.g. a chart position)", name: highlight, required: false, widget: object, fields: [*en, *he] }
@@ -92,13 +91,37 @@ collections:
         fields:
           - { label: Question, name: question, widget: object, fields: [*en, *he] }
           - { label: Answer, name: answer, widget: object, fields: [*enText, *heText] }
-      - { label: "Cover image (square, 1200×1200)", name: cover, widget: image, required: false }
-      - label: Hover preview (3–6 s silent .mp4)
-        name: preview
-        widget: file
+      - label: "Consulting page only: experience list"
+        name: experience
+        widget: object
         required: false
-        media_folder: /public/video
-        public_folder: /video
+        collapsed: true
+        fields:
+          - { label: Heading, name: title, widget: object, fields: [*en, *he] }
+          - label: Projects
+            name: items
+            widget: list
+            required: false
+            summary: '{{project}}'
+            fields:
+              - label: Project
+                name: project
+                widget: relation
+                collection: projects
+                value_field: '{{slug}}'
+                search_fields: [title.en, title.he]
+                display_fields: [title.en]
+              - { label: Name (optional — otherwise the project’s own title), name: title, required: false, widget: object, fields: [*en, *he] }
+              - { label: Short line, name: text, widget: object, fields: [*en, *he] }
+      - label: "Consulting page only: last part, by the contact button"
+        name: start
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Heading, name: title, widget: object, fields: [*en, *he] }
+          - { label: Text, name: text, widget: object, fields: [*enText, *heText] }
+      - { label: "Cover image (square, 1200×1200)", name: cover, widget: image, required: false }
       - { label: Main video, name: video, widget: object, required: false, fields: [&provider { label: Provider, name: provider, widget: select, options: [youtube, vimeo], required: false }, &videoId { label: Video ID (the code in the video's URL), name: id, widget: string, required: false }] }
       - label: Spotify player
         name: spotify
@@ -115,7 +138,7 @@ collections:
         fields:
           - { label: Button text, name: label, widget: object, fields: [*en, *he] }
           - { label: URL, name: url, widget: string }
-      - label: Embeds (paste share links — Spotify/Apple episodes, Instagram, TikTok, YouTube…)
+      - label: "Embeds (paste share links — Spotify/Apple episodes, Instagram, TikTok, YouTube…; for a Spotify video episode add /video to the link)"
         name: embeds
         widget: list
         required: false
@@ -204,12 +227,12 @@ collections:
         format: json
         fields:
           - { label: Name, name: name, widget: object, fields: [*en, *he] }
-          - { label: Roles (shown above the name on the home page), name: roles, widget: object, fields: [*enList, *heList] }
+          - { label: Roles (search engines only), name: roles, widget: object, fields: [*enList, *heList] }
           - { label: Tagline (search results and link previews), name: tagline, widget: object, fields: [*en, *he] }
           - { label: Home page description (search results), name: searchDescription, required: false, widget: object, fields: [*enText, *heText] }
           - { label: Intro (home page), name: intro, widget: object, fields: [*enText, *heText] }
-          - { label: Bio (About page — blank line between paragraphs), name: bio, widget: object, fields: [*enText, *heText] }
-          - label: Portrait
+          - { label: "Bio (About page — blank line between paragraphs; for a link write [words](/work/smalltech/))", name: bio, widget: object, fields: [*enText, *heText] }
+          - label: Portrait photo (link previews and search engines; the site shows the drawn portrait)
             name: portrait
             widget: image
             required: false
@@ -223,7 +246,6 @@ collections:
               - { label: Public email (leave empty to keep it private), name: email, widget: string, required: false }
               - { label: Phone, name: phone, widget: string, required: false }
               - { label: "WhatsApp (digits only, e.g. 972500000000)", name: whatsapp, widget: string, required: false }
-              - { label: Location, name: location, widget: object, fields: [*en, *he] }
           - label: Social links (leave the URL empty to hide one)
             name: social
             widget: list
@@ -231,23 +253,6 @@ collections:
             fields:
               - { label: Label, name: label, widget: string }
               - { label: URL, name: url, widget: string, required: false }
-          - label: Showreel
-            name: showreel
-            widget: object
-            fields:
-              - label: Hero loop (short silent .mp4)
-                name: loop
-                widget: file
-                required: false
-                media_folder: /public/video
-                public_folder: /video
-              - label: Poster image for the loop
-                name: poster
-                widget: image
-                required: false
-                media_folder: /public/images
-                public_folder: /images
-              - { label: Full showreel, name: full, widget: object, required: false, fields: [*provider, *videoId] }
           - label: Outlets & clients (moving strip on the About page)
             name: clients
             widget: list
@@ -269,16 +274,7 @@ collections:
                 search_fields: [title.en, title.he]
                 display_fields: [title.en]
                 required: false
-          - label: Courses (Knowledge Sharing page, newest first)
-            name: courses
-            widget: list
-            required: false
-            summary: '{{years}} — {{title.en}}'
-            fields:
-              - { label: Years (e.g. 2024 —), name: years, widget: string }
-              - { label: Course, name: title, widget: object, fields: [*en, *he] }
-              - { label: Institution, name: where, widget: object, fields: [*en, *he] }
-          - label: "Fun fact: why two names? (hidden stamp on the Knowledge Sharing page)"
+          - label: "Fun fact: why two names? (hidden stamp under the Knowledge Sharing list on the home page)"
             name: nameStory
             widget: object
             required: false
@@ -291,7 +287,7 @@ collections:
         file: src/data/text.json
         format: json
         fields:
-          - label: Categories (name and intro)
+          - label: Category names
             name: categories
             widget: object
             collapsed: true
@@ -301,19 +297,16 @@ collections:
                 widget: object
                 fields:
                   - { label: "Name", name: label, widget: object, fields: [*en, *he] }
-                  - { label: "Intro", name: intro, widget: object, fields: [*enText, *heText] }
               - label: "Commercial"
                 name: commercial
                 widget: object
                 fields:
                   - { label: "Name", name: label, widget: object, fields: [*en, *he] }
-                  - { label: "Intro", name: intro, widget: object, fields: [*enText, *heText] }
               - label: "Knowledge Sharing"
                 name: knowledge_sharing
                 widget: object
                 fields:
                   - { label: "Name", name: label, widget: object, fields: [*en, *he] }
-                  - { label: "Intro", name: intro, widget: object, fields: [*enText, *heText] }
           - label: Formats (the small tag on project cards)
             name: formats
             widget: object
@@ -335,6 +328,7 @@ collections:
             widget: object
             collapsed: true
             fields:
+              - { label: "Work link", name: work, widget: object, fields: [*en, *he] }
               - { label: "Consulting link", name: consulting, widget: object, fields: [*en, *he] }
               - { label: "About link", name: about, widget: object, fields: [*en, *he] }
               - { label: "Worth stealing link", name: picks, widget: object, fields: [*en, *he] }
@@ -353,10 +347,12 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { label: "“Selected work” heading", name: selected, widget: object, fields: [*en, *he] }
-              - { label: "Heading above the three categories", name: practices, widget: object, fields: [*en, *he] }
-              - { label: "Showreel button", name: reel, widget: object, fields: [*en, *he] }
-              - { label: "Consulting button", name: consulting, widget: object, fields: [*en, *he] }
+              - { label: "First chapter: heading", name: guardian_title, widget: object, fields: [*en, *he] }
+              - { label: "First chapter: text", name: guardian_text, widget: object, fields: [*enText, *heText] }
+              - { label: "“The Clock Heist” chapter: text", name: clocks_text, widget: object, fields: [*enText, *heText] }
+              - { label: "“My First War” chapter: text", name: war_text, widget: object, fields: [*enText, *heText] }
+              - { label: "Heading above all the projects", name: work, widget: object, fields: [*en, *he] }
+              - { label: "“All” filter", name: all, widget: object, fields: [*en, *he] }
           - label: "Project pages"
             name: project
             widget: object
@@ -370,7 +366,6 @@ collections:
               - { label: "Stills heading", name: stills, widget: object, fields: [*en, *he] }
               - { label: "“Next project” link", name: next, widget: object, fields: [*en, *he] }
               - { label: "Play button", name: play, widget: object, fields: [*en, *he] }
-              - { label: "When there’s no video yet", name: noVideo, widget: object, fields: [*en, *he] }
               - { label: "Award badge", name: award, widget: object, fields: [*en, *he] }
               - { label: "Videos heading", name: videos, widget: object, fields: [*en, *he] }
               - { label: "Episodes heading (audio)", name: episodes, widget: object, fields: [*en, *he] }
@@ -379,14 +374,8 @@ collections:
               - { label: "Format", name: format, widget: object, fields: [*en, *he] }
               - { label: "Link to consulting (commercial & teaching projects)", name: consulting, widget: object, fields: [*en, *he] }
               - { label: "Questions & answers heading", name: faq, widget: object, fields: [*en, *he] }
-          - label: "Knowledge Sharing page"
-            name: teaching
-            widget: object
-            collapsed: true
-            fields:
-              - { label: "Courses heading", name: courses, widget: object, fields: [*en, *he] }
-              - { label: "Programmes heading", name: work, widget: object, fields: [*en, *he] }
-              - { label: "Text when there are no courses or projects yet", name: empty, widget: object, fields: [*enText, *heText] }
+              - { label: "Heading above video episodes", name: watch, widget: object, fields: [*en, *he] }
+              - { label: "When an episode doesn’t load", name: playError, widget: object, fields: [*en, *he] }
           - label: "Worth stealing page"
             name: picks
             widget: object
@@ -395,10 +384,13 @@ collections:
               - { label: "Page title", name: title, widget: object, fields: [*en, *he] }
               - { label: "Intro", name: intro, widget: object, fields: [*enText, *heText] }
               - { label: "“All” filter", name: all, widget: object, fields: [*en, *he] }
-              - { label: "Podcasts filter / tag", name: podcast, widget: object, fields: [*en, *he] }
-              - { label: "Books filter / tag", name: book, widget: object, fields: [*en, *he] }
-              - { label: "Film & TV filter / tag", name: screen, widget: object, fields: [*en, *he] }
-              - { label: "Other filter / tag", name: other, widget: object, fields: [*en, *he] }
+              - { label: "Podcasts filter", name: podcast, widget: object, fields: [*en, *he] }
+              - { label: "Books filter", name: book, widget: object, fields: [*en, *he] }
+              - { label: "Film & TV filter", name: screen, widget: object, fields: [*en, *he] }
+              - { label: "Other filter", name: other, widget: object, fields: [*en, *he] }
+              - { label: "One podcast (under a cover)", name: podcast_one, widget: object, fields: [*en, *he] }
+              - { label: "One book (under a cover)", name: book_one, widget: object, fields: [*en, *he] }
+              - { label: "One film or show (under a cover)", name: screen_one, widget: object, fields: [*en, *he] }
               - { label: "“What I'd steal” label", name: steal, widget: object, fields: [*en, *he] }
               - { label: "Text when the page is empty", name: empty, widget: object, fields: [*en, *he] }
           - label: "About page"
@@ -408,17 +400,18 @@ collections:
             fields:
               - { label: "Page title", name: title, widget: object, fields: [*en, *he] }
               - { label: "Clients heading", name: clients, widget: object, fields: [*en, *he] }
-          - label: "Contact section (bottom of every page)"
+          - label: "Contact page, and the invitation at the end of other pages"
             name: contact
             widget: object
             collapsed: true
             fields:
-              - { label: "Big headline", name: title, widget: object, fields: [*en, *he] }
-              - { label: "Line under the headline", name: text, widget: object, fields: [*enText, *heText] }
+              - { label: "Invitation: headline", name: title, widget: object, fields: [*en, *he] }
+              - { label: "Invitation: line under the headline", name: text, widget: object, fields: [*enText, *heText] }
+              - { label: "Contact button, and heading of the contact page", name: button, widget: object, fields: [*en, *he] }
+              - { label: "Contact page: line under the heading", name: intro, widget: object, fields: [*enText, *heText] }
               - { label: "Email label", name: email, widget: object, fields: [*en, *he] }
               - { label: "Phone label", name: phone, widget: object, fields: [*en, *he] }
               - { label: "WhatsApp label", name: whatsapp, widget: object, fields: [*en, *he] }
-              - { label: "Social links label", name: elsewhere, widget: object, fields: [*en, *he] }
           - label: "Contact form"
             name: form
             widget: object
@@ -427,22 +420,16 @@ collections:
               - { label: "Name field", name: name, widget: object, fields: [*en, *he] }
               - { label: "Email field", name: email, widget: object, fields: [*en, *he] }
               - { label: "Topic question", name: subject, widget: object, fields: [*en, *he] }
-              - { label: "Topic option: consulting", name: subject_consulting, widget: object, fields: [*en, *he] }
-              - { label: "Topic option: podcast", name: subject_podcast, widget: object, fields: [*en, *he] }
-              - { label: "Topic option: video", name: subject_video, widget: object, fields: [*en, *he] }
-              - { label: "Topic option: workshop", name: subject_teaching, widget: object, fields: [*en, *he] }
-              - { label: "Topic option: other", name: subject_other, widget: object, fields: [*en, *he] }
+              - { label: "Topic: starting a podcast", name: subject_start, widget: object, fields: [*en, *he] }
+              - { label: "Topic: improving a podcast", name: subject_improve, widget: object, fields: [*en, *he] }
+              - { label: "Topic: education", name: subject_education, widget: object, fields: [*en, *he] }
+              - { label: "Topic: workshop or talk", name: subject_teaching, widget: object, fields: [*en, *he] }
+              - { label: "Topic: other", name: subject_other, widget: object, fields: [*en, *he] }
               - { label: "Message field", name: message, widget: object, fields: [*en, *he] }
               - { label: "Send button", name: send, widget: object, fields: [*en, *he] }
               - { label: "While sending", name: sending, widget: object, fields: [*en, *he] }
               - { label: "After sending", name: success, widget: object, fields: [*en, *he] }
               - { label: "If sending fails", name: error, widget: object, fields: [*enText, *heText] }
-          - label: "Footer"
-            name: footer
-            widget: object
-            collapsed: true
-            fields:
-              - { label: "“All rights reserved”", name: rights, widget: object, fields: [*en, *he] }
           - label: "Fun-fact card"
             name: names
             widget: object

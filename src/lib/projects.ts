@@ -27,6 +27,10 @@ export interface Project {
   /** Text blocks with their own headings, shown after the description. */
   sections?: { title: Localized; text: Localized }[];
   faq?: { question: Localized; answer: Localized }[];
+  /** Consulting page: projects that show the experience behind it, each with a short line. */
+  experience?: { title: Localized; items: { project: string; title?: Localized; text: Localized }[] };
+  /** Consulting page: the last part, next to the contact button. */
+  start?: { title: Localized; text: Localized };
   video?: VideoRef;
   /** Spotify show or episode, e.g. { type: show, id: 00XeZtXvboICEFbEOBOgO0 } */
   spotify?: { type: 'show' | 'episode'; id: string };
@@ -53,12 +57,9 @@ export interface Project {
   links?: { label: Localized | string; url: string }[];
   /** Image path under /public. Falls back to the YouTube thumbnail, then a placeholder. */
   cover?: string;
-  /** Short silent mp4 under /public that plays when hovering the card. */
-  preview?: string;
   stills?: string[];
   credits?: Credit[];
   festivals?: { en: string[]; he: string[] };
-  featured?: boolean;
   /** Lower numbers come first. Ties are broken by year, newest first. */
   order?: number;
 }
@@ -85,11 +86,6 @@ export const consultingPath = '/work/consulting/';
 
 export const byCategory = (category: Category) => projects.filter((p) => p.category === category);
 
-export const featured = () => {
-  const list = projects.filter((p) => p.featured);
-  return list.length ? list : projects.slice(0, 6);
-};
-
 export const localize = (value: Localized | string | undefined, lang: Lang) =>
   value == null ? '' : typeof value === 'string' ? value : value[lang] || value.en || value.he;
 
@@ -108,7 +104,11 @@ export function localDuration(value: string | undefined, lang: Lang) {
     .replace(/(\d+)\s*(?:hours?|hrs?|h)\b/gi, (_, n) => (n === '1' ? 'שעה' : `${n} שעות`));
 }
 
-export const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+/** A YouTube or Vimeo video's id, also when the whole link was pasted in its place. */
+const videoId = (id: string) =>
+  id.match(/(?:v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/)?.[1] ?? id.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1] ?? id;
+
+export const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${videoId(id)}/maxresdefault.jpg`;
 
 export const coverFor = (p: Project) => {
   if (p.cover) return p.cover;
@@ -119,8 +119,8 @@ export const coverFor = (p: Project) => {
 export const embedUrl = (video: VideoRef | undefined) => {
   if (!video?.id) return '';
   if (video.provider === 'youtube')
-    return `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
-  if (video.provider === 'vimeo') return `https://player.vimeo.com/video/${video.id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
+    return `https://www.youtube-nocookie.com/embed/${videoId(video.id)}?autoplay=1&rel=0&modestbranding=1`;
+  if (video.provider === 'vimeo') return `https://player.vimeo.com/video/${videoId(video.id)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
   return '';
 };
 
@@ -136,10 +136,3 @@ export const paragraphs = (text: string) =>
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
-
-/** Stable 0–359 hue from a string — used to tint placeholders so they don't all look identical. */
-export const hueFor = (s: string) => {
-  let h = 0;
-  for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return h;
-};
