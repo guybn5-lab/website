@@ -143,6 +143,14 @@ collections:
         widget: list
         required: false
         field: { label: Link, name: url, widget: string }
+      - label: Words instead of a picture (for social posts whose picture looks bad)
+        name: postWords
+        widget: list
+        required: false
+        summary: '{{url}}'
+        fields:
+          - { label: Link (the same one as above), name: url, widget: string }
+          - { label: Words, name: text, widget: object, fields: [*en, *he] }
       - label: Extra videos
         name: videos
         widget: list

@@ -43,6 +43,8 @@ export interface Project {
    * episodes (Spotify / Apple Podcasts), Instagram posts & reels, TikToks, YouTube videos…
    */
   embeds?: (string | { url: string; title?: Localized | string })[];
+  /** Words shown instead of the picture of a social post in `embeds` (the same link). */
+  postWords?: { url: string; text: Localized | string }[];
   /** Individual episodes with their own audio player (title, date, audio mp3, page url, image…). */
   episodes?: {
     title: string;
