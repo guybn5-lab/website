@@ -1,88 +1,61 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Media from '../../components/Media.astro';
 import LogoStrip from '../../components/LogoStrip.astro';
+import WorkTogether from '../../components/WorkTogether.astro';
 import { site } from '../../data/site';
-import { langPaths, t, type Lang } from '../../i18n/ui';
+import { href, langPaths, t, type Lang } from '../../i18n/ui';
 import { paragraphs } from '../../lib/projects';
+import { twoLines, withLinks } from '../../lib/rich';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const bio = paragraphs(site.bio[lang]);
+// The bio's first paragraph sits by the portrait, its last one by the contact button, the rest in between.
+const bio = paragraphs(site.bio[lang]).map((text) => withLinks(text, lang));
+const last = bio.length > 1 ? bio.pop() : undefined;
+const [first, ...middle] = bio;
 ---
 
-<Base lang={lang} path="/about/" title={t(lang, 'about.title')} description={site.intro[lang]} image={site.portrait || undefined}>
-  <section class="about wrap">
-    <div class="side">
-      <Media src={site.portrait} alt={site.name[lang]} seed="portrait" ratio="4 / 5" eager />
+<Base
+  lang={lang}
+  path="/about/"
+  view="about"
+  title={t(lang, 'about.title')}
+  description={site.intro[lang]}
+  image={site.portrait || undefined}
+>
+  <section class="g one">
+    <div class="t">
+      <h1>{twoLines(site.name[lang]).map((line, i) => <>{i > 0 && <> <br /></>}{line}</>)}</h1>
+      <p set:html={first} />
     </div>
-    <div class="main">
-      <p class="eyebrow">{t(lang, 'about.title')}</p>
-      <h1>{site.name[lang]}</h1>
-      <div class="bio">
-        {bio.map((para, i) => <p class:list={{ first: i === 0 }}>{para}</p>)}
-      </div>
-
-      {
-        site.clients.length > 0 && (
-          <section class="clients">
-            <h2 class="eyebrow">{t(lang, 'about.clients')}</h2>
-            <LogoStrip clients={site.clients} lang={lang} />
-          </section>
-        )
-      }
+    <div class="art me" data-p="me">
+      <img src={href('/images/portrait-drawn.webp')} alt={site.name[lang]} />
     </div>
   </section>
-</Base>
 
-<style>
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 6vw, 112px);
-    padding-top: clamp(48px, 7vw, 110px);
+  {
+    middle.length > 0 && (
+      <section class="g r">
+        <div class="art" data-p="phones" />
+        <div class="t">
+          {middle.map((text) => (
+            <p set:html={text} />
+          ))}
+        </div>
+      </section>
+    )
   }
-  .side :global(.media) {
-    border-radius: var(--radius);
+
+  {
+    site.clients.length > 0 && (
+      <section class="ex">
+        <h2>{t(lang, 'about.clients')}</h2>
+        <LogoStrip clients={site.clients} lang={lang} />
+      </section>
+    )
   }
-  .side {
-    position: sticky;
-    top: calc(var(--header-h) + 32px);
-    align-self: start;
-  }
-  h1 {
-    margin: 20px 0 clamp(28px, 4vw, 48px);
-    font-size: clamp(48px, 7vw, 110px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-  }
-  :root[lang='he'] h1 {
-    letter-spacing: -0.01em;
-  }
-  .bio {
-    max-width: 60ch;
-    font-size: clamp(17px, 1.35vw, 20px);
-    line-height: 1.7;
-  }
-  .bio .first {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 2.4vw, 34px);
-    line-height: 1.35;
-    margin-bottom: 1.2em;
-  }
-  .clients {
-    margin-top: clamp(48px, 6vw, 80px);
-  }
-  .clients :global(.strip) {
-    margin-top: 16px;
-  }
-  @media (max-width: 860px) {
-    .about {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .side {
-      position: static;
-      max-width: 420px;
-    }
-  }
-</style>
+
+  <section class="nx">
+    <WorkTogether lang={lang}>{last && <Fragment set:html={last} />}</WorkTogether>
+  </section>
+</Base>

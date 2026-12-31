@@ -43,13 +43,12 @@ const en = href('/en/');
       .choose a {
         display: grid;
         gap: 6px;
-        font-family: var(--font-display);
-        font-size: clamp(32px, 6vw, 64px);
+        font: 400 clamp(32px, 6vw, 64px) / 1.2 var(--display);
+        text-decoration: none;
       }
       .choose span {
-        font-family: var(--font-body);
-        font-size: 14px;
-        color: var(--muted);
+        font: 400 16px / 1.6 var(--body);
+        color: var(--line);
       }
     </style>
   </body>

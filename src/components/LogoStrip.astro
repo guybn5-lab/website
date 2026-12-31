@@ -1,9 +1,10 @@
 ---
 /**
- * Clients as a slowly scrolling strip of logos. Pauses on hover; stands still (and wraps)
- * for visitors who prefer reduced motion. On Hebrew pages it is mirrored: the logos start at the
- * right and new ones come in from the left. A client without a logo shows its name.
+ * Clients as a slowly drifting strip of logos, printed in blue ink. Pauses on hover; stands still (and wraps)
+ * for visitors who prefer reduced motion. On Hebrew pages the logos move from right to left, on English
+ * pages from left to right. A client without a logo shows its name.
  */
+import InkFilter from './InkFilter.astro';
 import { href, localHref, type Lang } from '../i18n/ui';
 import { localize, projects } from '../lib/projects';
 
@@ -36,33 +37,30 @@ const items = await Promise.all(
       logo: c.logo ? (c.logo.startsWith('http') ? c.logo : href(c.logo)) : '',
       // Only link to project pages that exist.
       link: projects.some((p) => p.slug === c.project) ? localHref(lang, `/work/${c.project}/`) : '',
-      size: w ? `width:${Math.round(w)}px;height:${Math.round(w / ratio!)}px` : '',
+      width: w && Math.round(w),
+      height: w && Math.round(w / ratio!),
     };
   }),
 );
 // About 3.5 seconds per logo keeps the pace calm whatever the number of clients.
-const duration = `${Math.max(20, items.length * 3.5)}s`;
+const seconds = Math.max(20, Math.round(items.length * 3.5));
 ---
 
-<div
-  class="strip"
-  dir={lang === 'he' ? 'rtl' : 'ltr'}
-  style={`--duration: ${duration}; --shift: ${lang === 'he' ? '50%' : '-50%'}`}
->
-  <ul class="track">
+<InkFilter />
+<div class="strip">
+  <ul style={`animation-duration:${seconds}s`}>
     {
-      [0, 1].map((copy) =>
+      // The list twice over, so the strip can loop without a gap.
+      [false, true].map((copy) =>
         items.map((c) => {
           const Wrap = c.link ? 'a' : 'div';
           return (
-            <li aria-hidden={copy ? 'true' : undefined} class:list={{ copy: copy === 1 }}>
-              <Wrap class="item" href={c.link || undefined} tabindex={c.link && copy ? -1 : undefined}>
+            <li class:list={{ copy }} aria-hidden={copy ? 'true' : undefined}>
+              <Wrap class="logo" href={c.link || undefined} tabindex={c.link && copy ? -1 : undefined}>
                 {c.logo ? (
-                  <img src={c.logo} alt={copy ? '' : c.name} title={c.name} style={c.size} decoding="async" />
+                  <img src={c.logo} width={c.width} height={c.height} alt={copy ? '' : c.name} title={c.name} decoding="async" />
                 ) : (
-                  <span class="name" dir="auto">
-                    {c.name}
-                  </span>
+                  <b dir="auto">{c.name}</b>
                 )}
               </Wrap>
             </li>
@@ -72,95 +70,3 @@ const duration = `${Math.max(20, items.length * 3.5)}s`;
     }
   </ul>
 </div>
-
-<style>
-  .strip {
-    /* Its width comes from the page, never from the (very wide) track. */
-    contain: inline-size;
-    max-width: 100%;
-    overflow: hidden;
-    border-block: 1px solid var(--line);
-    padding-block: clamp(26px, 3vw, 38px);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .track {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    animation: scroll var(--duration) linear infinite;
-  }
-  .strip:hover .track {
-    animation-play-state: paused;
-  }
-  @keyframes scroll {
-    to {
-      transform: translateX(var(--shift));
-    }
-  }
-  li {
-    flex: none;
-    display: grid;
-    place-items: center;
-    height: 64px;
-    padding-inline: clamp(24px, 3vw, 40px);
-  }
-  img {
-    display: block;
-    max-height: 58px;
-    max-width: 170px;
-    object-fit: contain;
-    /* Any leftover white background disappears into the page. */
-    mix-blend-mode: multiply;
-    filter: grayscale(1);
-    opacity: 0.6;
-    transition:
-      filter 0.3s,
-      opacity 0.3s;
-  }
-  .item {
-    display: grid;
-    place-items: center;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-  }
-  a.item:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 6px;
-  }
-  li:hover img,
-  a.item:focus-visible img {
-    filter: none;
-    opacity: 1;
-  }
-  .name {
-    font-size: clamp(18px, 1.6vw, 22px);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    color: var(--muted);
-    transition: color 0.3s;
-  }
-  li:hover .name {
-    color: var(--fg);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .strip {
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    .track {
-      animation: none;
-      flex-wrap: wrap;
-      width: auto;
-      row-gap: 16px;
-    }
-    .copy {
-      display: none;
-    }
-  }
-</style>

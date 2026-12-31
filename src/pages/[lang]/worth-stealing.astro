@@ -4,380 +4,122 @@
  * Written in the first person. Items live in src/content/picks/ (editable at /admin/ → "Worth stealing").
  */
 import Base from '../../layouts/Base.astro';
-import Media from '../../components/Media.astro';
-import { langPaths, t, type Lang, type UIKey } from '../../i18n/ui';
+import InkFilter from '../../components/InkFilter.astro';
+import WorkTogether from '../../components/WorkTogether.astro';
+import { href, langPaths, t, type Lang, type UIKey } from '../../i18n/ui';
 import { pickText, pickTypes, picks } from '../../lib/picks';
+import { twoLines } from '../../lib/rich';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const usedTypes = pickTypes.filter((type) => picks.some((p) => p.type === type));
-const typeLabel = (type: string) => t(lang, `picks.${type}` as UIKey);
+
+/** Covers hang at slightly different angles. */
+const tilts = [-1.6, 1.1, -0.7, 1.7, -1.2];
+/** The shorter the line on the back of a cover, the bigger its letters. */
+const size = (text: string) => (text.length < 34 ? 'xl' : text.length < 62 ? 'lg' : '');
+const items = picks.map((p, i) => {
+  const title = pickText(p.title, lang);
+  const why = pickText(p.why, lang);
+  const steal = pickText(p.steal, lang);
+  return {
+    ...p,
+    title,
+    line: steal || why,
+    why: steal && why,
+    src: p.cover && (p.cover.startsWith('http') ? p.cover : href(p.cover)),
+    caption: [p.type !== 'other' && t(lang, `picks.${p.type}.one` as UIKey), pickText(p.creator, lang)].filter(Boolean).join(' · '),
+    tilt: tilts[i % tilts.length],
+  };
+});
 ---
 
-<Base lang={lang} path="/worth-stealing/" title={t(lang, 'picks.title')} description={t(lang, 'picks.intro')}>
-  <header class="page-head wrap">
-    <h1>{t(lang, 'picks.title')}</h1>
-    <p class="intro">{t(lang, 'picks.intro')}</p>
-    {
-      usedTypes.length > 1 && (
-        <div class="filters" role="group" aria-label={t(lang, 'picks.title')}>
-          <button type="button" aria-pressed="true" data-filter="all">
-            {t(lang, 'picks.all')}
-          </button>
-          {usedTypes.map((type) => (
-            <button type="button" aria-pressed="false" data-filter={type}>
-              {typeLabel(type)}
-              <sup>{picks.filter((p) => p.type === type).length}</sup>
-            </button>
-          ))}
-        </div>
-      )
-    }
-  </header>
-
-  <section class="wrap">
-    {
-      picks.length === 0 ? (
-        <p class="empty">{t(lang, 'picks.empty')}</p>
-      ) : (
-        <ol class="picks" data-picks>
-          {picks.map((p, i) => {
-            const title = pickText(p.title, lang);
-            const why = pickText(p.why, lang);
-            const steal = pickText(p.steal, lang);
-            const creator = pickText(p.creator, lang);
-            const id = `pick-${p.slug}`;
-            return (
-              <li class="pick reveal" data-type={p.type}>
-                <div class="flip" data-flip>
-                  <button
-                    type="button"
-                    class="face front"
-                    aria-expanded="false"
-                    aria-controls={id}
-                    aria-label={`${title}: ${t(lang, 'picks.steal')}`}
-                    data-flip-open
-                  >
-                    <Media src={p.cover} alt="" seed={p.slug} ratio="1 / 1" class="pick-cover" label={title} eager={i < 3} />
-                    <span class="tag">{typeLabel(p.type)}</span>
-                    <span class="hint" aria-hidden="true">↻</span>
-                  </button>
-                  <div class="face back" id={id}>
-                    <p class="eyebrow">{t(lang, 'picks.steal')}</p>
-                    <p class="steal">{steal || why}</p>
-                    {steal && why && <p class="why">{why}</p>}
-                    <div class="back-foot">
-                      {p.link && (
-                        <a href={p.link} target="_blank" rel="noopener" class="go" aria-label={title}>
-                          <span class="arrow" aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                      <button type="button" class="close" aria-label={t(lang, 'nav.close')} data-flip-close>
-                        ↺
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <p class="caption">
-                  <span class="name">{title}</span>
-                  {creator && <span class="creator">{creator}</span>}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
-      )
-    }
+<Base lang={lang} path="/worth-stealing/" view="steal" title={t(lang, 'picks.title')} description={t(lang, 'picks.intro')}>
+  <section class="g one">
+    <div class="t">
+      <h1>{twoLines(t(lang, 'picks.title')).map((line, i) => <>{i > 0 && <> <br /></>}{line}</>)}</h1>
+      <p>{items.length ? t(lang, 'picks.intro') : t(lang, 'picks.empty')}</p>
+    </div>
+    <div class="art" data-p="print1"></div>
   </section>
 
+  {
+    items.length > 0 && (
+      <section class="hang">
+        <InkFilter />
+        <div class="t f" role="group" aria-label={t(lang, 'picks.title')}>
+          {usedTypes.length > 1 && (
+            <>
+              <button type="button" data-t="" aria-pressed="true">{t(lang, 'picks.all')}</button>
+              {usedTypes.map((type) => (
+                <button type="button" id={type} data-t={type} aria-pressed="false">{t(lang, `picks.${type}` as UIKey)}</button>
+              ))}
+            </>
+          )}
+        </div>
+        <ul>
+          {items.map((p) => (
+            <li data-t={p.type} style={`--r:${p.tilt}deg`}>
+              <div class="fl">
+                <div class="fr">{p.src && <img src={p.src} alt="" width="600" height="600" />}</div>
+                <div class:list={['bk', size(p.line)]} id={`pick-${p.slug}`}>
+                  <small>{t(lang, 'picks.steal')}</small>
+                  <b>{p.line}</b>
+                  {p.why && <p>{p.why}</p>}
+                </div>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={`pick-${p.slug}`}
+                  aria-label={`${p.title}: ${t(lang, 'picks.steal')}`}
+                />
+                <i />
+              </div>
+              <p class="cp">
+                <b>{p.title}</b>
+                {p.caption && <small>{p.caption}</small>}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div class="art" data-p="line" />
+      </section>
+    )
+  }
+
+  <section class="nx"><WorkTogether lang={lang} /></section>
 </Base>
 
-<style>
-  .page-head {
-    padding-top: clamp(56px, 9vw, 140px);
-    padding-bottom: clamp(40px, 5vw, 72px);
-  }
-  h1 {
-    font-size: clamp(52px, 10vw, 160px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-  }
-  :root[lang='he'] h1 {
-    letter-spacing: -0.01em;
-  }
-  .intro {
-    max-width: 52ch;
-    margin-top: clamp(20px, 3vw, 36px);
-    font-size: clamp(18px, 1.5vw, 21px);
-    color: var(--fg-soft);
-  }
-
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: clamp(28px, 4vw, 44px);
-  }
-  .filters button {
-    padding: 7px 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 13px;
-    color: var(--fg-soft);
-    transition: all 0.2s var(--ease);
-  }
-  .filters sup {
-    font-size: 9px;
-    margin-inline-start: 2px;
-  }
-  .filters button:hover {
-    border-color: var(--fg);
-    color: var(--fg);
-  }
-  .filters button[aria-pressed='true'] {
-    background: var(--fg);
-    border-color: var(--fg);
-    color: var(--bg);
-  }
-
-  .picks {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px);
-  }
-  .pick[hidden] {
-    display: none;
-  }
-
-  /* The card: cover on the front, the steal on the back. */
-  .flip {
-    position: relative;
-    aspect-ratio: 1;
-    perspective: 1400px;
-  }
-  .face {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius);
-    overflow: hidden;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transition: transform 0.7s var(--ease);
-  }
-  .front {
-    display: block;
-    width: 100%;
-    text-align: start;
-  }
-  .front :global(.pick-cover) {
-    height: 100%;
-  }
-  .back {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: clamp(22px, 2.4vw, 34px);
-    background: var(--fg);
-    color: var(--bg);
-    transform: rotateY(180deg);
-    pointer-events: none;
-  }
-  .flip.is-flipped .back {
-    pointer-events: auto;
-  }
-  @media (hover: hover) {
-    .flip:hover .back {
-      pointer-events: auto;
-    }
-  }
-  :global([dir='rtl']) .back {
-    transform: rotateY(-180deg);
-  }
-  .flip.is-flipped .front {
-    transform: rotateY(-180deg);
-  }
-  :global([dir='rtl']) .flip.is-flipped .front {
-    transform: rotateY(180deg);
-  }
-  .flip.is-flipped .back {
-    transform: none;
-  }
-  @media (hover: hover) {
-    .flip:hover .front {
-      transform: rotateY(-180deg);
-    }
-    :global([dir='rtl']) .flip:hover .front {
-      transform: rotateY(180deg);
-    }
-    .flip:hover .back {
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .face {
-      transition: opacity 0.3s;
-      transform: none !important;
-    }
-    .back {
-      opacity: 0;
-    }
-    .flip.is-flipped .back,
-    .flip:hover .back {
-      opacity: 1;
-    }
-  }
-
-  .tag {
-    position: absolute;
-    top: 14px;
-    inset-inline-start: 14px;
-    padding: 3px 11px;
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--fg);
-    font-size: 12px;
-  }
-  .hint {
-    position: absolute;
-    bottom: 14px;
-    inset-inline-end: 14px;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgb(245 242 236 / 0.85);
-    color: var(--fg);
-    font-size: 15px;
-  }
-  .back .eyebrow {
-    margin: 0;
-    color: var(--accent);
-  }
-  .back .steal {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(21px, 1.9vw, 29px);
-    line-height: 1.25;
-  }
-  .back .why {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-    opacity: 0.7;
-  }
-  .back-foot {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13px;
-  }
-  .go {
-    opacity: 0.85;
-  }
-  a.go:hover {
-    opacity: 1;
-    text-decoration: underline;
-  }
-  .arrow {
-    display: inline-block;
-  }
-  :global([dir='rtl']) .arrow {
-    transform: scaleX(-1);
-  }
-  .close {
-    flex: none;
-    margin-inline-start: auto;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid rgb(245 242 236 / 0.3);
-    color: var(--bg);
-  }
-  @media (hover: hover) {
-    .flip:not(.is-flipped) .close {
-      display: none;
-    }
-  }
-
-  .caption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 10px;
-    margin: 14px 0 0;
-  }
-  .caption .name {
-    font-family: var(--font-display);
-    font-size: clamp(20px, 1.7vw, 24px);
-    line-height: 1.2;
-  }
-  .caption .creator {
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .empty {
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
-    font-family: var(--font-display);
-    font-size: clamp(22px, 2.2vw, 30px);
-  }
-
-  @media (max-width: 980px) {
-    .picks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 560px) {
-    .picks {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>
-
 <script>
-  // Type filter. The choice is kept in the URL (#book) so it survives Back.
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  const items = document.querySelectorAll<HTMLElement>('[data-picks] .pick');
-  const select = (type: string) => {
-    if (!buttons.some((b) => b.dataset.filter === type)) return;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === type)));
-    items.forEach((item) => {
-      item.hidden = type !== 'all' && item.dataset.type !== type;
-      item.classList.add('is-in');
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('.hang .f button')];
+  const items = document.querySelectorAll<HTMLElement>('.hang li');
+
+  // The filter hangs the covers that are left again. The choice is kept in the address (#book) so it survives Back.
+  const select = (button: HTMLButtonElement) => {
+    const type = button.dataset.t;
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    items.forEach((li) => {
+      li.hidden = !!type && li.dataset.t !== type;
+      li.classList.remove('in');
     });
+    dispatchEvent(new Event('cable:rebuild'));
   };
-  buttons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      select(btn.dataset.filter!);
-      history.replaceState(null, '', btn.dataset.filter === 'all' ? location.pathname : `#${btn.dataset.filter}`);
+  filters.forEach((button) =>
+    button.addEventListener('click', () => {
+      select(button);
+      history.replaceState(null, '', button.id ? `#${button.id}` : location.pathname);
     }),
   );
-  select(location.hash.slice(1));
+  const chosen = filters.find((b) => b.id && b.id === location.hash.slice(1));
+  if (chosen) select(chosen);
 
-  // Tap or press a cover to turn it over; ↺ (or Escape) turns it back.
-  document.querySelectorAll<HTMLElement>('[data-flip]').forEach((flip) => {
-    const open = flip.querySelector<HTMLButtonElement>('[data-flip-open]')!;
-    const close = flip.querySelector<HTMLButtonElement>('[data-flip-close]')!;
-    // Keep the back's link and button out of the Tab order while it's face down.
-    const backControls = flip.querySelectorAll<HTMLElement>('.back a, .back button');
-    const set = (on: boolean) => {
-      flip.classList.toggle('is-flipped', on);
-      backControls.forEach((el) => (on ? el.removeAttribute('tabindex') : el.setAttribute('tabindex', '-1')));
-      open.setAttribute('aria-expanded', String(on));
-      if (on) close.focus({ preventScroll: true });
-    };
-    set(false);
-    open.addEventListener('click', () => set(true));
-    close.addEventListener('click', () => {
-      set(false);
-      open.focus({ preventScroll: true });
-    });
-    flip.addEventListener('keydown', (e) => e.key === 'Escape' && flip.classList.contains('is-flipped') && close.click());
+  // Tap or press a cover to turn it over; again (or Escape) to turn it back.
+  const turn = (cover: HTMLElement, on?: boolean) =>
+    cover.querySelector('button')!.setAttribute('aria-expanded', String(cover.classList.toggle('on', on)));
+  document.querySelectorAll<HTMLElement>('.fl').forEach((cover) => {
+    cover.querySelector('button')!.addEventListener('click', () => turn(cover));
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll<HTMLElement>('.fl.on').forEach((cover) => turn(cover, false));
   });
 </script>

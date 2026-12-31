@@ -1,0 +1,99 @@
+---
+/** The consulting page (src/content/projects/consulting.md). The first three topics have a drawing each. */
+import Base from '../layouts/Base.astro';
+import WorkTogether from './WorkTogether.astro';
+import { localHref, t, type Lang } from '../i18n/ui';
+import { consultingPath, localize, projects, type Project } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+const { lang, project: p } = Astro.props;
+const title = localize(p.title, lang);
+const summary = localize(p.summary, lang);
+const drawings = ['voice', 'desk', 'book'];
+const experience = (p.experience?.items ?? []).map((x) => {
+  const linked = projects.find((y) => y.slug === x.project);
+  return {
+    title: localize(x.title, lang) || localize(linked?.title, lang),
+    text: localize(x.text, lang),
+    link: linked && localHref(lang, `/work/${linked.slug}/`),
+  };
+});
+---
+
+<Base
+  lang={lang}
+  path={consultingPath}
+  view="consult"
+  title={localize(p.seoTitle, lang) || title}
+  description={summary || undefined}
+  image={p.cover}
+  service={{ name: title, description: summary }}
+>
+  <section class="g one">
+    <div class="t">
+      <h1>{title}</h1>
+      <p>{summary}</p>
+    </div>
+    <div class="art" data-p="tangle"></div>
+  </section>
+
+  {
+    p.sections?.map((s, i) => {
+      const drawing = drawings[i];
+      return (
+        <section class:list={drawing ? ['g', { r: i % 2 === 0 }] : 'ex'}>
+          {drawing && i % 2 === 0 && <div class="art" data-p={drawing} />}
+          <div class="t">
+            <h2>{localize(s.title, lang)}</h2>
+            <p>{localize(s.text, lang)}</p>
+          </div>
+          {drawing && i % 2 === 1 && <div class="art" data-p={drawing} />}
+        </section>
+      );
+    })
+  }
+
+  {
+    experience.length > 0 && (
+      <section class="ex">
+        <h2>{localize(p.experience?.title, lang)}</h2>
+        <ul class="rows">
+          {experience.map((x) => (
+            <li>
+              <a href={x.link}>
+                <b>{x.title}</b>
+                <span>{x.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    p.faq && p.faq.length > 0 && (
+      <section class="ex">
+        <h2>{t(lang, 'project.faq')}</h2>
+        {p.faq.map((f) => (
+          <details>
+            <summary>{localize(f.question, lang)}</summary>
+            <p>{localize(f.answer, lang)}</p>
+          </details>
+        ))}
+      </section>
+    )
+  }
+
+  <section class="g last">
+    <div class="t">
+      <WorkTogether lang={lang} title={localize(p.start?.title, lang) || undefined}>
+        {localize(p.start?.text, lang) || t(lang, 'contact.text')}
+      </WorkTogether>
+    </div>
+    <div class="art" data-p="coil" data-lane></div>
+  </section>
+</Base>

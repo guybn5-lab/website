@@ -1,0 +1,14 @@
+---
+/** The end of a page: a line of text and the contact button the cable plugs into. */
+import { localHref, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+}
+const { lang, title = t(lang, 'contact.title') } = Astro.props;
+---
+
+<h2>{title}</h2>
+<p><slot>{t(lang, 'contact.text')}</slot></p>
+<a class="btn plugin" href={localHref(lang, '/contact/')}>{t(lang, 'contact.button')}</a>

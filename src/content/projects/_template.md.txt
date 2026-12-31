@@ -8,7 +8,6 @@ award: false            # true adds the award badge
 highlight:              # optional short line, e.g. a chart position
   en: "#1 on Apple Podcasts"
   he: "מקום ראשון ב־Apple Podcasts"
-featured: true          # show on the home page
 order: 10               # lower = earlier
 year: 2025              # not shown on the site; only breaks ties in the order
 title:
@@ -43,7 +42,6 @@ video:                  # provider: youtube | vimeo ; id is the code from the vi
   provider: vimeo
   id: "123456789"
 cover: /images/projects/my-film.jpg     # square image (1200×1200) in public/images/projects/
-preview: /video/my-film.mp4             # optional: 3–6 s silent loop shown on hover
 stills:
   - /images/projects/my-film-1.jpg
   - /images/projects/my-film-2.jpg

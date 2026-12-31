@@ -10,7 +10,7 @@ export type VideoRef = { provider: 'vimeo' | 'youtube' | ''; id: string };
 
 export interface SiteData {
   name: Localized;
-  /** Short list of what you do — shown above your name on the home page. */
+  /** Short list of what you do — for search engines. */
   roles: { en: string[]; he: string[] };
   /** One line used in search results and link previews. */
   tagline: Localized;
@@ -18,9 +18,9 @@ export interface SiteData {
   searchDescription: Localized;
   /** Short paragraph shown on the home page. */
   intro: Localized;
-  /** Full bio on the About page. Separate paragraphs with a blank line. */
+  /** Full bio on the About page. Separate paragraphs with a blank line. Links: [words](/work/my-film/). */
   bio: Localized;
-  /** Path under /public. Leave empty for a placeholder. */
+  /** Photo for link previews and search engines (the site itself shows the drawn portrait). Path under /public. */
   portrait: string;
   contact: {
     /**
@@ -35,21 +35,12 @@ export interface SiteData {
     phone: string;
     /** Digits only, e.g. '972500000000' */
     whatsapp: string;
-    location: Localized;
   };
   /** Leave a url empty to hide that link. */
   social: { label: string; url: string }[];
-  /**
-   * Optional showreel.
-   * - loop: a short, silent, compressed mp4 (e.g. /video/reel-loop.mp4) that plays in the home page hero instead of the portrait.
-   * - full: the full reel with sound, opened from the "Watch showreel" button.
-   */
-  showreel: { loop: string; poster: string; full: VideoRef };
   /** Outlets and clients — a moving strip on the About page. A client without a logo shows its name. */
   clients: { name: Localized; logo?: string; /** Slug of the project page its logo links to. */ project?: string }[];
-  /** Courses and workshops — listed on the Knowledge Sharing page. Newest first. */
-  courses: { years: string; title: Localized; where: Localized }[];
-  /** Hidden "why two names?" fun fact — a stamp on the Knowledge Sharing page. Empty story hides the stamp. */
+  /** Hidden "why two names?" fun fact — a stamp under the Knowledge Sharing list on the home page. Empty story hides the stamp. */
   nameStory: { badge: Localized; title: Localized; body: Localized };
 }
 
@@ -80,17 +71,9 @@ export const site: SiteData = {
     phone: '',
     whatsapp: '',
     ...json.contact,
-    location: { ...empty, ...json.contact?.location },
   },
   social: json.social ?? [],
-  showreel: {
-    loop: '',
-    poster: '',
-    ...json.showreel,
-    full: { provider: '', id: '', ...json.showreel?.full },
-  },
   clients: clientList(json.clients),
-  courses: json.courses ?? [],
   nameStory: {
     badge: { ...empty, ...json.nameStory?.badge },
     title: { ...empty, ...json.nameStory?.title },

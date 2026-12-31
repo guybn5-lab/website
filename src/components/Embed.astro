@@ -1,40 +1,42 @@
 ---
 /**
  * Embeds a piece of content from its normal share link — no embed codes needed.
- * Supports YouTube, Vimeo, Instagram posts/reels, TikTok videos, Spotify episodes/shows
- * (including video episodes), Apple Podcasts episodes/shows and Facebook videos.
- * Unknown links render as a plain link.
+ * Supports YouTube, Vimeo, Spotify episodes/shows (including video episodes),
+ * Apple Podcasts episodes/shows and Facebook videos. Unknown links become a button.
  */
 import { embedKind } from '../lib/embeds';
 
 interface Props {
   url: string;
-  title?: string;
+  title: string;
+  /** An Apple Podcasts show as a short card, without its episode list. */
+  compact?: boolean;
 }
-const { url, title = '' } = Astro.props;
+const { url, title, compact = false } = Astro.props;
 const { src, kind } = embedKind(url);
-const isAppleShow = kind === 'audio-list' && src.includes('embed.podcasts.apple.com');
+const apple = src.includes('embed.podcasts.apple.com');
+const size =
+  kind === 'audio'
+    ? apple
+      ? 'apple'
+      : 'spot'
+    : kind === 'audio-list'
+      ? apple
+        ? ['apple-show', { list: !compact }]
+        : 'show'
+      : 'spotv';
 ---
 
 {
   kind === 'link' ? (
-    <a class="embed-link btn" href={url} target="_blank" rel="noopener">
-      {title || url} <span aria-hidden="true">↗</span>
+    <a class="lb" href={url} target="_blank" rel="noopener">
+      {title}
     </a>
-  ) : kind === 'instagram' ? (
-    <div class="embed embed--instagram">
-      {/* Instagram's embed.js (loaded once by the page) turns this into a correctly sized post. */}
-      <blockquote class="instagram-media" data-instgrm-permalink={src} data-instgrm-version="14">
-        <a href={src} target="_blank" rel="noopener">
-          {title || 'Instagram'} ↗
-        </a>
-      </blockquote>
-    </div>
   ) : (
-    <div class:list={['embed', `embed--${kind}`, { 'embed--apple-show': isAppleShow }]}>
+    <div class:list={['emb', size]}>
       <iframe
         src={src}
-        title={title || url}
+        title={title}
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         allowfullscreen
@@ -42,59 +44,3 @@ const isAppleShow = kind === 'audio-list' && src.includes('embed.podcasts.apple.
     </div>
   )
 }
-
-<style>
-  .embed {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-  }
-  .embed iframe {
-    display: block;
-    width: 100%;
-    border: 0;
-  }
-  .embed--video iframe {
-    aspect-ratio: 16 / 9;
-    height: auto;
-  }
-  .embed--spotify-video iframe {
-    height: 351px;
-  }
-  .embed--tiktok {
-    max-width: 340px;
-    margin-inline: auto;
-    background: #fff;
-  }
-  .embed--tiktok iframe {
-    height: 740px;
-  }
-  .embed--instagram {
-    overflow: visible;
-    border-radius: 0;
-  }
-  .embed--instagram :global(.instagram-media) {
-    margin: 0 auto !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    max-width: 420px !important;
-    border-radius: 12px !important;
-  }
-  .embed--audio iframe {
-    height: 152px;
-  }
-  .embed--audio-list iframe {
-    height: 450px;
-  }
-  /* On phones Apple shows only a short card (about 215px) instead of the episode list. */
-  .embed--apple-show {
-    container-type: inline-size;
-  }
-  @container (max-width: 480px) {
-    .embed--apple-show iframe {
-      height: auto;
-      aspect-ratio: 16 / 9;
-      min-height: 218px;
-    }
-  }
-</style>

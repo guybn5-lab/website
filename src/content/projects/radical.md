@@ -31,8 +31,8 @@ embeds:
   - https://www.instagram.com/reel/C8PessxNNKK/
   - https://www.instagram.com/reel/C8J3PnYNAPW/
   - https://www.instagram.com/reel/C8pGu9DNmgn/
-  - https://open.spotify.com/episode/1jKVb4d0ebt3Msjn20NFqZ
-  - https://open.spotify.com/episode/0w2j34tdWnHtsiPVg3GMLM
+  - https://open.spotify.com/episode/1jKVb4d0ebt3Msjn20NFqZ/video
+  - https://open.spotify.com/episode/0w2j34tdWnHtsiPVg3GMLM/video
   - https://www.instagram.com/reel/DFVQeAKt0ak/
   - https://www.instagram.com/reel/DIvejdFt3WM/
 credits:

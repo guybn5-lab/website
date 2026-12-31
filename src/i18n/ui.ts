@@ -25,12 +25,9 @@ const pick = (v: Partial<Localized> | undefined, lang: Lang) =>
 const full = (v: Partial<Localized> | undefined): Localized => ({ en: pick(v, 'en'), he: pick(v, 'he') });
 const jsonKey = (key: string) => key.replace(/-/g, '_');
 
-const cats = text.categories as Partial<Record<string, { label?: Partial<Localized>; intro?: Partial<Localized> }>>;
+const cats = text.categories as Partial<Record<string, { label?: Partial<Localized> }>>;
 export const categoryLabels = Object.fromEntries(
   categories.map((c) => [c, full(cats[jsonKey(c)]?.label)]),
-) as Record<Category, Localized>;
-export const categoryIntros = Object.fromEntries(
-  categories.map((c) => [c, full(cats[jsonKey(c)]?.intro)]),
 ) as Record<Category, Localized>;
 
 const formats = text.formats as Partial<Record<string, Partial<Localized>>>;
