@@ -1,4 +1,6 @@
+import { COPTER } from './copter.js';
 import { STUDIO } from './studio.js';
+import { WATCH } from './watch.js';
 /* Each picture is a map of tone: white makes the cable ripple hard, black leaves it flat. frame loops it loosely around a square cover, and around circles the cable around a ready-made image. w and h are drawing units; start and end say on which side the cable enters and leaves. */
 export const PICTURES = (() => {
   const T = Math.PI * 2,
@@ -703,6 +705,8 @@ export const PICTURES = (() => {
       },
     },
     studio: STUDIO,
+    watch: WATCH,
+    copter: COPTER,
     cover: { w: 100, h: 100, start: 'L', end: 'L', frame: true },
     print: { w: 100, h: 100, start: 'L', end: 'R', around: true },
   };

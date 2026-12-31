@@ -1752,3 +1752,21 @@ em i,
   outline: 3px solid var(--line);
   outline-offset: 4px;
 }
+/* a project page that closes with a drawing beside the link to the next project */
+.pr .nd {
+  padding-top: 20px;
+  padding-bottom: 80px;
+}
+.pr .nd .art {
+  height: min(35vw, 480px);
+}
+@media (max-width: 760px) {
+  .pr .nd {
+    padding-top: 10px;
+    padding-bottom: 70px;
+    gap: 40px;
+  }
+  .pr .nd .art {
+    height: 64vw;
+  }
+}
