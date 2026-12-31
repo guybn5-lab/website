@@ -239,6 +239,8 @@ function Cable(main) {
       end = rel(main.querySelector('.plugin')),
       k = JSON.stringify([W, A.map((e) => e.dataset.p), X.map((x) => [x.r, x.t]), end]);
     if (k === key && !force) return;
+    /* nothing to draw on until the page has laid its boxes out; the observer calls again when it has */
+    if (X.some((x) => x.r.w < 40 || x.r.h < 40)) return;
     key = k;
     const L = ph ? 18 : W * 0.045,
       gap = ph ? 6.6 : Math.max(6.4, W * 0.0074);

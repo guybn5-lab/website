@@ -8,7 +8,7 @@ There's no Wix, no database and no monthly CMS fee: the site is just files in th
 | URL | Page |
 | --- | --- |
 | `/` | Detects the visitor's language and redirects to `/he/` or `/en/` |
-| `/he/`, `/en/` | Home: intro, three chapters (Today in Focus, The Clock Heist, My First War), and all projects with a filter by category (`/he/#journalism`, `#commercial`, `#knowledge-sharing`) |
+| `/he/`, `/en/` | Home: intro, three chapters (Journalist, Producer, Consultant), and all projects with a filter by category (`/he/#journalism`, `#commercial`, `#knowledge-sharing`) |
 | `/{lang}/work/{project}/` | A single project: cover, players, description, details, episodes, videos, social posts and a link to the next project |
 | `/{lang}/work/consulting/` | Podcast consulting |
 | `/{lang}/worth-stealing/` | Worth Stealing: podcasts, books, films and shows Guy recommends, each with the craft trick worth stealing. The menu link appears once there's at least one item |

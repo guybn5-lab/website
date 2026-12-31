@@ -355,10 +355,12 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { label: "First chapter: heading", name: guardian_title, widget: object, fields: [*en, *he] }
-              - { label: "First chapter: text", name: guardian_text, widget: object, fields: [*enText, *heText] }
-              - { label: "“The Clock Heist” chapter: text", name: clocks_text, widget: object, fields: [*enText, *heText] }
-              - { label: "“My First War” chapter: text", name: war_text, widget: object, fields: [*enText, *heText] }
+              - { label: "Journalist chapter: heading", name: journalist_title, widget: object, fields: [*en, *he] }
+              - { label: "Journalist chapter: text (for a link write [words](/work/smalltech/))", name: journalist_text, widget: object, fields: [*enText, *heText] }
+              - { label: "Producer chapter: heading", name: producer_title, widget: object, fields: [*en, *he] }
+              - { label: "Producer chapter: text (for a link write [words](/work/smalltech/))", name: producer_text, widget: object, fields: [*enText, *heText] }
+              - { label: "Consultant chapter: heading", name: consultant_title, widget: object, fields: [*en, *he] }
+              - { label: "Consultant chapter: text (for a link write [words](/work/smalltech/))", name: consultant_text, widget: object, fields: [*enText, *heText] }
               - { label: "Heading above all the projects", name: work, widget: object, fields: [*en, *he] }
               - { label: "“All” filter", name: all, widget: object, fields: [*en, *he] }
           - label: "Project pages"
