@@ -15,6 +15,8 @@ export function embedKind(u: string): { src: string; kind: EmbedKind } {
   if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { src: `https://player.vimeo.com/video/${m[1]}?dnt=1`, kind: 'video' };
   if ((m = u.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/)))
     return { src: `https://www.instagram.com/${m[1]}/${m[2]}/`, kind: 'instagram' };
+  // The app's share links don't say which post they open; lib/social-thumbs.ts looks that up.
+  if (/instagram\.com\/share\//.test(u)) return { src: u, kind: 'instagram' };
   if ((m = u.match(/tiktok\.com\/@[\w.-]+\/video\/(\d+)/))) return { src: `https://www.tiktok.com/embed/v2/${m[1]}`, kind: 'tiktok' };
   if ((m = u.match(/open\.spotify\.com\/episode\/(\w+)\/video/)))
     return { src: `https://open.spotify.com/embed/episode/${m[1]}/video`, kind: 'spotify-video' };

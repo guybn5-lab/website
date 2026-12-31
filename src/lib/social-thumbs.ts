@@ -57,6 +57,29 @@ async function get(url: string, ua: string) {
   return res;
 }
 
+const shares = new Map<string, Promise<string>>();
+
+/** The real address of an Instagram share link (instagram.com/share/…). Other links, and ones that can't be looked up, come back as they are. */
+export function realLink(url: string): Promise<string> {
+  if (!/instagram\.com\/share\//.test(url)) return Promise.resolve(url);
+  let p = shares.get(url);
+  if (!p) {
+    p = (async () => {
+      for (const ua of [BROWSER_UA, PREVIEW_UA]) {
+        try {
+          // A login page keeps the post's address in its own, encoded.
+          const m = decodeURIComponent((await get(url, ua)).url).match(/\/(p|reel|tv)\/([\w-]+)/);
+          if (m) return `https://www.instagram.com/${m[1]}/${m[2]}/`;
+        } catch {}
+      }
+      console.log(`[social-thumbs] ${url}: could not look up this share link`);
+      return url;
+    })();
+    shares.set(url, p);
+  }
+  return p;
+}
+
 /** Candidate image URLs for a post, best first. */
 async function findImageUrls(code: string): Promise<string[]> {
   const found: string[] = [];

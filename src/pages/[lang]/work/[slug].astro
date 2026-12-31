@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Consulting from '../../../components/Consulting.astro';
 import Embed from '../../../components/Embed.astro';
 import EpisodePlayer from '../../../components/EpisodePlayer.astro';
-import { isReel, getThumb, socialCode, socialPlatform, thumbPath } from '../../../lib/social-thumbs';
+import { isReel, getThumb, realLink, socialCode, socialPlatform, thumbPath } from '../../../lib/social-thumbs';
 import { projectVideos } from '../../../lib/youtube';
 import { embedKind, isSocial } from '../../../lib/embeds';
 import { categoryLabels, formatLabels, href, languages, localHref, t, type Lang } from '../../../i18n/ui';
@@ -48,11 +48,13 @@ const posts = await Promise.all(
   embeds
     .filter((e) => isSocial(e.url))
     .map(async (e) => {
-      const code = socialCode(e.url);
+      const url = await realLink(e.url);
+      const code = socialCode(url);
       const own = p.postCovers?.find((c) => c.url === e.url);
       return {
         ...e,
-        platform: socialPlatform(e.url) === 'tiktok' ? 'TikTok' : 'Instagram',
+        url,
+        platform: socialPlatform(url) === 'tiktok' ? 'TikTok' : 'Instagram',
         own: !!own,
         // The post's cover, if we could save it at build time.
         image: own?.image ? href(own.image) : code && (await getThumb(code)) ? href(thumbPath(code)) : '',
@@ -269,7 +271,7 @@ const hasText = Boolean(player || description.length || p.sections?.length || p.
       {posts.length > 0 && (
         <section class="ex">
           <h2>{t(lang, 'project.social')}</h2>
-          <div class:list={['so', { reels: posts.every((x) => isReel(x.url)), squares: posts.every((x) => x.own) }]}>
+          <div class:list={['so', { reels: posts.every((x) => isReel(x.url)), squares: posts.some((x) => x.own) }]}>
             <ul>
               {posts.map((x) => (
                 <li>

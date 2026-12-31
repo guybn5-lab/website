@@ -44,6 +44,9 @@ embeds:
   - https://www.instagram.com/p/Cv4QQK-M25F/
   - https://www.instagram.com/reel/CuMpP68sceQ/
   - https://www.instagram.com/p/CvpHl7DN7DQ/
+  - https://www.instagram.com/share/Faa6nJhaQ
+  - https://www.instagram.com/share/BssVF3HMsd
+  - https://www.instagram.com/share/IGUlghJfy
 postCovers:
   - url: https://www.instagram.com/p/Cv4QQK-M25F/
     image: /images/projects/clock-heist-post-watch.webp
@@ -51,6 +54,10 @@ postCovers:
     image: /images/projects/clock-heist-post-clipping.webp
   - url: https://www.instagram.com/p/CvpHl7DN7DQ/
     image: /images/projects/clock-heist-post-listeners.webp
+  - url: https://www.instagram.com/share/Faa6nJhaQ
+    image: /images/projects/clock-heist-post-episode-5.webp
+  - url: https://www.instagram.com/share/BssVF3HMsd
+    image: /images/projects/clock-heist-post-episode-4.webp
 credits:
   - role:
       en: Host
