@@ -71,19 +71,23 @@ const subjects = ['start', 'improve', 'education', 'teaching', 'other'] as const
   const label = button.textContent!;
   const ltr = document.documentElement.dir === 'ltr';
 
-  // One ripple per letter, starting from the side the language starts on.
+  // One ripple per letter, as long as the text above it, starting from the side the language starts on.
+  const pen = document.createElement('canvas').getContext('2d')!;
   const draw = (field: HTMLElement) => {
-    const text = field.querySelector<HTMLInputElement | HTMLTextAreaElement>('input,textarea')!.value;
+    const input = field.querySelector<HTMLInputElement | HTMLTextAreaElement>('input,textarea')!;
     const svg = field.querySelector('svg')!;
     const width = svg.clientWidth || 300;
-    const step = Math.min(7, width / Math.max(1, text.length));
+    pen.font = getComputedStyle(input).font;
+    const length = Math.min(width, Math.max(...input.value.split('\n').map((line) => pen.measureText(line).width)));
+    // Text longer than the line: the wave follows the latest letters, so the ripples stay apart.
+    const text = length ? input.value.slice(-Math.ceil(length / 5)) : '';
+    const step = length / Math.max(1, text.length);
     const at = (x: number) => (ltr ? x : width - x).toFixed(1);
     let d = `M${at(0)} 13`;
     for (let i = 0; i < text.length; i++) {
       const height = /\s/.test(text[i]) ? 0.6 : 3 + ((text.charCodeAt(i) * 37 + i * 11) % 8);
-      const points = step > 3 ? 8 : 4;
-      for (let j = 1; j <= points; j++)
-        d += `L${at((i + j / points) * step)} ${(13 - height * Math.sin((j / points) * Math.PI * 2)).toFixed(1)}`;
+      for (let j = 1; j <= 8; j++)
+        d += `L${at((i + j / 8) * step)} ${(13 - height * Math.sin((j / 8) * Math.PI * 2)).toFixed(1)}`;
     }
     svg.querySelector('path')!.setAttribute('d', `${d}L${at(width)} 13`);
   };
@@ -94,6 +98,7 @@ const subjects = ['start', 'improve', 'education', 'teaching', 'other'] as const
     status.textContent = '';
   });
   new ResizeObserver(drawAll).observe(form);
+  document.fonts.ready.then(drawAll);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
