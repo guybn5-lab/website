@@ -53,6 +53,15 @@ The editor's settings, including the fields on each form and the branch it saves
 If the host builds from a branch other than `claude/personal-website-redesign-ten1pc`, change `branch` there.
 The **Sign In with GitHub** button only works after you set up a small login service: to use it instead of a token, deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) (a free Cloudflare Worker) and add its URL as `base_url` under `backend`.
 
+**Updating the editor:** its version is locked in `public/admin/index.html`, so it doesn't update by itself.
+To move to a newer version, run this with the new number in place of `5.28.1`, then put the number in `src` and the printed code after `sha384-` in `integrity`:
+
+```bash
+npm pack @sveltia/cms@5.28.1 --silent | xargs -I{} tar -xzOf {} package/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A
+```
+
+It leaves a `.tgz` file behind, which you can delete.
+
 ## Editing content by hand
 
 **Your details, bio and clients** → `src/data/site.json`. In the bio, write a link as `[words](/work/smalltech/)`.
