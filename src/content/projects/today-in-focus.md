@@ -1,6 +1,6 @@
 ---
 title:
-  en: Today in Focus
+  en: Today in Focus | The Guardian
   he: Today in Focus | הגארדיאן
 category: journalism
 format: daily-podcast
