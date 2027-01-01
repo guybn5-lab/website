@@ -12,7 +12,7 @@ interface Props {
 const { lang, project: p } = Astro.props;
 const title = localize(p.title, lang);
 const summary = localize(p.summary, lang);
-const drawings = ['voice', 'desk', 'book'];
+const drawings = ['build', 'desk', 'book'];
 const experience = (p.experience?.items ?? []).map((x) => {
   const linked = projects.find((y) => y.slug === x.project);
   return {

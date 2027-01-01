@@ -478,7 +478,7 @@ function Cable(main) {
             [-24, N[1] - 70],
             N,
           ];
-        else if (x.t.y < x.r.y && N[0] > W * 0.6)
+        else if (x.t.y < x.r.y && N[0] > W * 0.6 && E[0] > W * 0.5)
           c = [E, [W + 4, E[1] + 50], ...loop(W * 0.93, mid + 20, W * 0.026, -1), [N[0] + W * 0.05, N[1] - 34], N];
         else if (Math.abs(N[0] - E[0]) < W * 0.22)
           c = PICTURES[n.e.dataset.p].path
