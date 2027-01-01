@@ -1,10 +1,9 @@
 ---
 title:
   en: Today in Focus
-  he: Today in Focus
+  he: Today in Focus | הגארדיאן
 category: journalism
 format: daily-podcast
-featured: true
 order: 1
 award: true
 highlight:
@@ -35,7 +34,9 @@ links:
       en: Listen on The Guardian
       he: להאזנה באתר הגארדיאן
     url: https://www.theguardian.com/news/series/todayinfocus
-  - label: { en: "Spotify", he: "Spotify" }
+  - label:
+      en: Spotify
+      he: Spotify
     url: https://open.spotify.com/show/2cSQmzYnf6LyrN0Mi6E64p
   - label:
       en: Apple Podcasts
@@ -300,4 +301,5 @@ episodes:
     url: https://www.theguardian.com/news/audio/2026/jan/27/starmer-v-burnham-will-it-split-labour-podcast
     audio: https://audio.guim.co.uk/2026/01/26-72702-TIFBurnham.mp3
     image: https://i.guim.co.uk/img/media/eea3e13a7ebdf6afc0b913b9775af42068c39fc2/425_0_3338_2670/master/3338.jpg?width=445&dpr=2&s=none&crop=none
+featured: true
 ---
