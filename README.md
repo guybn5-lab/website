@@ -50,7 +50,7 @@ It's free: the editor is [Sveltia CMS](https://github.com/sveltia/sveltia-cms), 
 Changes are written straight to the files, and you commit them yourself.
 
 The editor's settings, including the fields on each form and the branch it saves to, are in `public/admin/config.yml`.
-If the host builds from a branch other than `claude/personal-website-redesign-ten1pc`, change `branch` there.
+If the host builds from a branch other than `main`, change `branch` there.
 The **Sign In with GitHub** button only works after you set up a small login service: to use it instead of a token, deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) (a free Cloudflare Worker) and add its URL as `base_url` under `backend`.
 
 **Updating the editor:** its version is locked in `public/admin/index.html`, so it doesn't update by itself.
