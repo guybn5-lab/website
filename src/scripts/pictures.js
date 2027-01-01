@@ -1,3 +1,4 @@
+import { BUILD } from './build.js';
 import { COPTER } from './copter.js';
 import { STUDIO } from './studio.js';
 import { WATCH } from './watch.js';
@@ -707,6 +708,7 @@ export const PICTURES = (() => {
     studio: STUDIO,
     watch: WATCH,
     copter: COPTER,
+    build: BUILD,
     cover: { w: 100, h: 100, start: 'L', end: 'L', frame: true },
     print: { w: 100, h: 100, start: 'L', end: 'R', around: true },
   };
