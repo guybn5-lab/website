@@ -108,6 +108,19 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs the static site to dist/
 ```
 
+## Tests
+
+```bash
+npx playwright install chromium   # once
+npm test                          # builds the site and checks every page, in under two minutes
+```
+
+The tests open every page in both languages on a desktop and a phone screen. They check that there are no script errors, broken internal links or missing images, that nothing is cut off at the side of the screen, and that the cable is drawn and reaches its button.
+They're in `tests/site.spec.js`. New projects are covered automatically.
+Other sites (Spotify, YouTube, Instagram) and sending the contact form aren't tested.
+
+GitHub runs them on every pull request and every change to `main` (the **Actions** tab shows the results). A save from `/admin/` goes live even if they fail, so a failure there is an alert, not a block.
+
 ## Deploying (free)
 
 Any static host works. The easiest options are:
